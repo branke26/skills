@@ -1,0 +1,9 @@
+# 含明文 Access Key，永不提交
+config.yaml
+config.local.yaml
+
+# 运行产物
+nbgen-out/
+__pycache__/
+*.pyc
+.upload-cache.json

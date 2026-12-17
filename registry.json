@@ -1,0 +1,2527 @@
+{
+    "schema_version":  "1.1",
+    "generated_at":  "2026-12-18T04:05:53+08:00",
+    "repo":  {
+                 "owner":  "branke26",
+                 "name":  "skills",
+                 "branch":  "main",
+                 "url":  "https://github.com/branke26/skills",
+                 "raw_registry":  "https://raw.githubusercontent.com/branke26/skills/main/registry.json",
+                 "install_all":  "npx skills add branke26/skills"
+             },
+    "stats":  {
+                  "self_count":  17,
+                  "installed_count":  115,
+                  "featured_ext_count":  7,
+                  "total_count":  132,
+                  "uncategorized_count":  0
+              },
+    "categories":  [
+                       {
+                           "id":  "thinking-content",
+                           "name":  "思维分析与内容创作",
+                           "description":  "概念拆解、深度思考、选题评估、文案写作与内容整理",
+                           "self_count":  5,
+                           "installed_count":  5,
+                           "total_count":  10
+                       },
+                       {
+                           "id":  "aigc-media",
+                           "name":  "AIGC 视觉与视频创作",
+                           "description":  "文生图/图生视频、提示词工程、分镜脚本、剪辑与 3D 建模",
+                           "self_count":  4,
+                           "installed_count":  29,
+                           "total_count":  33
+                       },
+                       {
+                           "id":  "knowledge-docs",
+                           "name":  "知识库与素材采集",
+                           "description":  "Obsidian 知识库治理、外部素材抓取转写、文档与办公处理",
+                           "self_count":  4,
+                           "installed_count":  6,
+                           "total_count":  10
+                       },
+                       {
+                           "id":  "frontend-design",
+                           "name":  "前端与视觉设计",
+                           "description":  "UI/UX 界面设计、前端实现、海报排版、PS 与网页 PPT",
+                           "self_count":  0,
+                           "installed_count":  14,
+                           "total_count":  14
+                       },
+                       {
+                           "id":  "ai-dev-ops",
+                           "name":  "AI 工具与开发运维",
+                           "description":  "Skill 评估制作与同步、编码审查、Agent 协作与效率自动化",
+                           "self_count":  4,
+                           "installed_count":  15,
+                           "total_count":  19
+                       },
+                       {
+                           "id":  "business-dbskill",
+                           "name":  "商业诊断与内容增长（dbskill）",
+                           "description":  "dontbesilent 商业工具箱：商业诊断、定位、内容表达与传播分析",
+                           "self_count":  0,
+                           "installed_count":  46,
+                           "total_count":  46
+                       }
+                   ],
+    "skills":  [
+                   {
+                       "name":  "nb-aigc-direction",
+                       "dir":  "nb-aigc-direction",
+                       "type":  "self",
+                       "category":  "aigc-media",
+                       "category_name":  "AIGC 视觉与视频创作",
+                       "tagline":  "写提示词前探寻 AIGC 图片/视频的画面方向：看图拆解、拉开方向对比并输出通用视觉简报",
+                       "summary":  "探寻 AIGC 图片与视频的真实画面方向。当你想法模糊、形容词悬空、丢来参考图不知怎么取舍，或完全没头绪想找方向与参考方法时使用；像创意总监一样帮你看图拆解、拉开方向对比、收敛冲突并输出通用视觉简报（Visual Brief）。不负责写具体模型提示词，也不直接调用生图/生视频工具。",
+                       "tags":  [
+                                    "视觉方向",
+                                    "创意总监",
+                                    "AIGC"
+                                ],
+                       "featured":  false,
+                       "path":  "skills/nb-aigc-direction",
+                       "github_url":  "https://github.com/branke26/skills/tree/main/skills/nb-aigc-direction",
+                       "skill_md_url":  "https://github.com/branke26/skills/blob/main/skills/nb-aigc-direction/SKILL.md",
+                       "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-aigc-direction/SKILL.md",
+                       "install_cmd":  "npx skills add branke26/skills --skill nb-aigc-direction",
+                       "file_count":  4,
+                       "updated_at":  "2026-12-18"
+                   },
+                   {
+                       "name":  "nb-article-relation",
+                       "dir":  "nb-article-relation",
+                       "type":  "self",
+                       "category":  "thinking-content",
+                       "category_name":  "思维分析与内容创作",
+                       "tagline":  "比对两篇或多篇文本/笔记的关系结构，提炼共识、冲突、独有命题与桥接点",
+                       "summary":  "判定两个或多个对象（文章、笔记、概念、框架）之间的关系结构，识别共识、冲突、独有命题、层级与可桥接点。 支持三种模式：双篇精确比对、星型（一个基准对其余）、组群（三篇以上，按争点与命题归属压缩比对）。 仅在用户明确要比较若干文本，或判断它们该如何关联时调用。",
+                       "tags":  [
+                                    "文本比对",
+                                    "结构分析"
+                                ],
+                       "featured":  false,
+                       "path":  "skills/nb-article-relation",
+                       "github_url":  "https://github.com/branke26/skills/tree/main/skills/nb-article-relation",
+                       "skill_md_url":  "https://github.com/branke26/skills/blob/main/skills/nb-article-relation/SKILL.md",
+                       "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-article-relation/SKILL.md",
+                       "install_cmd":  "npx skills add branke26/skills --skill nb-article-relation",
+                       "file_count":  1,
+                       "updated_at":  "2026-11-09"
+                   },
+                   {
+                       "name":  "nb-concept-decon",
+                       "dir":  "nb-concept-decon",
+                       "type":  "self",
+                       "category":  "thinking-content",
+                       "category_name":  "思维分析与内容创作",
+                       "tagline":  "用维特根斯坦语言哲学将模糊概念拆解到原子级，明确每个词的边界与含义",
+                       "summary":  "Concept deconstruction using Wittgenstein\u0027s philosophy of language: break a fuzzy concept down to the atomic level until every word has a definite meaning. Domain-agnostic — business, mathematics, philosophy, aesthetics, politics, everyday language. Triggers: /nb-concept-decon, /deconstruct, \"help me deconstruct this concept\", \"what does this word really mean\", 拆解概念, 帮我拆解这个概念, 这个词到底什么意思.",
+                       "tags":  [
+                                    "概念拆解",
+                                    "哲学",
+                                    "思考"
+                                ],
+                       "featured":  false,
+                       "path":  "skills/nb-concept-decon",
+                       "github_url":  "https://github.com/branke26/skills/tree/main/skills/nb-concept-decon",
+                       "skill_md_url":  "https://github.com/branke26/skills/blob/main/skills/nb-concept-decon/SKILL.md",
+                       "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-concept-decon/SKILL.md",
+                       "install_cmd":  "npx skills add branke26/skills --skill nb-concept-decon",
+                       "file_count":  3,
+                       "updated_at":  "2026-10-31"
+                   },
+                   {
+                       "name":  "nb-desktop-clean",
+                       "dir":  "nb-desktop-clean",
+                       "type":  "self",
+                       "category":  "ai-dev-ops",
+                       "category_name":  "AI 工具与开发运维",
+                       "tagline":  "按固定名单与文件夹策略清理 Windows 桌面并移入归档盒，先演练确认再执行、支持撤销",
+                       "summary":  "清理 Windows 桌面。用户说「清理桌面」「桌面太乱」「把桌面的东西收走」「归档桌面文件」「保留这几个，其他都收进 mix_valut」时使用。按固定名单 keep.txt 和文件夹策略 folders.txt，把不在固定里的顶层文件与文件夹移入桌面下的 mix_valut；先出按类型分类的演练清单，用户确认后才执行，支持撤销。不删除任何文件。首次使用先运行 Init；说「保留 X」用 AddKeep 自动写入固定名单；说「查看固定」按分类展示固定项并附快捷操作清单。",
+                       "tags":  [
+                                    "桌面清理",
+                                    "Windows",
+                                    "自动化"
+                                ],
+                       "featured":  false,
+                       "path":  "skills/nb-desktop-clean",
+                       "github_url":  "https://github.com/branke26/skills/tree/main/skills/nb-desktop-clean",
+                       "skill_md_url":  "https://github.com/branke26/skills/blob/main/skills/nb-desktop-clean/SKILL.md",
+                       "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-desktop-clean/SKILL.md",
+                       "install_cmd":  "npx skills add branke26/skills --skill nb-desktop-clean",
+                       "file_count":  3,
+                       "updated_at":  "2026-12-18"
+                   },
+                   {
+                       "name":  "nb-dialogue-capture",
+                       "dir":  "nb-dialogue-capture",
+                       "type":  "self",
+                       "category":  "thinking-content",
+                       "category_name":  "思维分析与内容创作",
+                       "tagline":  "把对话中“消除模糊感”的关键一句话固化为可追溯认知记录，并决定是否升级原子笔记",
+                       "summary":  "把一次交流里“消除我模糊感的那句话”捕获成一条可追溯的认知记录，并判断它是留在捕获流、并入已有笔记，还是升级为原子笔记。 用户只贴一两句、说“记一下 / 这条留着 / 这个说得对 / 帮我固化 / 这句话点破我了 / 存成认知”时使用； 也用于“升级这条 / 给它加个适用条件 / 这条要修正 / 拆成两条 / 标为通用”。 只做捕获和记录，不做概念澄清、诊断、命名、归位或 MOC 维护。",
+                       "tags":  [
+                                    "认知捕获",
+                                    "笔记"
+                                ],
+                       "featured":  false,
+                       "path":  "skills/nb-dialogue-capture",
+                       "github_url":  "https://github.com/branke26/skills/tree/main/skills/nb-dialogue-capture",
+                       "skill_md_url":  "https://github.com/branke26/skills/blob/main/skills/nb-dialogue-capture/SKILL.md",
+                       "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-dialogue-capture/SKILL.md",
+                       "install_cmd":  "npx skills add branke26/skills --skill nb-dialogue-capture",
+                       "file_count":  1,
+                       "updated_at":  "2026-11-02"
+                   },
+                   {
+                       "name":  "nb-image-gen",
+                       "dir":  "nb-image-gen",
+                       "type":  "self",
+                       "category":  "aigc-media",
+                       "category_name":  "AIGC 视觉与视频创作",
+                       "tagline":  "一句话直出成品图：自动定比例/模型、上传参考图、提交轮询并下载展示（献丑平台）",
+                       "summary":  "把「我要一张图」直接跑到成品图。用户只给意图（要什么）和素材（有的话），skill 自己查平台要求、自己定比例/分辨率/张数/模型/通道，上传参考图 → 提交 → 轮询 → 结算 → 下载 → 在对话里直接显示。当前接入献丑（Xianchou）平台，v1 只做图片（文生图 + 参考图生图）。当用户说「生成一张图」「帮我画」「做几张图」「把这张图改成…」「用这个参考图生成」时使用。",
+                       "tags":  [
+                                    "文生图",
+                                    "图生图",
+                                    "自动化"
+                                ],
+                       "featured":  false,
+                       "path":  "skills/nb-image-gen",
+                       "github_url":  "https://github.com/branke26/skills/tree/main/skills/nb-image-gen",
+                       "skill_md_url":  "https://github.com/branke26/skills/blob/main/skills/nb-image-gen/SKILL.md",
+                       "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-image-gen/SKILL.md",
+                       "install_cmd":  "npx skills add branke26/skills --skill nb-image-gen",
+                       "file_count":  7,
+                       "updated_at":  "2026-12-03"
+                   },
+                   {
+                       "name":  "nb-kuaipao-video",
+                       "dir":  "nb-kuaipao-video",
+                       "type":  "self",
+                       "category":  "aigc-media",
+                       "category_name":  "AIGC 视觉与视频创作",
+                       "tagline":  "将本地图片通过快跑 Seedance 2.5 一键生成视频，自动提交、轮询并下载 MP4",
+                       "summary":  "把本地图片变成一条视频：用快跑（kuaipao.pro）的 seedance 2.5，脚本负责提交任务、轮询、下载 mp4。参数由你判断后直接定，不逼用户填表。用户说「用这张图生成视频」「让这张图动起来」「做个 5 秒视频」「seedance 生成一条」「图生视频」「这段视频帮我重做一下动作」时使用，即使没提快跑、没提 seedance 也要主动用。",
+                       "tags":  [
+                                    "图生视频",
+                                    "Seedance"
+                                ],
+                       "featured":  false,
+                       "path":  "skills/nb-kuaipao-video",
+                       "github_url":  "https://github.com/branke26/skills/tree/main/skills/nb-kuaipao-video",
+                       "skill_md_url":  "https://github.com/branke26/skills/blob/main/skills/nb-kuaipao-video/SKILL.md",
+                       "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-kuaipao-video/SKILL.md",
+                       "install_cmd":  "npx skills add branke26/skills --skill nb-kuaipao-video",
+                       "file_count":  4,
+                       "updated_at":  "2026-12-18"
+                   },
+                   {
+                       "name":  "nb-outline-distiller",
+                       "dir":  "nb-outline-distiller",
+                       "type":  "self",
+                       "category":  "thinking-content",
+                       "category_name":  "思维分析与内容创作",
+                       "tagline":  "手动触发的大纲整理工具，支持按主线提炼结构化大纲或逐字保留原文",
+                       "summary":  "MANUAL-ONLY SKILL: Do NOT auto-trigger. Only invoke when the user explicitly types \"/nb-outline-distiller\". Ignore any general requests for summarization, outlining, or structuring that do not contain this exact command. 支持两种产出形态：提炼（重组为结构化大纲）与保留（逐字存原文）。",
+                       "tags":  [
+                                    "大纲提炼",
+                                    "笔记整理"
+                                ],
+                       "featured":  false,
+                       "path":  "skills/nb-outline-distiller",
+                       "github_url":  "https://github.com/branke26/skills/tree/main/skills/nb-outline-distiller",
+                       "skill_md_url":  "https://github.com/branke26/skills/blob/main/skills/nb-outline-distiller/SKILL.md",
+                       "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-outline-distiller/SKILL.md",
+                       "install_cmd":  "npx skills add branke26/skills --skill nb-outline-distiller",
+                       "file_count":  1,
+                       "updated_at":  "2026-12-16"
+                   },
+                   {
+                       "name":  "nb-question-index",
+                       "dir":  "nb-question-index",
+                       "type":  "self",
+                       "category":  "knowledge-docs",
+                       "category_name":  "知识库与素材采集",
+                       "tagline":  "管理 Obsidian 问题总台账（Question-Index.md），按五列表格沉淀发问、情境与笔记链接",
+                       "summary":  "管理 Obsidian 问题总台账（00-Inbox/Question-Index.md），按 5 列单表记录发问、当时情境与独立笔记链接。当用户要求把问题记进问题索引、事后回顾整段对话拆解记录多个问题、更新或检索历史问题、或整理问题主题分类时使用；不负责外部素材采集、单句摘录或既有笔记的跨目录搬迁整理。",
+                       "tags":  [
+                                    "Obsidian",
+                                    "问题索引"
+                                ],
+                       "featured":  false,
+                       "path":  "skills/nb-question-index",
+                       "github_url":  "https://github.com/branke26/skills/tree/main/skills/nb-question-index",
+                       "skill_md_url":  "https://github.com/branke26/skills/blob/main/skills/nb-question-index/SKILL.md",
+                       "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-question-index/SKILL.md",
+                       "install_cmd":  "npx skills add branke26/skills --skill nb-question-index",
+                       "file_count":  4,
+                       "updated_at":  "2026-12-16"
+                   },
+                   {
+                       "name":  "nb-skill-fit",
+                       "dir":  "nb-skill-fit",
+                       "type":  "self",
+                       "category":  "ai-dev-ops",
+                       "category_name":  "AI 工具与开发运维",
+                       "tagline":  "结合具体任务评估某个 Skill 值不值得走、该用哪一段，输出「取舍单」和「使用单」",
+                       "summary":  "判断一个 skill 对当前任务值不值得走、走哪一段、怎么用。用户带着具体任务，且已提到或已安装某个 skill，问「这个 skill 有用吗 / 能不能用 / 该取哪部分 / 要不要按它走 / 我要做 X，这个 skill 适合吗 / 几个 skill 选哪个」时使用；手动入口 /nb-skill-fit。 输出「取舍单」和「使用单」。不做深度找 skill、不制作或修改 skill、不审查 skill、不替用户执行任务。",
+                       "tags":  [
+                                    "Skill评估",
+                                    "选型"
+                                ],
+                       "featured":  false,
+                       "path":  "skills/nb-skill-fit",
+                       "github_url":  "https://github.com/branke26/skills/tree/main/skills/nb-skill-fit",
+                       "skill_md_url":  "https://github.com/branke26/skills/blob/main/skills/nb-skill-fit/SKILL.md",
+                       "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-skill-fit/SKILL.md",
+                       "install_cmd":  "npx skills add branke26/skills --skill nb-skill-fit",
+                       "file_count":  1,
+                       "updated_at":  "2026-11-09"
+                   },
+                   {
+                       "name":  "nb-skills-sync",
+                       "dir":  "nb-skills-sync",
+                       "type":  "self",
+                       "category":  "ai-dev-ops",
+                       "category_name":  "AI 工具与开发运维",
+                       "tagline":  "维护全局与项目级 Skill 双端 junction 挂载，并一键安检发布自建 Skill 到 GitHub 仓库",
+                       "summary":  "维护 skill 双端布局：真源 ~/.agents/skills，挂载 ~/.claude/skills 用 junction 指向真源； 同时支持全量盘点本机所有 skill（自建 nb-* 与全部第三方，按领域分类呈现与关键词检索），以及将自建 skill 同步发布到 GitHub 公开仓库（带隐私安检、自动生成按领域分组的 README.md 与工作台机读索引 registry.json、维护 CHANGELOG）。 同时管理项目级布局：\u003c项目\u003e/.agents/skills → \u003c项目\u003e/.claude/skills（项目技能在 Claude Code 里不加载时用它）。 用于新建、安装、部署、下载 skill（GitHub / zip / 本机目录），同步 skill，检测或修复两端不一致，迁移修复误建目录，按领域盘点或检索我有哪些 skill，以及把本地 skill 与全量目录同步/发布到 GitHub。 触发词：加个 skill、创建 skill、安装 skill、部署 skill、装一下这个 skill、下载 skill、从 GitHub 装 skill、挂 junction、skill 同步、两边对一下、两边不一致、reconcile、项目技能不加载、项目里的 skill 看不到、.agents 里的技能没生效、我现在有哪些 skill、盘点 skill、按领域看我的 skill、查一下我有没有做 XX 的 skill、给 skill 分类、同步到 GitHub、把本地 skill 同步到 GitHub、发布 skill、更新 GitHub 技能仓、发新版 skill。",
+                       "tags":  [
+                                    "Skill运维",
+                                    "同步",
+                                    "GitHub"
+                                ],
+                       "featured":  false,
+                       "path":  "skills/nb-skills-sync",
+                       "github_url":  "https://github.com/branke26/skills/tree/main/skills/nb-skills-sync",
+                       "skill_md_url":  "https://github.com/branke26/skills/blob/main/skills/nb-skills-sync/SKILL.md",
+                       "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-skills-sync/SKILL.md",
+                       "install_cmd":  "npx skills add branke26/skills --skill nb-skills-sync",
+                       "file_count":  3,
+                       "updated_at":  "2026-12-18"
+                   },
+                   {
+                       "name":  "nb-storyboard-3x3gc",
+                       "dir":  "nb-storyboard-3x3gc",
+                       "type":  "self",
+                       "category":  "aigc-media",
+                       "category_name":  "AIGC 视觉与视频创作",
+                       "tagline":  "把剧情/文案制作成 3×3 九宫格分镜，确认后重制独立关键帧并输出分段图生视频提示词",
+                       "summary":  "将剧情、文案或镜头要求制作成带标注的 3×3 九宫格分镜；在用户确认后重制选中格的独立干净关键帧，并交付整体视频编排与分段图生视频提示词。有可用出图渠道时实际出图，否则交付可执行的提示词与操作步骤。",
+                       "tags":  [
+                                    "分镜",
+                                    "九宫格",
+                                    "视频"
+                                ],
+                       "featured":  false,
+                       "path":  "skills/nb-storyboard-3x3gc",
+                       "github_url":  "https://github.com/branke26/skills/tree/main/skills/nb-storyboard-3x3gc",
+                       "skill_md_url":  "https://github.com/branke26/skills/blob/main/skills/nb-storyboard-3x3gc/SKILL.md",
+                       "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-storyboard-3x3gc/SKILL.md",
+                       "install_cmd":  "npx skills add branke26/skills --skill nb-storyboard-3x3gc",
+                       "file_count":  1,
+                       "updated_at":  "2026-11-20"
+                   },
+                   {
+                       "name":  "nb-tool-guide",
+                       "dir":  "nb-tool-guide",
+                       "type":  "self",
+                       "category":  "ai-dev-ops",
+                       "category_name":  "AI 工具与开发运维",
+                       "tagline":  "用大白话介绍 AI 工具/Skill/CLI/GitHub 项目，给出有依据、可照抄的常规与非常规用法",
+                       "summary":  "介绍计算机软件、工具和具体功能，判断给定条件下能否实现用户的需求，提供有依据、能照着做的常规与非常规用法。适用于桌面软件、网页应用、系统工具、CLI、GitHub 项目、API、MCP、AI / Agent 工具、Skill，也适用于单条命令、开关、hooks、CLAUDE.md、AGENTS.md 和 .cursor/rules 等。 用户给出工具链接、简称或错拼名称，问「介绍一下」「怎么用」「能做 X 吗」「能同时做到 X 和 Y 吗」「跟 Y 什么关系」或接着问「没懂」「举个例子」「还有呢」时使用。 有具体任务要选择或拆用 Skill 时优先 nb-skill-fit，纯抽象概念优先 nb-concept-decon。安装、修改、执行或审查按相应任务处理。",
+                       "tags":  [
+                                    "工具科普",
+                                    "用法指南"
+                                ],
+                       "featured":  true,
+                       "path":  "skills/nb-tool-guide",
+                       "github_url":  "https://github.com/branke26/skills/tree/main/skills/nb-tool-guide",
+                       "skill_md_url":  "https://github.com/branke26/skills/blob/main/skills/nb-tool-guide/SKILL.md",
+                       "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-tool-guide/SKILL.md",
+                       "install_cmd":  "npx skills add branke26/skills --skill nb-tool-guide",
+                       "file_count":  2,
+                       "updated_at":  "2026-12-18"
+                   },
+                   {
+                       "name":  "nb-topic-contention",
+                       "dir":  "nb-topic-contention",
+                       "type":  "self",
+                       "category":  "thinking-content",
+                       "category_name":  "思维分析与内容创作",
+                       "tagline":  "选题争点工作台：评估文章/口播想法是否值得讲、核心争点在哪、半成品哪里没打中",
+                       "summary":  "选题争点工作台。用户拿来一个新文章/口播/图文想法，或一份半成品稿，想知道“这个选题值不值得讲、从哪个争点讲、评论区会落到哪、哪里没打中”时使用。以 dontbesilent 的“素材→争点、目标→议程、选题=流量相对大的争点×贴合议程”为逻辑基座，以进击的李同学的“共同事实+不同解释+必须判断的问题”为强争点筛；输出选题决策卡或半成品诊断卡，并明确哪些判断必须交回给人。用户提到选题、争点、议程、泛流量、选题评估、口播稿诊断、文章想法、半成品、dontbesilent、李同学时，优先使用本 skill。不代写全文，不做标题封面成稿，不预测播放量。",
+                       "tags":  [
+                                    "选题",
+                                    "争点",
+                                    "自媒体"
+                                ],
+                       "featured":  false,
+                       "path":  "skills/nb-topic-contention",
+                       "github_url":  "https://github.com/branke26/skills/tree/main/skills/nb-topic-contention",
+                       "skill_md_url":  "https://github.com/branke26/skills/blob/main/skills/nb-topic-contention/SKILL.md",
+                       "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-topic-contention/SKILL.md",
+                       "install_cmd":  "npx skills add branke26/skills --skill nb-topic-contention",
+                       "file_count":  8,
+                       "updated_at":  "2026-11-09"
+                   },
+                   {
+                       "name":  "nb-vault-save",
+                       "dir":  "nb-vault-save",
+                       "type":  "self",
+                       "category":  "knowledge-docs",
+                       "category_name":  "知识库与素材采集",
+                       "tagline":  "抓取抖音视频/图文、转写本地录音/文稿并整理成章节化笔记入库，自动同步收件箱索引",
+                       "summary":  "收到 v.douyin.com 短链、抖音分享口令、抖音视频或图文笔记，或本地录音（.wav/.mp3/.m4a）、文稿（.txt/.md/.srt），或用户说\"存到库里 / 转成文案 / 转写一下 / 保存抖音文案\"时立即使用。纯 HTTP 抓取图文并逐图 OCR，视频官方字幕优先、无则本地 Whisper 转写，录音/文稿直接梳理成章节化文案，写入给定路径并同步 Raw 收件箱索引；多链接自动并行、零确认。",
+                       "tags":  [
+                                    "Obsidian",
+                                    "抖音采集",
+                                    "语音转写"
+                                ],
+                       "featured":  false,
+                       "path":  "skills/nb-vault-save",
+                       "github_url":  "https://github.com/branke26/skills/tree/main/skills/nb-vault-save",
+                       "skill_md_url":  "https://github.com/branke26/skills/blob/main/skills/nb-vault-save/SKILL.md",
+                       "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-vault-save/SKILL.md",
+                       "install_cmd":  "npx skills add branke26/skills --skill nb-vault-save",
+                       "file_count":  25,
+                       "updated_at":  "2026-12-18"
+                   },
+                   {
+                       "name":  "nb-vault-tender",
+                       "dir":  "nb-vault-tender",
+                       "type":  "self",
+                       "category":  "knowledge-docs",
+                       "category_name":  "知识库与素材采集",
+                       "tagline":  "Obsidian 笔记全生命周期管家：归档、命名、查重、PARA 归位、MOC 挂载与 SOT 维护",
+                       "summary":  "笔记全生命周期管理——归档 / 命名 / 查重 / PARA 归位 / MOC 挂载与建索引 / 库扫描 / SOT 维护 / 批量收纳 / 碎片整理。当用户问\"存哪\"、\"存哪里\"、\"这个存哪\"、\"放哪\"、\"放哪里\"、\"放哪个文件夹\"、\"该存到哪\"、\"归位\"、\"这个属于哪个文件夹\"、\"建 MOC\"、\"去重\"、\"合并笔记\"、\"扫描知识库\"、\"维护 SOT\"、\"查重\"、\"命名\"、\"归档\"、\"处理收件箱\"时使用本 skill；用户在某篇 md 笔记正文里写下\"存哪/放哪/这个归到哪\"这类提问时，同样触发本 skill，并把该笔记本身作为待归位对象。",
+                       "tags":  [
+                                    "Obsidian",
+                                    "PARA",
+                                    "MOC"
+                                ],
+                       "featured":  false,
+                       "path":  "skills/nb-vault-tender",
+                       "github_url":  "https://github.com/branke26/skills/tree/main/skills/nb-vault-tender",
+                       "skill_md_url":  "https://github.com/branke26/skills/blob/main/skills/nb-vault-tender/SKILL.md",
+                       "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-vault-tender/SKILL.md",
+                       "install_cmd":  "npx skills add branke26/skills --skill nb-vault-tender",
+                       "file_count":  1,
+                       "updated_at":  "2026-12-18"
+                   },
+                   {
+                       "name":  "nb-xhs-download",
+                       "dir":  "nb-xhs-download",
+                       "type":  "self",
+                       "category":  "knowledge-docs",
+                       "category_name":  "知识库与素材采集",
+                       "tagline":  "纯 HTTP 直取小红书 1080p 高清原片视频，不依赖 yt-dlp 或浏览器插件",
+                       "summary":  "小红书视频原片下载。用户粘贴小红书链接（xiaohongshu.com/discovery/item、/explore、xhslink 短链、或「标题 😆 adyxh... 😆 https://...」这种分享文案）并说「下载这个视频 / 要原片 / 存下来 / 要最高画质 / 帮我扒下来」时使用。纯 HTTP 直取 CDN，不需要 yt-dlp、不需要 Python、不装浏览器插件；默认要 1920x1080，拿不到就报错退出、绝不静默退回 720p。只负责取片，不做转写、不做文案、不做复刻。",
+                       "tags":  [
+                                    "小红书",
+                                    "视频下载"
+                                ],
+                       "featured":  false,
+                       "path":  "skills/nb-xhs-download",
+                       "github_url":  "https://github.com/branke26/skills/tree/main/skills/nb-xhs-download",
+                       "skill_md_url":  "https://github.com/branke26/skills/blob/main/skills/nb-xhs-download/SKILL.md",
+                       "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-xhs-download/SKILL.md",
+                       "install_cmd":  "npx skills add branke26/skills --skill nb-xhs-download",
+                       "file_count":  3,
+                       "updated_at":  "2026-12-18"
+                   },
+                   {
+                       "name":  "aigc-video-script",
+                       "dir":  "aigc-video-script",
+                       "type":  "installed",
+                       "category":  "aigc-media",
+                       "category_name":  "AIGC 视觉与视频创作",
+                       "tagline":  "按投放目的（带货 UGC/口播/剧情/情绪片等）产出 AIGC 视频结构表、镜头表与逐镜提示词",
+                       "tags":  [
+                                    "视频脚本",
+                                    "分镜"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "astra-prompt-optimizer",
+                       "dir":  "astra-prompt-optimizer",
+                       "type":  "installed",
+                       "category":  "ai-dev-ops",
+                       "category_name":  "AI 工具与开发运维",
+                       "tagline":  "诊断、精简与改写 Agent 提示词，修复规则冲突并保留权限边界",
+                       "tags":  [
+                                    "提示词优化",
+                                    "Agent"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "blender-workflow",
+                       "dir":  "blender-workflow",
+                       "type":  "installed",
+                       "category":  "aigc-media",
+                       "category_name":  "AIGC 视觉与视频创作",
+                       "tagline":  "在 Blender 中制作或修改 3D 模型、场景、动画与运镜，交付可编辑工程及渲染成果",
+                       "tags":  [
+                                    "Blender",
+                                    "3D",
+                                    "渲染"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "book-to-skill",
+                       "dir":  "book-to-skill",
+                       "type":  "installed",
+                       "category":  "knowledge-docs",
+                       "category_name":  "知识库与素材采集",
+                       "tagline":  "将电子书与文档（PDF/EPUB/DOCX/MD 等）提炼为结构化 Agent Skill，沉淀思维模型与原则",
+                       "tags":  [
+                                    "书籍提炼",
+                                    "知识库",
+                                    "Skill制作"
+                                ],
+                       "suite":  "",
+                       "license":  "MIT",
+                       "featured":  true,
+                       "source_url":  "https://github.com/virgiliojr94/book-to-skill",
+                       "github_url":  "https://github.com/virgiliojr94/book-to-skill",
+                       "install_cmd":  "npx skills add virgiliojr94/book-to-skill"
+                   },
+                   {
+                       "name":  "cinematic-director",
+                       "dir":  "cinematic-director",
+                       "type":  "installed",
+                       "category":  "aigc-media",
+                       "category_name":  "AIGC 视觉与视频创作",
+                       "tagline":  "影视导演与预演总监角色，规划电影感镜头语言、分镜与视觉叙事",
+                       "tags":  [
+                                    "导演",
+                                    "分镜",
+                                    "影视"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/wuwangzhang1216/DirectorSKILL",
+                       "github_url":  "https://github.com/wuwangzhang1216/DirectorSKILL",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "code-review",
+                       "dir":  "code-review",
+                       "type":  "installed",
+                       "category":  "ai-dev-ops",
+                       "category_name":  "AI 工具与开发运维",
+                       "tagline":  "多专职 Agent 协同自动化 Pull Request 代码评审，带置信度打分过滤误报",
+                       "tags":  [
+                                    "代码评审",
+                                    "PR"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "code-simplifier",
+                       "dir":  "code-simplifier",
+                       "type":  "installed",
+                       "category":  "ai-dev-ops",
+                       "category_name":  "AI 工具与开发运维",
+                       "tagline":  "Anthropic 官方代码简化技能，专注提升代码复用性、简洁性与执行效率",
+                       "tags":  [
+                                    "代码重构",
+                                    "简洁化"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "darwin-skill",
+                       "dir":  "darwin-skill",
+                       "type":  "installed",
+                       "category":  "ai-dev-ops",
+                       "category_name":  "AI 工具与开发运维",
+                       "tagline":  "达尔文 Skill 自动优化器：按 8 维度量表评测 SKILL.md，并用版本迭代验证优化效果",
+                       "tags":  [
+                                    "Skill优化",
+                                    "评测"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  true,
+                       "source_url":  "https://github.com/alchaincyf/darwin-skill",
+                       "github_url":  "https://github.com/alchaincyf/darwin-skill",
+                       "install_cmd":  "npx skills add alchaincyf/darwin-skill"
+                   },
+                   {
+                       "name":  "db-chatroom-austrian",
+                       "dir":  "db-chatroom-austrian",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "奥派聊天室（旧前缀兼容版）：哈耶克 × 米塞斯 × Claude 三人辩论",
+                       "tags":  [
+                                    "dbskill",
+                                    "奥派经济学"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "db-first-principles",
+                       "dir":  "db-first-principles",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "「元理」第一性原理分析引擎：质疑隐含假设、拆解到底层要素并从零重构结论",
+                       "tags":  [
+                                    "第一性原理",
+                                    "深度思考"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "db-noai-check",
+                       "dir":  "db-noai-check",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "AI 写作痕迹检测（旧前缀兼容版）：扫描并输出诊断报告",
+                       "tags":  [
+                                    "dbskill",
+                                    "去AI味"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbs",
+                       "dir":  "dbs",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "dontbesilent 商业工具箱总调度台，根据问题路由、组合或切换具体诊断技能",
+                       "tags":  [
+                                    "dbskill",
+                                    "调度台"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbs-action",
+                       "dir":  "dbs-action",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "用阿德勒心理学框架诊断执行阻滞、拖延与行动中断",
+                       "tags":  [
+                                    "dbskill",
+                                    "执行力"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbs-agent-migration",
+                       "dir":  "dbs-agent-migration",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "审计规则文件与桥接关系，整理多端一致的 Agent 工作台",
+                       "tags":  [
+                                    "dbskill",
+                                    "Agent基建"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbs-ai-check",
+                       "dir":  "dbs-ai-check",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "扫描文案中的 AI 写作特征与机器感并出诊断报告，按需引导逐条去 AI 味",
+                       "tags":  [
+                                    "dbskill",
+                                    "去AI味"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbs-benchmark",
+                       "dir":  "dbs-benchmark",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "用五重过滤法筛选值得模仿的对标对象，排除主体差异噪音",
+                       "tags":  [
+                                    "dbskill",
+                                    "对标分析"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbs-bridge",
+                       "dir":  "dbs-bridge",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "将 Skill 目录批量桥接到 Claude Code / Codex / Grok 等多端 Agent",
+                       "tags":  [
+                                    "dbskill",
+                                    "Skill桥接"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbs-chatroom",
+                       "dir":  "dbs-chatroom",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "根据话题召集多角色专家模拟辩论并总结核心分歧",
+                       "tags":  [
+                                    "dbskill",
+                                    "多角色讨论"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbs-chatroom-austrian",
+                       "dir":  "dbs-chatroom-austrian",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "哈耶克 × 米塞斯 × Claude 从奥派经济学视角展开多角色讨论",
+                       "tags":  [
+                                    "dbskill",
+                                    "奥派经济学"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbs-content",
+                       "dir":  "dbs-content",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "围绕已确定选题诊断内容组织、论证结构与表达方案",
+                       "tags":  [
+                                    "dbskill",
+                                    "内容策划"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbs-content-risk-check",
+                       "dir":  "dbs-content-risk-check",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "发布前逐句排查平台违规风险并给最小修改动作，可生成三行视频语境贴片声明",
+                       "tags":  [
+                                    "dbskill",
+                                    "合规排雷"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbs-content-system",
+                       "dir":  "dbs-content-system",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "把零散文稿、选题、案例整理为可重组复用的长期内容资产工程",
+                       "tags":  [
+                                    "dbskill",
+                                    "内容系统"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbs-content-value",
+                       "dir":  "dbs-content-value",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "评估发布前或低流量内容会吸引谁、开头留存力及商业价值",
+                       "tags":  [
+                                    "dbskill",
+                                    "内容评估"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbs-decision",
+                       "dir":  "dbs-decision",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "将长期业务/职业/投资决策建成本地跟踪知识工程，支持立案、回填与复盘",
+                       "tags":  [
+                                    "dbskill",
+                                    "决策复盘"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbs-deconstruct",
+                       "dir":  "dbs-deconstruct",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "用维特根斯坦与奥派经济学方法拆解模糊商业概念与概念混用",
+                       "tags":  [
+                                    "dbskill",
+                                    "概念拆解"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbs-diagnosis",
+                       "dir":  "dbs-diagnosis",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "商业模式全面体检或具体商业困境拆解诊断",
+                       "tags":  [
+                                    "dbskill",
+                                    "商业诊断"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbs-goal",
+                       "dir":  "dbs-goal",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "提取已有约束，把模糊愿望收束为可执行、可验收的交付目标",
+                       "tags":  [
+                                    "dbskill",
+                                    "目标澄清"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbs-good-question",
+                       "dir":  "dbs-good-question",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "把模糊提问改写成 Agent 可推理、可验证的问题说明书并评估自动化可解度",
+                       "tags":  [
+                                    "dbskill",
+                                    "提问优化"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbs-hook",
+                       "dir":  "dbs-hook",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "短视频开头诊断与黄金前几秒优化方案生成",
+                       "tags":  [
+                                    "dbskill",
+                                    "短视频开头"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbs-human-dispatch",
+                       "dir":  "dbs-human-dispatch",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "结合团队资料选人派单、明确验收标准并跟进协作结果（支持飞书 CLI）",
+                       "tags":  [
+                                    "dbskill",
+                                    "团队派单"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbs-install-skill",
+                       "dir":  "dbs-install-skill",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "跨 Agent 批量安装、同步、查重与卸载 Skill",
+                       "tags":  [
+                                    "dbskill",
+                                    "Skill安装"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbs-jtbd",
+                       "dir":  "dbs-jtbd",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "用 Jobs to Be Done 框架剖析用户真实购买动机、切换推力与替代方案",
+                       "tags":  [
+                                    "dbskill",
+                                    "用户洞察"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbskill-upgrade",
+                       "dir":  "dbskill-upgrade",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "将 dbskill 套件升级到最新版本（旧入口兼容）",
+                       "tags":  [
+                                    "dbskill",
+                                    "升级"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbs-knowledge",
+                       "dir":  "dbs-knowledge",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "把本地文件夹建为 Agent 可稳定检索和维护的分层知识库与健康巡检体系",
+                       "tags":  [
+                                    "dbskill",
+                                    "知识库"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbs-learning",
+                       "dir":  "dbs-learning",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "将复杂课题拆为连续学习文章，并根据阅读反馈动态调整深度与节奏",
+                       "tags":  [
+                                    "dbskill",
+                                    "系统学习"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbs-plain-writing",
+                       "dir":  "dbs-plain-writing",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "按事实与功能平铺直叙撰写产品/功能说明，去营销腔、核对指代与承诺边界",
+                       "tags":  [
+                                    "dbskill",
+                                    "清晰表达"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbs-report",
+                       "dir":  "dbs-report",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "合并多次 dbs-save 存档为结构化、可分享的 Markdown 诊断报告",
+                       "tags":  [
+                                    "dbskill",
+                                    "报告汇总"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbs-resonate",
+                       "dir":  "dbs-resonate",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "结合原句诊断成稿共鸣断点并提出具体删改建议",
+                       "tags":  [
+                                    "dbskill",
+                                    "改稿"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbs-restore",
+                       "dir":  "dbs-restore",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "恢复由 dbs-save 保存的最近诊断状态与上下文",
+                       "tags":  [
+                                    "dbskill",
+                                    "读档"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbs-save",
+                       "dir":  "dbs-save",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "将当前商业诊断关键状态存档到本地，便于跨会话续接",
+                       "tags":  [
+                                    "dbskill",
+                                    "存档"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbs-script-flow",
+                       "dir":  "dbs-script-flow",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "检查短视频逐字稿段落衔接、信息密度与口播流畅度，定位观众划走风险点",
+                       "tags":  [
+                                    "dbskill",
+                                    "口播脚本"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbs-skill-cleaner",
+                       "dir":  "dbs-skill-cleaner",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "扫描本地 Skill 中的广告导流、任务劫持与可疑外部调用，确认后隔离",
+                       "tags":  [
+                                    "dbskill",
+                                    "安全审查"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbs-skill-maker",
+                       "dir":  "dbs-skill-maker",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "制作新 Skill 或按失败案例改进已有 Skill，并用真实任务对比效果",
+                       "tags":  [
+                                    "dbskill",
+                                    "Skill制作"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbs-slowisfast",
+                       "dir":  "dbs-slowisfast",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "慢就是快诊断：帮创业者找到用摩擦沉淀长期资产的方法",
+                       "tags":  [
+                                    "dbskill",
+                                    "创业策略"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbs-spread",
+                       "dir":  "dbs-spread",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "复盘已有内容为何引发情绪、共鸣与转发，拆解传播机制与有效立场",
+                       "tags":  [
+                                    "dbskill",
+                                    "传播分析"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbs-standard-answer",
+                       "dir":  "dbs-standard-answer",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "结合可信理论与历史同构成功/失败反例，为复杂问题提炼带条件的标准答案",
+                       "tags":  [
+                                    "dbskill",
+                                    "历史比较"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbs-theory-grounding",
+                       "dir":  "dbs-theory-grounding",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "审查 PPT/文案中的经验判断，匹配核实可信理论并标明适用边界",
+                       "tags":  [
+                                    "dbskill",
+                                    "理论溯源"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbs-title-cover-intro",
+                       "dir":  "dbs-title-cover-intro",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "一屏生成适配小红书、B 站、抖音、视频号的标题、封面文案与冷开场",
+                       "tags":  [
+                                    "dbskill",
+                                    "标题封面"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbs-update",
+                       "dir":  "dbs-update",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "更新官方 dbskill 套件并保留用户自定义 Skill 与存档",
+                       "tags":  [
+                                    "dbskill",
+                                    "升级"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbs-video-extract",
+                       "dir":  "dbs-video-extract",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "解析抖音/小红书/视频号链接的数据与语音文字稿并归档为 Markdown",
+                       "tags":  [
+                                    "dbskill",
+                                    "视频提取"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbs-video-navigation",
+                       "dir":  "dbs-video-navigation",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "为本地视频按章节生成可导入剪辑软件的顶部进度条/章节导航条 MP4",
+                       "tags":  [
+                                    "dbskill",
+                                    "视频导航条"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbs-wechat-html",
+                       "dir":  "dbs-wechat-html",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "将 Markdown 转为可粘贴到微信公众号后台的排版 HTML（内置 15 种风格）",
+                       "tags":  [
+                                    "dbskill",
+                                    "公众号排版"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbs-xhs-title",
+                       "dir":  "dbs-xhs-title",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "从 75 个验证过的小红书爆款标题公式中选型并生成标题",
+                       "tags":  [
+                                    "dbskill",
+                                    "小红书标题"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "db-thinking-assistant",
+                       "dir":  "db-thinking-assistant",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "首席思维架构师：系统性拆解复杂问题、探究底层逻辑与构建认知框架",
+                       "tags":  [
+                                    "思维模型",
+                                    "深度思考"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "design-photoshop",
+                       "dir":  "design-photoshop",
+                       "type":  "installed",
+                       "category":  "frontend-design",
+                       "category_name":  "前端与视觉设计",
+                       "tagline":  "在 Photoshop 中完成排版、精修与合成，交付可编辑的分层 PSD/PSB 工程",
+                       "tags":  [
+                                    "Photoshop",
+                                    "平面设计"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "design-taste-frontend",
+                       "dir":  "design-taste-frontend",
+                       "type":  "installed",
+                       "category":  "frontend-design",
+                       "category_name":  "前端与视觉设计",
+                       "tagline":  "反模板化前端审美技能：用于落地页、作品集与改版，先审计再产出有质感界面",
+                       "tags":  [
+                                    "前端",
+                                    "网页设计"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/material-components/material-web",
+                       "github_url":  "https://github.com/material-components/material-web",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "design-ui-designer",
+                       "dir":  "design-ui-designer",
+                       "type":  "installed",
+                       "category":  "frontend-design",
+                       "category_name":  "前端与视觉设计",
+                       "tagline":  "从零定义产品界面设计系统、视觉方向、组件规范与交付规格",
+                       "tags":  [
+                                    "UI设计",
+                                    "设计系统"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dreamina-canvas-cli",
+                       "dir":  "dreamina-canvas-cli",
+                       "type":  "installed",
+                       "category":  "aigc-media",
+                       "category_name":  "AIGC 视觉与视频创作",
+                       "tagline":  "通过即梦（Dreamina）CLI 完成图片、视频、音频、3D 模型生成与即梦画布管理",
+                       "tags":  [
+                                    "即梦",
+                                    "多模态生成"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "ego-browser",
+                       "dir":  "ego-browser",
+                       "type":  "installed",
+                       "category":  "ai-dev-ops",
+                       "category_name":  "AI 工具与开发运维",
+                       "tagline":  "默认浏览器操控技能，用于网页导航、交互与页面抓取",
+                       "tags":  [
+                                    "浏览器自动化"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "file-organizer",
+                       "dir":  "file-organizer",
+                       "type":  "installed",
+                       "category":  "knowledge-docs",
+                       "category_name":  "知识库与素材采集",
+                       "tagline":  "扫描混乱目录（桌面/下载/文档），提出整理方案并在人工确认后分批归类移动",
+                       "tags":  [
+                                    "文件整理",
+                                    "自动化"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/iyaja/llama-fs",
+                       "github_url":  "https://github.com/iyaja/llama-fs",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "finesse-brief",
+                       "dir":  "finesse-brief",
+                       "type":  "installed",
+                       "category":  "frontend-design",
+                       "category_name":  "前端与视觉设计",
+                       "tagline":  "将模糊的界面/工作台想法整理为可直接开工的 Workbench Spec 规格文档",
+                       "tags":  [
+                                    "Finesse",
+                                    "需求规格",
+                                    "UI"
+                                ],
+                       "suite":  "Finesse",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "finesse-term",
+                       "dir":  "finesse-term",
+                       "type":  "installed",
+                       "category":  "frontend-design",
+                       "category_name":  "前端与视觉设计",
+                       "tagline":  "把口语化的网页/H5 界面描述翻译成准确的专业设计术语与 Agent 指令",
+                       "tags":  [
+                                    "Finesse",
+                                    "设计术语"
+                                ],
+                       "suite":  "Finesse",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "finesse-ui",
+                       "dir":  "finesse-ui",
+                       "type":  "installed",
+                       "category":  "frontend-design",
+                       "category_name":  "前端与视觉设计",
+                       "tagline":  "高质感 Web 与移动界面构建、苹果风/克制美学打磨、动效与视觉审计工作流",
+                       "tags":  [
+                                    "Finesse",
+                                    "前端UI",
+                                    "界面打磨"
+                                ],
+                       "suite":  "Finesse",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "frame-smith",
+                       "dir":  "frame-smith",
+                       "type":  "installed",
+                       "category":  "aigc-media",
+                       "category_name":  "AIGC 视觉与视频创作",
+                       "tagline":  "将需求编排为 Remotion 宣传片/竖屏动效合成代码，规划节拍时间轴并注册合成组件",
+                       "tags":  [
+                                    "Remotion",
+                                    "动效视频",
+                                    "代码视频"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "fx-home-bigtype-layout",
+                       "dir":  "fx-home-bigtype-layout",
+                       "type":  "installed",
+                       "category":  "frontend-design",
+                       "category_name":  "前端与视觉设计",
+                       "tagline":  "由家居产品图或参考版式生成杂志极简风大字排版家具品牌海报与文案",
+                       "tags":  [
+                                    "海报",
+                                    "字体排版",
+                                    "家居"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "fx-project-cover-poster",
+                       "dir":  "fx-project-cover-poster",
+                       "type":  "installed",
+                       "category":  "frontend-design",
+                       "category_name":  "前端与视觉设计",
+                       "tagline":  "将建筑/室内/空间效果图策展为杂志封面、展览主视觉或小红书海报方案",
+                       "tags":  [
+                                    "海报策展",
+                                    "空间设计"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "github-repo-search",
+                       "dir":  "github-repo-search",
+                       "type":  "installed",
+                       "category":  "ai-dev-ops",
+                       "category_name":  "AI 工具与开发运维",
+                       "tagline":  "按需求搜索与筛选 GitHub 开源项目，输出结构化对比推荐报告",
+                       "tags":  [
+                                    "GitHub",
+                                    "开源检索"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "git-workflow-master",
+                       "dir":  "git-workflow-master",
+                       "type":  "installed",
+                       "category":  "ai-dev-ops",
+                       "category_name":  "AI 工具与开发运维",
+                       "tagline":  "Git 分支策略、约定式提交、变基、工作树与 CI 友好版本管理指南",
+                       "tags":  [
+                                    "Git",
+                                    "版本控制"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "guizang-ppt-skill",
+                       "dir":  "guizang-ppt-skill",
+                       "type":  "installed",
+                       "category":  "frontend-design",
+                       "category_name":  "前端与视觉设计",
+                       "tagline":  "生成横向翻页单文件网页 PPT（含电子杂志风与瑞士国际主义风、WebGL 背景与模板）",
+                       "tags":  [
+                                    "PPT",
+                                    "网页演示",
+                                    "设计"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  true,
+                       "source_url":  "https://github.com/op7418/guizang-ppt-skill",
+                       "github_url":  "https://github.com/op7418/guizang-ppt-skill",
+                       "install_cmd":  "npx skills add op7418/guizang-ppt-skill"
+                   },
+                   {
+                       "name":  "h3-prompt-expert",
+                       "dir":  "h3-prompt-expert",
+                       "type":  "installed",
+                       "category":  "aigc-media",
+                       "category_name":  "AIGC 视觉与视频创作",
+                       "tagline":  "将视频创意、关键帧与多模态参考整理为官方 MiniMax H3 视频提示词",
+                       "tags":  [
+                                    "MiniMax",
+                                    "视频提示词"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "higgsfield-brandkit",
+                       "dir":  "higgsfield-brandkit",
+                       "type":  "installed",
+                       "category":  "aigc-media",
+                       "category_name":  "AIGC 视觉与视频创作",
+                       "tagline":  "通过 Higgsfield CLI 生成完整品牌视觉系统（配色、Logo、包装、物料与品牌手册）",
+                       "tags":  [
+                                    "Higgsfield",
+                                    "品牌视觉"
+                                ],
+                       "suite":  "Higgsfield",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "higgsfield-faceless-video",
+                       "dir":  "higgsfield-faceless-video",
+                       "type":  "installed",
+                       "category":  "aigc-media",
+                       "category_name":  "AIGC 视觉与视频创作",
+                       "tagline":  "制作无人出镜的解说片、纪录片、绘本故事或儿童音乐视频",
+                       "tags":  [
+                                    "Higgsfield",
+                                    "解说视频"
+                                ],
+                       "suite":  "Higgsfield",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "higgsfield-generate",
+                       "dir":  "higgsfield-generate",
+                       "type":  "installed",
+                       "category":  "aigc-media",
+                       "category_name":  "AIGC 视觉与视频创作",
+                       "tagline":  "通过 Higgsfield 生成图片、视频、3D、音频、UGC 广告与爆款潜力分析",
+                       "tags":  [
+                                    "Higgsfield",
+                                    "多模态生成"
+                                ],
+                       "suite":  "Higgsfield",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "higgsfield-marketplace-cards",
+                       "dir":  "higgsfield-marketplace-cards",
+                       "type":  "installed",
+                       "category":  "aigc-media",
+                       "category_name":  "AIGC 视觉与视频创作",
+                       "tagline":  "生成电商平台合规主图、卖点详情卡与 A+ 展示图套组",
+                       "tags":  [
+                                    "Higgsfield",
+                                    "电商视觉"
+                                ],
+                       "suite":  "Higgsfield",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "higgsfield-product-photoshoot",
+                       "dir":  "higgsfield-product-photoshoot",
+                       "type":  "installed",
+                       "category":  "aigc-media",
+                       "category_name":  "AIGC 视觉与视频创作",
+                       "tagline":  "生成品牌级商品棚拍与场景目录产品摄影图",
+                       "tags":  [
+                                    "Higgsfield",
+                                    "产品摄影"
+                                ],
+                       "suite":  "Higgsfield",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "higgsfield-soul-id",
+                       "dir":  "higgsfield-soul-id",
+                       "type":  "installed",
+                       "category":  "aigc-media",
+                       "category_name":  "AIGC 视觉与视频创作",
+                       "tagline":  "训练个人面部一致性模型（Soul Character），用于固定人物形象的图/视频生成",
+                       "tags":  [
+                                    "Higgsfield",
+                                    "人物一致性"
+                                ],
+                       "suite":  "Higgsfield",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "higgsfield-video-explainer",
+                       "dir":  "higgsfield-video-explainer",
+                       "type":  "installed",
+                       "category":  "aigc-media",
+                       "category_name":  "AIGC 视觉与视频创作",
+                       "tagline":  "兼容旧版 Higgsfield 解说视频工作流的入口技能",
+                       "tags":  [
+                                    "Higgsfield",
+                                    "解说视频"
+                                ],
+                       "suite":  "Higgsfield",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "higgsfield-websites",
+                       "dir":  "higgsfield-websites",
+                       "type":  "installed",
+                       "category":  "aigc-media",
+                       "category_name":  "AIGC 视觉与视频创作",
+                       "tagline":  "通过 Higgsfield CLI 构建与部署全栈网站、应用、多人小游戏及游戏美术资产",
+                       "tags":  [
+                                    "Higgsfield",
+                                    "建站",
+                                    "游戏资产"
+                                ],
+                       "suite":  "Higgsfield",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "higgsfield-youtube-thumbnail",
+                       "dir":  "higgsfield-youtube-thumbnail",
+                       "type":  "installed",
+                       "category":  "aigc-media",
+                       "category_name":  "AIGC 视觉与视频创作",
+                       "tagline":  "制作高点击率 YouTube 横版缩略图与竖版短视频封面",
+                       "tags":  [
+                                    "Higgsfield",
+                                    "封面设计"
+                                ],
+                       "suite":  "Higgsfield",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "html-export",
+                       "dir":  "html-export",
+                       "type":  "installed",
+                       "category":  "frontend-design",
+                       "category_name":  "前端与视觉设计",
+                       "tagline":  "将 HTML 页面或文件夹高质量渲染导出为 PNG 图片或 PPTX 幻灯片",
+                       "tags":  [
+                                    "HTML导出",
+                                    "PPTX",
+                                    "PNG"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "hv-analysis",
+                       "dir":  "hv-analysis",
+                       "type":  "installed",
+                       "category":  "thinking-content",
+                       "category_name":  "思维分析与内容创作",
+                       "tagline":  "横纵分析法深度研究技能（卡兹克方法论）：横向对比竞品/生态、纵向拆解演进逻辑",
+                       "tags":  [
+                                    "深度研究",
+                                    "分析框架"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "i-have-adhd",
+                       "dir":  "i-have-adhd",
+                       "type":  "installed",
+                       "category":  "thinking-content",
+                       "category_name":  "思维分析与内容创作",
+                       "tagline":  "ADHD 友好输出模式：结论和下一步置顶、步骤编号、抑制跑题并给出时间预估",
+                       "tags":  [
+                                    "沟通风格",
+                                    "专注"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "image-to-code",
+                       "dir":  "image-to-code",
+                       "type":  "installed",
+                       "category":  "frontend-design",
+                       "category_name":  "前端与视觉设计",
+                       "tagline":  "先生成高可读性网页视觉设计图，再深度拆解并高保真还原为前端页面代码",
+                       "tags":  [
+                                    "图生代码",
+                                    "前端"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "impeccable",
+                       "dir":  "impeccable",
+                       "type":  "installed",
+                       "category":  "frontend-design",
+                       "category_name":  "前端与视觉设计",
+                       "tagline":  "全维度前端界面设计、审计、打磨、动效、可访问性与设计 Token 优化套件",
+                       "tags":  [
+                                    "前端UI",
+                                    "UX审计",
+                                    "设计系统"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "jianying-editor",
+                       "dir":  "jianying-editor",
+                       "type":  "installed",
+                       "category":  "aigc-media",
+                       "category_name":  "AIGC 视觉与视频创作",
+                       "tagline":  "剪映 AI 自动化剪辑封装 API，支持录屏、素材导入、字幕生成、Web 动效合成与导出",
+                       "tags":  [
+                                    "剪映",
+                                    "视频剪辑",
+                                    "自动化"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/isYangs/jianying-editor-skill",
+                       "github_url":  "https://github.com/isYangs/jianying-editor-skill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "kb-retriever",
+                       "dir":  "kb-retriever",
+                       "type":  "installed",
+                       "category":  "knowledge-docs",
+                       "category_name":  "知识库与素材采集",
+                       "tagline":  "面向本地知识库目录的分层渐进式检索问答助手（支持 Markdown/PDF/Excel）",
+                       "tags":  [
+                                    "知识库检索",
+                                    "文档问答"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "khazix-writer",
+                       "dir":  "khazix-writer",
+                       "type":  "installed",
+                       "category":  "thinking-content",
+                       "category_name":  "思维分析与内容创作",
+                       "tagline":  "按数字生命卡兹克风格将素材/链接/brief 撰写为公众号深度长文",
+                       "tags":  [
+                                    "公众号",
+                                    "长文写作"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "kid-papercraft",
+                       "dir":  "kid-papercraft",
+                       "type":  "installed",
+                       "category":  "aigc-media",
+                       "category_name":  "AIGC 视觉与视频创作",
+                       "tagline":  "儿童折纸定格动画生日祝福视频生成器，含风格锚图、三段剧情首帧与配音字幕方案",
+                       "tags":  [
+                                    "定格动画",
+                                    "儿童视频"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "krouter",
+                       "dir":  "krouter",
+                       "type":  "installed",
+                       "category":  "knowledge-docs",
+                       "category_name":  "知识库与素材采集",
+                       "tagline":  "基于确定性本地检索将任务精准路由到 Obsidian 知识库中的最小有效证据集",
+                       "tags":  [
+                                    "Obsidian",
+                                    "精准检索"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "lark-suite",
+                       "dir":  "lark-suite",
+                       "type":  "installed",
+                       "category":  "ai-dev-ops",
+                       "category_name":  "AI 工具与开发运维",
+                       "tagline":  "飞书/Lark 聚合能力入口，管理文档、审批、妙搭应用、部署与消息协同",
+                       "tags":  [
+                                    "飞书",
+                                    "办公协同"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "lemo-opuscar",
+                       "dir":  "lemo-opuscar",
+                       "type":  "installed",
+                       "category":  "aigc-media",
+                       "category_name":  "AIGC 视觉与视频创作",
+                       "tagline":  "用纯代码导演并制作短片（代码动画/信息图/视觉叙事渲染流水线）",
+                       "tags":  [
+                                    "代码视频",
+                                    "短片制作"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "obsidian-cli",
+                       "dir":  "obsidian-cli",
+                       "type":  "installed",
+                       "category":  "knowledge-docs",
+                       "category_name":  "知识库与素材采集",
+                       "tagline":  "通过 Obsidian CLI 命令行读写、检索、管理笔记与属性，并支持插件/主题开发调试",
+                       "tags":  [
+                                    "Obsidian",
+                                    "CLI"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "officecli",
+                       "dir":  "officecli",
+                       "type":  "installed",
+                       "category":  "knowledge-docs",
+                       "category_name":  "知识库与素材采集",
+                       "tagline":  "命令行创建、解析、校对与修改 Word / Excel / PPT（.docx/.xlsx/.pptx）办公文档",
+                       "tags":  [
+                                    "Office",
+                                    "文档处理",
+                                    "CLI"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  true,
+                       "source_url":  "https://github.com/iOfficeAI/OfficeCLI",
+                       "github_url":  "https://github.com/iOfficeAI/OfficeCLI",
+                       "install_cmd":  "npx skills add iOfficeAI/OfficeCLI"
+                   },
+                   {
+                       "name":  "oil-skill-creator",
+                       "dir":  "oil-skill-creator",
+                       "type":  "installed",
+                       "category":  "ai-dev-ops",
+                       "category_name":  "AI 工具与开发运维",
+                       "tagline":  "创建、评审、整改、发布与商业化规划 Agent Skill 的完整工作流",
+                       "tags":  [
+                                    "Skill制作",
+                                    "审校"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/oil-oil/oil-skill-creator",
+                       "github_url":  "https://github.com/oil-oil/oil-skill-creator",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "opus55-video-prompts",
+                       "dir":  "opus55-video-prompts",
+                       "type":  "installed",
+                       "category":  "aigc-media",
+                       "category_name":  "AIGC 视觉与视频创作",
+                       "tagline":  "本地可检索的 703 条爆款代码视频提示词库（动效/3D/信息图/小游戏，按技术栈标注）",
+                       "tags":  [
+                                    "提示词库",
+                                    "代码视频",
+                                    "动效"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  true,
+                       "source_url":  "https://github.com/yihui-dev/awesome-opus5-5-videos",
+                       "github_url":  "https://github.com/yihui-dev/awesome-opus5-5-videos",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "orca-cli",
+                       "dir":  "orca-cli",
+                       "type":  "installed",
+                       "category":  "ai-dev-ops",
+                       "category_name":  "AI 工具与开发运维",
+                       "tagline":  "通过 orca CLI 操作工作树、终端、仓库、自动化、评论与内置浏览器",
+                       "tags":  [
+                                    "Orca",
+                                    "CLI",
+                                    "工作树"
+                                ],
+                       "suite":  "Orca",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "orca-computer-use",
+                       "dir":  "orca-computer-use",
+                       "type":  "installed",
+                       "category":  "ai-dev-ops",
+                       "category_name":  "AI 工具与开发运维",
+                       "tagline":  "通过 orca computer 后台操控本地桌面应用与外部浏览器 GUI 界面",
+                       "tags":  [
+                                    "Orca",
+                                    "GUI自动化"
+                                ],
+                       "suite":  "Orca",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "orchestration",
+                       "dir":  "orchestration",
+                       "type":  "installed",
+                       "category":  "ai-dev-ops",
+                       "category_name":  "AI 工具与开发运维",
+                       "tagline":  "派发与编排多个 Orca Worker Agent 并行干活、汇报结果与跨 Agent 协作",
+                       "tags":  [
+                                    "Orca",
+                                    "多Agent编排"
+                                ],
+                       "suite":  "Orca",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "planning-with-files-zh",
+                       "dir":  "planning-with-files-zh",
+                       "type":  "installed",
+                       "category":  "ai-dev-ops",
+                       "category_name":  "AI 工具与开发运维",
+                       "tagline":  "持久化文件规划系统，用 task_plan / findings / progress 三个文件管理长程任务",
+                       "tags":  [
+                                    "任务规划",
+                                    "长程Agent"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "prioritization-advisor",
+                       "dir":  "prioritization-advisor",
+                       "type":  "installed",
+                       "category":  "thinking-content",
+                       "category_name":  "思维分析与内容创作",
+                       "tagline":  "根据团队阶段与利益方场景选择 RICE / ICE / 价值成本等优先级排序框架",
+                       "tags":  [
+                                    "产品管理",
+                                    "优先级"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "ralph",
+                       "dir":  "ralph",
+                       "type":  "installed",
+                       "category":  "ai-dev-ops",
+                       "category_name":  "AI 工具与开发运维",
+                       "tagline":  "将产品需求文档（PRD）转换为 Ralph 自主 Agent 系统可执行的 prd.json",
+                       "tags":  [
+                                    "PRD",
+                                    "自动化开发"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "rea-video",
+                       "dir":  "rea-video",
+                       "type":  "installed",
+                       "category":  "aigc-media",
+                       "category_name":  "AIGC 视觉与视频创作",
+                       "tagline":  "逆向拆解参考视频的拍摄/AI/动画构成、后期叠加层、音效卡点与可执行复刻方案",
+                       "tags":  [
+                                    "拉片拆解",
+                                    "复刻"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "sculta",
+                       "dir":  "sculta",
+                       "type":  "installed",
+                       "category":  "aigc-media",
+                       "category_name":  "AIGC 视觉与视频创作",
+                       "tagline":  "纯 Rust 无头 3D 建模引擎，毫秒级生成与导出可 3D 打印的水密模型（GLB/STEP/STL/SVG 等）",
+                       "tags":  [
+                                    "3D建模",
+                                    "CAD",
+                                    "Rust"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  true,
+                       "source_url":  "https://github.com/wrong-nebula/sculta",
+                       "github_url":  "https://github.com/wrong-nebula/sculta",
+                       "install_cmd":  "npx skills add wrong-nebula/sculta"
+                   },
+                   {
+                       "name":  "seedance-20",
+                       "dir":  "seedance-20",
+                       "type":  "installed",
+                       "category":  "aigc-media",
+                       "category_name":  "AIGC 视觉与视频创作",
+                       "tagline":  "Seedance 2.0 多平台视频生成与排障指南（文/图/参考生视频、首尾帧、口型音频与提示词）",
+                       "tags":  [
+                                    "Seedance",
+                                    "视频生成",
+                                    "提示词"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  true,
+                       "source_url":  "https://github.com/Emily2040/seedance-2.0",
+                       "github_url":  "https://github.com/Emily2040/seedance-2.0",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "seedance-25-prompt-helper",
+                       "dir":  "seedance-25-prompt-helper",
+                       "type":  "installed",
+                       "category":  "aigc-media",
+                       "category_name":  "AIGC 视觉与视频创作",
+                       "tagline":  "Seedance 2.5 视频生成/编辑前的结构化 Prompt 编译器，梳理事件、素材职责与主体映射",
+                       "tags":  [
+                                    "Seedance",
+                                    "提示词"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "seedance-storyboard-generator",
+                       "dir":  "seedance-storyboard-generator",
+                       "type":  "installed",
+                       "category":  "aigc-media",
+                       "category_name":  "AIGC 视觉与视频创作",
+                       "tagline":  "将文章/小说/大纲转为 Seedance 2.0 完整剧本、资产提示词与分镜脚本",
+                       "tags":  [
+                                    "Seedance",
+                                    "分镜",
+                                    "漫剧"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "shortfilm-prompt",
+                       "dir":  "shortfilm-prompt",
+                       "type":  "installed",
+                       "category":  "aigc-media",
+                       "category_name":  "AIGC 视觉与视频创作",
+                       "tagline":  "五段式电影感 AI 短片提示词生成器，适用于变形、战斗、亲情催泪等多镜头叙事",
+                       "tags":  [
+                                    "短片",
+                                    "电影感",
+                                    "提示词"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "skill-creator",
+                       "dir":  "skill-creator",
+                       "type":  "installed",
+                       "category":  "ai-dev-ops",
+                       "category_name":  "AI 工具与开发运维",
+                       "tagline":  "官方 Skill 创建、评测、基准对比与触发词描述优化工具",
+                       "tags":  [
+                                    "Skill制作",
+                                    "评测"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "transcript-broll-planner",
+                       "dir":  "transcript-broll-planner",
+                       "type":  "installed",
+                       "category":  "aigc-media",
+                       "category_name":  "AIGC 视觉与视频创作",
+                       "tagline":  "将口播逐字稿/数据讲稿按语义拆分为 B-roll 副镜头规划方案并确认后生成",
+                       "tags":  [
+                                    "B-roll",
+                                    "口播",
+                                    "副镜头"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "ui-ux-pro-max",
+                       "dir":  "ui-ux-pro-max",
+                       "type":  "installed",
+                       "category":  "frontend-design",
+                       "category_name":  "前端与视觉设计",
+                       "tagline":  "带可检索设计知识库的 UI/UX 设计智能辅助技能",
+                       "tags":  [
+                                    "UI/UX",
+                                    "前端"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "user-story",
+                       "dir":  "user-story",
+                       "type":  "installed",
+                       "category":  "thinking-content",
+                       "category_name":  "思维分析与内容创作",
+                       "tagline":  "按 Mike Cohn 格式与 Gherkin 验收标准编写可开发测试的用户故事",
+                       "tags":  [
+                                    "产品管理",
+                                    "用户故事"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/deanpeters/product-manager-prompts",
+                       "github_url":  "https://github.com/deanpeters/product-manager-prompts",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "ux-writer",
+                       "dir":  "ux-writer",
+                       "type":  "installed",
+                       "category":  "frontend-design",
+                       "category_name":  "前端与视觉设计",
+                       "tagline":  "以 UX Writer 视角制定产品语气表并撰写、审校按钮/提示/空状态等界面文案",
+                       "tags":  [
+                                    "界面文案",
+                                    "UX写作"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "video-replica-prompt",
+                       "dir":  "video-replica-prompt",
+                       "type":  "installed",
+                       "category":  "aigc-media",
+                       "category_name":  "AIGC 视觉与视频创作",
+                       "tagline":  "根据参考视频/白膜与角色参考图生成中英对照 AI 视频复刻与换角色提示词",
+                       "tags":  [
+                                    "视频复刻",
+                                    "提示词"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "video-subtitle-remover",
+                       "dir":  "video-subtitle-remover",
+                       "type":  "installed",
+                       "category":  "aigc-media",
+                       "category_name":  "AIGC 视觉与视频创作",
+                       "tagline":  "基于 AI 修复算法去除视频与图片中的硬字幕、花字与水印（支持本机 GPU/CPU）",
+                       "tags":  [
+                                    "去字幕",
+                                    "去水印",
+                                    "视频处理"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "wedding-video-guided-wizard",
+                       "dir":  "wedding-video-guided-wizard",
+                       "type":  "installed",
+                       "category":  "aigc-media",
+                       "category_name":  "AIGC 视觉与视频创作",
+                       "tagline":  "14 步定制婚礼视频向导：从故事采集卡、旁白脚本、生图/生视频提示词到配乐字幕剪辑",
+                       "tags":  [
+                                    "婚礼视频",
+                                    "全流程"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/aaronyi97/wedding-video-guided-wizard",
+                       "github_url":  "https://github.com/aaronyi97/wedding-video-guided-wizard",
+                       "install_cmd":  ""
+                   }
+               ]
+}

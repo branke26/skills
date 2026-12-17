@@ -1,0 +1,35 @@
+{
+  "githubOwner": "branke26",
+  "githubRepo": "skills",
+  "defaultBranch": "main",
+  "includePatterns": [
+    "nb-*"
+  ],
+  "includeNames": [],
+  "excludeNames": [],
+  "excludeDirs": [
+    "data",
+    "__pycache__",
+    "_legacy",
+    ".git",
+    "node_modules",
+    "venv",
+    ".venv",
+    ".pytest_cache"
+  ],
+  "excludeFiles": [
+    "local-env.md",
+    "keep.txt",
+    "folders.txt",
+    "settings.txt",
+    "key.txt",
+    ".env",
+    ".env.*",
+    "*.pyc",
+    "*.pyo",
+    "*.log",
+    "*cookie*",
+    "*secret*"
+  ],
+  "secretPatterns": []
+}

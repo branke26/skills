@@ -1,0 +1,23 @@
+{
+  "skill_name": "nb-kuaipao-video",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "帮我把这张图做成视频 <WORK_DIR>/test.png，镜头慢慢推近就行",
+      "expected_output": "调用 kpv.py gen，默认 5 秒 16:9 720p，生成 mp4 并返回本地路径",
+      "files": ["<WORK_DIR>/test.png"]
+    },
+    {
+      "id": 2,
+      "prompt": "这个人物照片能不能动起来，让ta眨眨眼、头发被风吹一下，5秒左右",
+      "expected_output": "识别为人像 -> 选 9:16，5 秒，提示词写清微动作，提交并下载",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "我有一张产品图，想做个 6 秒的竖屏短视频发小红书",
+      "expected_output": "选 9:16；因为 6 秒超过默认 5 秒，先一句话说明花费再跑（或按用户明确要求直接跑）",
+      "files": []
+    }
+  ]
+}

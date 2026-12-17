@@ -1,0 +1,20 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.tmp
+
+# Python / Node cache
+__pycache__/
+*.pyc
+*.pyo
+node_modules/
+
+# Secrets & local env
+.env
+.env.*
+key.txt
+*cookie*
+*secret*
+local-env.md

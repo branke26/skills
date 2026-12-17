@@ -1,0 +1,8 @@
+# Changelog
+
+记录自建 Skill 的更新。
+
+## 2026-12-18
+- 新增：nb-aigc-direction
+- 更新：nb-tool-guide
+- 移除：nb-prompt-generator、nb-aigc-generate
