@@ -1,6 +1,6 @@
 # Branke Skills
 
-个人整理的 Agent Skills 仓库，收录 17 个自建 Skill（`nb-*`）和 115 个常用第三方 Skill 目录。
+个人整理的 Agent Skills 仓库，收录 18 个自建 Skill（`nb-*`）和 115 个常用第三方 Skill 目录。
 
 ## 安装
 
@@ -16,7 +16,7 @@ npx skills add branke26/skills --skill nb-tool-guide
 
 > 读取 `https://github.com/branke26/skills`，帮我安装 `<Skill 名称>`。
 
-## 自建 Skill（17）
+## 自建 Skill（18）
 
 ### 思维分析与内容创作
 
@@ -42,6 +42,7 @@ npx skills add branke26/skills --skill nb-tool-guide
 | Skill | 说明 |
 |---|---|
 | [nb-question-index](./skills/nb-question-index/SKILL.md) | 管理 Obsidian 问题总台账（Question-Index.md），按五列表格沉淀发问、情境与笔记链接 |
+| [nb-vault-curator](./skills/nb-vault-curator/SKILL.md) | 知识梳理与探索助手：依据指定材料理清笔记、比较观点、探索关联并起草增补、合并或提炼文本（只读） |
 | [nb-vault-save](./skills/nb-vault-save/SKILL.md) | 抓取抖音视频/图文、转写本地录音/文稿并整理成章节化笔记入库，自动同步收件箱索引 |
 | [nb-vault-tender](./skills/nb-vault-tender/SKILL.md) | Obsidian 笔记全生命周期管家：归档、命名、查重、PARA 归位、MOC 挂载与 SOT 维护 |
 | [nb-xhs-download](./skills/nb-xhs-download/SKILL.md) | 纯 HTTP 直取小红书 1080p 高清原片视频，不依赖 yt-dlp 或浏览器插件 |

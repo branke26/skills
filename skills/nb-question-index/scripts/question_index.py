@@ -46,20 +46,37 @@ ID_RE = re.compile(r"^Q(?P<yymmdd>\d{6})-(?P<seq>\d+)$")
 REL_REF_RE = re.compile(r"@(?P<idx>\d+)\b")
 
 
+def is_valid_vault(path: Path) -> bool:
+    return path.is_dir() and (path / "AGENTS.md").is_file() and (path / "00-Inbox").is_dir()
+
+
+def validate_vault(raw_path: str, source: str) -> Path:
+    stripped = raw_path.strip()
+    if not stripped:
+        raise ValueError(f"Invalid Obsidian vault from {source}: empty path")
+    resolved = Path(stripped).expanduser().resolve()
+    if not is_valid_vault(resolved):
+        raise ValueError(
+            f"Invalid Obsidian vault from {source}: {resolved} "
+            "(must be a directory containing file AGENTS.md and directory 00-Inbox)"
+        )
+    return resolved
+
+
 def resolve_vault(vault_arg: str | None) -> Path:
-    if vault_arg:
-        return Path(vault_arg).expanduser().resolve()
+    if vault_arg is not None:
+        return validate_vault(vault_arg, "--vault")
     env_vault = os.environ.get("NB_OBSIDIAN_VAULT")
-    if env_vault:
-        return Path(env_vault).expanduser().resolve()
+    if env_vault is not None and env_vault != "":
+        return validate_vault(env_vault, "NB_OBSIDIAN_VAULT")
     cur = Path.cwd().resolve()
     for candidate in (cur, *cur.parents):
-        if (candidate / "30-Resources").exists() and (candidate / "AGENTS.md").exists():
+        if is_valid_vault(candidate):
             return candidate
-    fallback = Path.home() / "Desktop" / "Obsidian"
-    if fallback.exists():
-        return fallback.resolve()
-    return cur
+    raise FileNotFoundError(
+        f"Obsidian vault not found by searching upward from {cur} "
+        "(requires file AGENTS.md and directory 00-Inbox; pass --vault or set NB_OBSIDIAN_VAULT)"
+    )
 
 
 def sanitize_cell(text: str | None) -> str:

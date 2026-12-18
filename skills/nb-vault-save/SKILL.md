@@ -1,11 +1,16 @@
 ---
 name: nb-vault-save
-description: 收到 v.douyin.com 短链、抖音分享口令、抖音视频或图文笔记，或本地录音（.wav/.mp3/.m4a）、文稿（.txt/.md/.srt），或用户说"存到库里 / 转成文案 / 转写一下 / 保存抖音文案"时立即使用。纯 HTTP 抓取图文并逐图 OCR，视频官方字幕优先、无则本地 Whisper 转写，录音/文稿直接梳理成章节化文案，写入给定路径并同步 Raw 收件箱索引；多链接自动并行、零确认。
-version: 0.8.0
+description: 收到 v.douyin.com 短链、抖音分享口令、抖音视频或图文笔记，或本地录音（.wav/.mp3/.m4a）、文稿（.txt/.md/.srt），或用户说"存到库里 / 转成文案 / 转写一下 / 保存抖音文案"时使用。纯 HTTP 抓取图文并逐图 OCR，视频官方字幕优先、无则走高速转写梯队，录音/文稿梳理成章节化文案，写入给定路径或 00-Inbox/Raw 并同步 Raw-Index.md；不负责命名裁决、PARA 归位或 MOC 维护。
+version: 0.8.2
 date: 2026-12-18
 tags: [Obsidian, notes, vault, action, douyin, transcription]
-compatibility: 需要 Python 3.10+、ffmpeg；转写采用三级自动梯队（Groq 免费云端 whisper-large-v3-turbo → 本地 sherpa-onnx SenseVoiceSmall 多核并行 → faster-whisper 兜底）；Playwright 仅作视频抓取兜底。
+compatibility: 需要 Python 3.10+、ffmpeg；转写采用三级自动梯队（Groq 免费云端 whisper-large-v3-turbo → 本地 sherpa-onnx SenseVoiceSmall 多核并行 → faster-whisper 兜底）；正文组装默认启用同 Key Groq 并发精修（可 --polish none 关闭）；Playwright 仅作视频抓取兜底。
 metadata:
+  nb-handoff: |
+    - 输入：抖音链接/分享口令、本地录音（.wav/.mp3/.m4a 等）或文稿（.txt/.md/.srt），以及可选目标路径
+    - 产出：章节化 Markdown 笔记（默认落 00-Inbox/Raw 并同步 00-Inbox/Raw-Index.md；图文原图落 90 Attachments/douyin-<id>/；非 Raw 路径不动索引）并回报双链与来源
+    - 边界：只负责外部素材取回、转写/整理与落盘；不替 caller 决定最终命名、目录归位或挂 MOC；不删除文件；严禁读取、扫描、引用或写入 00-Inbox/BrAn.KE、回收站（.trash/）、40-Archives 冻结区或凭证
+    - 交给谁由意图决定。原始材料归位、整合、领域 Index 与指定的 MOC 维护交 nb-vault-tender，知识探索交 nb-vault-curator，单句认知捕获交 nb-dialogue-capture，问题台账交 nb-question-index。Binder 负责跨会话记忆、待办账本与节奏提醒（灰度期仅点名运行，试跑 2 轮无误报后可由用户开启每周 1–2 次只读静默巡检），全程零写库，只输出标准交接单交 nb-vault-tender 预览并执行。
   hermes:
     tags: [Obsidian, notes, vault, action, douyin, transcription]
 ---
@@ -28,7 +33,7 @@ metadata:
 
 路径含空格正常处理，文件工具比 shell 安全。
 
-> **Raw 角色**：无主内容默认落 `00-Inbox\Raw`，它是临时收件箱——原始素材先落地，不等于归档。索引 `00-Inbox\Raw-Index.md`（双链清单 + 主题聚类 + 统计）由本 skill 写入时同步维护。
+> **Raw 与知识库目录边界**。缺省只读，库内写入前统一预览，按本次确认范围执行。未指定路径的素材默认放 `00-Inbox/Raw/` 并同步 `00-Inbox/Raw-Index.md`，附件在 `90 Attachments/`。后续 `nb-vault-tender` 按实际项目、`20-Areas/` 及独立领域定位，维护领域 Index。MOC 仅用户主动调用；本 Skill 不跑定时巡检（低频只读静默巡检由 Binder 按灰度规则承接）。
 
 ## Inputs the caller must provide
 
@@ -173,11 +178,11 @@ python "$SKILL_DIR/scripts/verify.py" <工作目录>/audio.wav <输出> 96-102 5
 每次写完必须汇报：
 
 1. **位置**——Obsidian 里**首选用双链** `[[文件名]]`（可带目录：`[[00-Inbox/Raw/文件名.md]]`），点击即打开，这是本机唯一实测可点的写法。
-   - 绝对路径 Markdown 链接（`[名](D:/...)`）在本客户端点不开，空格编码成 `%20` 更会失效——不要写；需要机器可读路径时单独用代码块给出。文件名带 `·`、全角括号、空格时双链原样写、不转义。
+   - 绝对路径 Markdown 链接（形如 `"[名]"` 接 `"(D:/...)"`）在本客户端点不开，空格编码成 `%20` 更会失效——不要写；需要机器可读路径时单独用代码块给出。文件名带 `·`、全角括号、空格时双链原样写、不转义。
 2. **字节数**（确认非空）
 3. **做了什么动作**（新建 / 全量改写 / 定点 patch / 追加章节）
 4. **Frontmatter 是否完整**（缺哪些字段）
-5. **如果 caller 提到别的索引/MOC**：提醒"是否需要顺手更新 `XX/XX.md`？"——**不做**，等 caller 点头
+5. 用户明确要求更新其他 Index 或 MOC 时，交 `nb-vault-tender` 提供对应变更预览。本 Skill 不代写。
 6. **Raw 索引**：是否已同步（清单行 / 聚类 / 统计数字）；查重命中时说明"改写已有笔记，索引未动"
 7. **形态 D / E 取回情况**：图文张数与存放目录、每张是否识别成功（`images-manifest.tsv`）；视频/录音的文案来源（官方字幕 / Whisper / 文稿）与术语存疑项；多链接给清单（链接 → 文件名）；工作目录是否已清理
 
@@ -193,7 +198,7 @@ python "$SKILL_DIR/scripts/verify.py" <工作目录>/audio.wav <输出> 96-102 5
 - **抖音抓取优先纯 HTTP**（ttwid + 分享页 SSR）；Playwright 仅作视频兜底，不用于图文；用了兜底要在汇报里注明
 - 写完**不要**自动归档到 PARA 目录、不要挂 MOC、不要改文件名——文件落在给定的（或默认的 Raw）路径，后续怎么归由 caller 决定
 - **不删除任何笔记或资源文件**，不清空 `.trash/`
-- **不扫描暂存区**（`00 Inbox/RAW/`、`Staging/`、`Base/`、`BrAn.KE/`、`10 Projects/Staging/`）——除非用户明确要求
+- **不扫描禁区与冻结区**：严禁读取、扫描、引用或写入 `00-Inbox/BrAn.KE` 整个目录、回收站（`.trash/`）、`40-Archives/` 冻结区或任何凭证；非明确要求不扫描 `00-Inbox/Raw/` 以外目录
 - **不跨 PARA 移动/重命名已有笔记**；用户要求移动时列出候选方案让用户决定
 
 ## 参考文件

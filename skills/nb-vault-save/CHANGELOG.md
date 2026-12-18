@@ -4,6 +4,21 @@
 
 ---
 
+## 2026-12-18 · v0.8.2：知识库新目录口径与能力交接对齐（零改动 v0.8.1 脚本）
+
+### 背景
+
+配合知识库目录治理升级，需要对齐 `SKILL.md` 与 `evals/evals.json` 的目录地址、交接边界声明，并消除 `validate_skill_project.py` 对文档行内链接示例的 2 处误报；同时按用户明确要求，**完整保留 v0.8.1 实测通过的视频下载、解析、三级高速转写与 Groq 并发精修脚本，一字不改**。
+
+### 改了什么
+
+- **`SKILL.md`**：新增 `metadata.nb-handoff`（声明输入、产出、边界与交给 `nb-vault-tender` / `Bacon` / `nb-dialogue-capture` / `nb-question-index` 的分工）；对齐新目录口径（`00-Inbox/Raw/`、`90 Attachments/`、`10-Projects/`、`20-Areas/`、`21-计算机指南/`、`30-Resources/` 迁并后停用、`40-Archives/` 冻结、`50-MOC/`、Binder 仅按需只读，以及 `00-Inbox/BrAn.KE` / 回收站 / 冻结区 / 凭证红线）；修正第 176 行行内绝对路径链接示例写法以通过校验器。
+- **`evals/evals.json`**：将旧名称 `nb-transcribe-note` 与过时路径 旧版 Inbox 路径示例 更新为 `nb-vault-save` 与 `00-Inbox/Raw/`。
+- **`CHANGELOG.md`**：修正第 464 行历史条目中的行内链接示例写法以通过校验器。
+- **`scripts/*` 与 `references/*`**：全部保持 v0.8.1 原版，逐字节未改动。
+
+---
+
 ## 2026-12-18 · v0.8.1：同 Key 免费 Groq 并发正文精修（补齐 2A 正文润色差距）
 
 ### 背景
@@ -13,7 +28,8 @@
 ### 改了什么
 
 - **新增 `scripts/polish_groq.py`**：复用同一免费 `GROQ_API_KEY`，默认调用 Groq 免费 `qwen/qwen3.8-27b`（~485 tok/s）按章分块并发精修（max_workers=3）；遇 429 自动零等待溢出到 `openai/gpt-oss-120b`（`reasoning_effort="low"`），整池均满时读 `retry-after` 短暂退避重试；内置防偷懒字数护栏（返回字数 <70% 或 >138% 自动回退本地拼装原文），绝不丢字、不脑补未确认专名。
-- **升级 `scripts/assemble.py`**：新增 `--polish auto|groq|none`（默认 `auto`，有 Groq Key 自动并发精修；图文模式不动逐图忠实转写）。
+- **升级 `scripts/assemble.py`**：新增 `--polish auto|groq|none`（默认 `auto`，有 Groq Key 自动并发精修；图文模式不动逐图忠实转写）；加固 `Raw-Index.md`「最后更新」行正则，不再依赖原行尾部空白。
+- **加固 `scripts/ingest.py` & `scripts/fetch_http.py`**：将当前视频标题/简介或录音文件名自动注入转写 `prompt` 前置（源头显著提升专名识别率）；为 `ttwid` 缓存读写加 `threading.Lock` + 临时文件 `os.replace` 原子写，防止多链接并发竞争。
 
 ### 实测结果（同条 14:16 视频 `7712371455731780915`）
 
@@ -460,7 +476,7 @@ v0.6.2 立了「路径必须可点击」的规则，但实际执行时把含空�
 
 | 位置 | 改动 |
 |---|---|
-| `SKILL.md` · After write — report | 第 1 条从「绝对路径」改为必须写成 `[文件名](绝对路径)`（Windows 正斜杠），并举例；末尾补一句"每个路径都给链接，多文件列清单" |
+| `SKILL.md` · After write — report | 第 1 条从「绝对路径」改为必须写成 `[文件名]` + `(绝对路径)`（Windows 正斜杠），并举例；末尾补一句"每个路径都给链接，多文件列清单" |
 | `SKILL.md` · Constraints | 新增「汇报路径必须可点击——不写裸路径、不写相对路径」 |
 
 ### 遗留

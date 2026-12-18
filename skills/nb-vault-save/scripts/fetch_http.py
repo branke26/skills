@@ -12,7 +12,7 @@
   - WAF 质询页（约 2.4KB 含 wafchallenge）
   - SSR 有 _ROUTER_DATA 但无条目数据（约 33KB，ttwid 缺失/失效）
 """
-import json, os, re, sys, tempfile, time, urllib.request
+import json, os, re, sys, tempfile, threading, time, urllib.request
 
 sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")
@@ -32,6 +32,7 @@ def http_req(url, data=None, headers=None, timeout=30):
 
 TTWID_CACHE_PATH = os.path.join(tempfile.gettempdir(), "nb-vault-save-ttwid.json")
 TTWID_TTL_SEC = 86400  # ttwid 实测数天有效，本地缓存 24h，失效自动刷新
+_TTWID_LOCK = threading.Lock()
 
 
 def load_cached_ttwid():
@@ -49,12 +50,24 @@ def load_cached_ttwid():
 
 
 def save_cached_ttwid(cookie):
-    """写入本地 ttwid 缓存（容错，不阻塞主流程）。"""
+    """原子写入本地 ttwid 缓存（防多链接并发写冲突）。"""
     try:
-        with open(TTWID_CACHE_PATH, "w", encoding="utf-8") as f:
+        tmp = f"{TTWID_CACHE_PATH}.{os.getpid()}.{threading.get_ident()}.tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
             json.dump({"ttwid": cookie, "ts": time.time()}, f)
+        os.replace(tmp, TTWID_CACHE_PATH)
     except Exception:
         pass
+
+
+def get_or_register_ttwid(force_refresh=False):
+    """线程安全地获取或刷新 ttwid（多链接冷启动并发时只注册一次）。"""
+    with _TTWID_LOCK:
+        if not force_refresh:
+            cached = load_cached_ttwid()
+            if cached:
+                return cached, True
+        return register_ttwid(), False
 
 
 def register_ttwid():
@@ -139,10 +152,7 @@ def fetch(item, workdir):
     kind, item_id = id_and_type_from_url(landing) if landing else ("video", item.strip())
 
     detail = None
-    ttwid_cookie = load_cached_ttwid()
-    used_cache = bool(ttwid_cookie)
-    if not ttwid_cookie:
-        ttwid_cookie = register_ttwid()
+    ttwid_cookie, used_cache = get_or_register_ttwid(force_refresh=False)
 
     for attempt in (1, 2):
         html = fetch_share_html(item_id, kind, ttwid_cookie)
@@ -155,7 +165,7 @@ def fetch(item, workdir):
         print(f"[warn] SSR 无条目数据（{len(html)} 字节），{src}ttwid 失效，重注册重试 "
               f"({attempt}/2) ...", file=sys.stderr)
         if attempt == 1:
-            ttwid_cookie = register_ttwid()
+            ttwid_cookie, _ = get_or_register_ttwid(force_refresh=True)
     if not detail:
         raise RuntimeError(f"分享页 SSR 拿不到条目数据（html {len(html)} 字节）——"
                            "可能风控/需登录，改走 capture.py 兜底")

@@ -567,8 +567,8 @@ def sync_raw_index(vault, note_stem, cluster, one_liner):
     if new_cluster_created:
         content = _inc_metric(content, "主题聚类", 1)
     content = re.sub(
-        r"(\|\s*最后更新\s*\|\s*)[^|]+(\s*\|)",
-        rf"\g<1>{today} \2",
+        r"(\|\s*最后更新\s*\|\s*)[^|\r\n]+?(\s*\|)",
+        rf"\g<1>{today}\g<2>",
         content,
         count=1,
     )

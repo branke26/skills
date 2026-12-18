@@ -112,22 +112,25 @@ def build_numbered_transcript(transcript_path, out_path):
     return len(out_lines)
 
 
-def default_terms_prompt():
-    """从 references/terms.md 提取简短高频术语偏置（控制在 ~300 字内）。"""
+def build_transcribe_prompt(title_hint=""):
+    """组合简体引导 + 当前视频标题/简介/文件名（含专名线索）+ references/terms.md 偏置。
+    Groq/Whisper prompt 建议控制在 ~420 字以内，把当前条目的标题放在最前权重最高。"""
+    base = "以下是简体中文的普通话口播转写。"
+    clean_hint = re.sub(r"\s+", " ", (title_hint or "")).strip()[:150]
+    head = f"{base}主题：{clean_hint}。" if clean_hint else base
     terms_path = os.path.join(SKILL_DIR, "references", "terms.md")
-    if not os.path.exists(terms_path):
-        return "以下是简体中文的普通话口播转写。"
-    try:
-        with open(terms_path, encoding="utf-8") as f:
-            txt = f.read()
-        # 找 initial_prompt 偏置代码块（如果有）
-        m = re.search(r"```[^\n]*\n(.*?)```", txt, re.S)
-        if m:
-            bias = m.group(1).strip().replace("\n", " ")
-            return ("以下是简体中文的普通话口播转写。" + bias)[:400]
-    except Exception:
-        pass
-    return "以下是简体中文的普通话口播转写。"
+    bias = ""
+    if os.path.exists(terms_path):
+        try:
+            with open(terms_path, encoding="utf-8") as f:
+                txt = f.read()
+            m = re.search(r"```[^\n]*\n(.*?)```", txt, re.S)
+            if m:
+                bias = m.group(1).strip().replace("\n", " ")
+        except Exception:
+            pass
+    combined = f"{head} {bias}".strip() if bias else head
+    return combined[:420]
 
 
 def run_transcribe(audio_path, out_txt, backend="auto", language="auto", prompt=""):
@@ -257,7 +260,7 @@ def process_douyin_link(link, vault, save_video=False, backend="auto", language=
         if not audio_path or not os.path.exists(audio_path):
             raise RuntimeError("未获取到字幕也未获取到音轨")
         tr_path = os.path.join(workdir, "transcript.txt")
-        prompt = default_terms_prompt()
+        prompt = build_transcribe_prompt(meta.get("desc") or "")
         engine, tr_sec = run_transcribe(
             audio_path, tr_path, backend=backend, language=language, prompt=prompt
         )
@@ -301,7 +304,7 @@ def process_local_file(file_path, backend="auto", language="auto"):
     if ext in AUDIO_EXTS:
         res["kind"] = "audio"
         tr_path = os.path.join(workdir, "transcript.txt")
-        prompt = default_terms_prompt()
+        prompt = build_transcribe_prompt(base_name)
         engine, tr_sec = run_transcribe(
             file_path, tr_path, backend=backend, language=language, prompt=prompt
         )

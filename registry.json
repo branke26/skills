@@ -1,6 +1,6 @@
 {
     "schema_version":  "1.1",
-    "generated_at":  "2026-12-18T04:05:53+08:00",
+    "generated_at":  "2026-12-18T23:31:50+08:00",
     "repo":  {
                  "owner":  "branke26",
                  "name":  "skills",
@@ -10,10 +10,10 @@
                  "install_all":  "npx skills add branke26/skills"
              },
     "stats":  {
-                  "self_count":  17,
+                  "self_count":  18,
                   "installed_count":  115,
                   "featured_ext_count":  7,
-                  "total_count":  132,
+                  "total_count":  133,
                   "uncategorized_count":  0
               },
     "categories":  [
@@ -37,9 +37,9 @@
                            "id":  "knowledge-docs",
                            "name":  "知识库与素材采集",
                            "description":  "Obsidian 知识库治理、外部素材抓取转写、文档与办公处理",
-                           "self_count":  4,
+                           "self_count":  5,
                            "installed_count":  6,
-                           "total_count":  10
+                           "total_count":  11
                        },
                        {
                            "id":  "frontend-design",
@@ -161,7 +161,7 @@
                        "category":  "thinking-content",
                        "category_name":  "思维分析与内容创作",
                        "tagline":  "把对话中“消除模糊感”的关键一句话固化为可追溯认知记录，并决定是否升级原子笔记",
-                       "summary":  "把一次交流里“消除我模糊感的那句话”捕获成一条可追溯的认知记录，并判断它是留在捕获流、并入已有笔记，还是升级为原子笔记。 用户只贴一两句、说“记一下 / 这条留着 / 这个说得对 / 帮我固化 / 这句话点破我了 / 存成认知”时使用； 也用于“升级这条 / 给它加个适用条件 / 这条要修正 / 拆成两条 / 标为通用”。 只做捕获和记录，不做概念澄清、诊断、命名、归位或 MOC 维护。",
+                       "summary":  "把交流里消除模糊感的话整理为认知种子，分开原话与第一视角判断。用户说“记一下、这条留着、存成认知”或要升级、补充条件、修正已有种子时使用。先预览，获批后仅写当天捕获文件并维护去向。纯感叹不收，不连带录入问题台账或正式笔记。",
                        "tags":  [
                                     "认知捕获",
                                     "笔记"
@@ -173,7 +173,7 @@
                        "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-dialogue-capture/SKILL.md",
                        "install_cmd":  "npx skills add branke26/skills --skill nb-dialogue-capture",
                        "file_count":  1,
-                       "updated_at":  "2026-11-02"
+                       "updated_at":  "2026-12-18"
                    },
                    {
                        "name":  "nb-image-gen",
@@ -246,7 +246,7 @@
                        "category":  "knowledge-docs",
                        "category_name":  "知识库与素材采集",
                        "tagline":  "管理 Obsidian 问题总台账（Question-Index.md），按五列表格沉淀发问、情境与笔记链接",
-                       "summary":  "管理 Obsidian 问题总台账（00-Inbox/Question-Index.md），按 5 列单表记录发问、当时情境与独立笔记链接。当用户要求把问题记进问题索引、事后回顾整段对话拆解记录多个问题、更新或检索历史问题、或整理问题主题分类时使用；不负责外部素材采集、单句摘录或既有笔记的跨目录搬迁整理。",
+                       "summary":  "管理 Obsidian 问题总台账（00-Inbox/Question-Index.md），按 5 列单表记录发问、情境卡点与笔记链接；缺省只读，写前统一一次预览并按获批范围执行。当用户要求记录问题、事后拆解多轮对话、更新或检索历史问题、整理主题分类时使用；独管台账，不负责正式笔记归位、查重、深化或 MOC（交 nb-vault-tender），不负责单句认知捕获（交 nb-dialogue-capture）与外部素材采集（交 nb-vault-save）。",
                        "tags":  [
                                     "Obsidian",
                                     "问题索引"
@@ -258,7 +258,7 @@
                        "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-question-index/SKILL.md",
                        "install_cmd":  "npx skills add branke26/skills --skill nb-question-index",
                        "file_count":  4,
-                       "updated_at":  "2026-12-16"
+                       "updated_at":  "2026-12-18"
                    },
                    {
                        "name":  "nb-skill-fit",
@@ -369,13 +369,35 @@
                        "updated_at":  "2026-11-09"
                    },
                    {
+                       "name":  "nb-vault-curator",
+                       "dir":  "nb-vault-curator",
+                       "type":  "self",
+                       "category":  "knowledge-docs",
+                       "category_name":  "知识库与素材采集",
+                       "tagline":  "知识梳理与探索助手：依据指定材料理清笔记、比较观点、探索关联并起草增补、合并或提炼文本（只读）",
+                       "summary":  "当用户想理清笔记、比较观点、探索关联、重组素材或设计知识地图时，依据指定材料引导思考。接收 nb-vault-tender 指定的 Inbox、进行中项目或结项任务，核对内容覆盖、增量与冲突，并起草增补、摘取、合并、修订或提炼文本。全程只读，草稿交回 Tender 统一预览和获批执行。",
+                       "tags":  [
+                                    "知识梳理",
+                                    "笔记关联",
+                                    "Obsidian"
+                                ],
+                       "featured":  false,
+                       "path":  "skills/nb-vault-curator",
+                       "github_url":  "https://github.com/branke26/skills/tree/main/skills/nb-vault-curator",
+                       "skill_md_url":  "https://github.com/branke26/skills/blob/main/skills/nb-vault-curator/SKILL.md",
+                       "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-vault-curator/SKILL.md",
+                       "install_cmd":  "npx skills add branke26/skills --skill nb-vault-curator",
+                       "file_count":  2,
+                       "updated_at":  "2026-12-18"
+                   },
+                   {
                        "name":  "nb-vault-save",
                        "dir":  "nb-vault-save",
                        "type":  "self",
                        "category":  "knowledge-docs",
                        "category_name":  "知识库与素材采集",
                        "tagline":  "抓取抖音视频/图文、转写本地录音/文稿并整理成章节化笔记入库，自动同步收件箱索引",
-                       "summary":  "收到 v.douyin.com 短链、抖音分享口令、抖音视频或图文笔记，或本地录音（.wav/.mp3/.m4a）、文稿（.txt/.md/.srt），或用户说\"存到库里 / 转成文案 / 转写一下 / 保存抖音文案\"时立即使用。纯 HTTP 抓取图文并逐图 OCR，视频官方字幕优先、无则本地 Whisper 转写，录音/文稿直接梳理成章节化文案，写入给定路径并同步 Raw 收件箱索引；多链接自动并行、零确认。",
+                       "summary":  "收到 v.douyin.com 短链、抖音分享口令、抖音视频或图文笔记，或本地录音（.wav/.mp3/.m4a）、文稿（.txt/.md/.srt），或用户说\"存到库里 / 转成文案 / 转写一下 / 保存抖音文案\"时使用。纯 HTTP 抓取图文并逐图 OCR，视频官方字幕优先、无则走高速转写梯队，录音/文稿梳理成章节化文案，写入给定路径或 00-Inbox/Raw 并同步 Raw-Index.md；不负责命名裁决、PARA 归位或 MOC 维护。",
                        "tags":  [
                                     "Obsidian",
                                     "抖音采集",
@@ -397,7 +419,7 @@
                        "category":  "knowledge-docs",
                        "category_name":  "知识库与素材采集",
                        "tagline":  "Obsidian 笔记全生命周期管家：归档、命名、查重、PARA 归位、MOC 挂载与 SOT 维护",
-                       "summary":  "笔记全生命周期管理——归档 / 命名 / 查重 / PARA 归位 / MOC 挂载与建索引 / 库扫描 / SOT 维护 / 批量收纳 / 碎片整理。当用户问\"存哪\"、\"存哪里\"、\"这个存哪\"、\"放哪\"、\"放哪里\"、\"放哪个文件夹\"、\"该存到哪\"、\"归位\"、\"这个属于哪个文件夹\"、\"建 MOC\"、\"去重\"、\"合并笔记\"、\"扫描知识库\"、\"维护 SOT\"、\"查重\"、\"命名\"、\"归档\"、\"处理收件箱\"时使用本 skill；用户在某篇 md 笔记正文里写下\"存哪/放哪/这个归到哪\"这类提问时，同样触发本 skill，并把该笔记本身作为待归位对象。",
+                       "summary":  "用户说“帮我消化 Inbox”“清理积压”“项目进行中提炼”，或主动要求保存 Markdown、命名归位、查重整合、处理原件、维护目录或领域 Index、归档项目、检查引用或写入知识地图时使用。结合实际索引和正文判断增量、处理方式与原件去向，统一预览，经确认后按项执行。",
                        "tags":  [
                                     "Obsidian",
                                     "PARA",
@@ -409,7 +431,7 @@
                        "skill_md_url":  "https://github.com/branke26/skills/blob/main/skills/nb-vault-tender/SKILL.md",
                        "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-vault-tender/SKILL.md",
                        "install_cmd":  "npx skills add branke26/skills --skill nb-vault-tender",
-                       "file_count":  1,
+                       "file_count":  12,
                        "updated_at":  "2026-12-18"
                    },
                    {
