@@ -1,6 +1,6 @@
 # Branke Skills
 
-个人整理的 Agent Skills 仓库，收录 18 个自建 Skill（`nb-*`）和 115 个常用第三方 Skill 目录。
+个人整理的 Agent Skills 仓库，收录 19 个自建 Skill（`nb-*`）和 115 个常用第三方 Skill 目录。
 
 ## 安装
 
@@ -16,7 +16,7 @@ npx skills add branke26/skills --skill nb-tool-guide
 
 > 读取 `https://github.com/branke26/skills`，帮我安装 `<Skill 名称>`。
 
-## 自建 Skill（18）
+## 自建 Skill（19）
 
 ### 思维分析与内容创作
 
@@ -55,6 +55,7 @@ npx skills add branke26/skills --skill nb-tool-guide
 | [nb-skill-fit](./skills/nb-skill-fit/SKILL.md) | 结合具体任务评估某个 Skill 值不值得走、该用哪一段，输出「取舍单」和「使用单」 |
 | [nb-skills-sync](./skills/nb-skills-sync/SKILL.md) | 维护全局与项目级 Skill 双端 junction 挂载，并一键安检发布自建 Skill 到 GitHub 仓库 |
 | [nb-tool-guide](./skills/nb-tool-guide/SKILL.md) | 用大白话介绍 AI 工具/Skill/CLI/GitHub 项目，给出有依据、可照抄的常规与非常规用法 |
+| [nb-workspace-rules](./skills/nb-workspace-rules/SKILL.md) | 为项目或文件夹设计、诊断和精简长期规则文件（AGENTS.md、CLAUDE.md、Cursor rules 等），先勘察再提案 |
 
 ## 第三方 Skill（115）
 

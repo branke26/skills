@@ -2,6 +2,9 @@
 
 记录自建 Skill 的更新。
 
+## 2026-12-19
+- 新增：nb-workspace-rules
+
 ## 2026-12-18
 - 新增：nb-vault-curator
 - 更新：nb-dialogue-capture、nb-question-index、nb-vault-save、nb-vault-tender

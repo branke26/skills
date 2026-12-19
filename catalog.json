@@ -110,6 +110,11 @@
       "tags": ["工具科普", "用法指南"],
       "featured": true
     },
+    "nb-workspace-rules": {
+      "category": "ai-dev-ops",
+      "tagline": "为项目或文件夹设计、诊断和精简长期规则文件（AGENTS.md、CLAUDE.md、Cursor rules 等），先勘察再提案",
+      "tags": ["AGENTS.md", "规则设计", "工作区"]
+    },
     "nb-skill-fit": {
       "category": "ai-dev-ops",
       "tagline": "结合具体任务评估某个 Skill 值不值得走、该用哪一段，输出「取舍单」和「使用单」",

@@ -1,6 +1,6 @@
 {
     "schema_version":  "1.1",
-    "generated_at":  "2026-12-18T23:31:50+08:00",
+    "generated_at":  "2026-12-19T23:30:47+08:00",
     "repo":  {
                  "owner":  "branke26",
                  "name":  "skills",
@@ -10,10 +10,10 @@
                  "install_all":  "npx skills add branke26/skills"
              },
     "stats":  {
-                  "self_count":  18,
+                  "self_count":  19,
                   "installed_count":  115,
                   "featured_ext_count":  7,
-                  "total_count":  133,
+                  "total_count":  134,
                   "uncategorized_count":  0
               },
     "categories":  [
@@ -53,9 +53,9 @@
                            "id":  "ai-dev-ops",
                            "name":  "AI 工具与开发运维",
                            "description":  "Skill 评估制作与同步、编码审查、Agent 协作与效率自动化",
-                           "self_count":  4,
+                           "self_count":  5,
                            "installed_count":  15,
-                           "total_count":  19
+                           "total_count":  20
                        },
                        {
                            "id":  "business-dbskill",
@@ -433,6 +433,28 @@
                        "install_cmd":  "npx skills add branke26/skills --skill nb-vault-tender",
                        "file_count":  12,
                        "updated_at":  "2026-12-18"
+                   },
+                   {
+                       "name":  "nb-workspace-rules",
+                       "dir":  "nb-workspace-rules",
+                       "type":  "self",
+                       "category":  "ai-dev-ops",
+                       "category_name":  "AI 工具与开发运维",
+                       "tagline":  "为项目或文件夹设计、诊断和精简长期规则文件（AGENTS.md、CLAUDE.md、Cursor rules 等），先勘察再提案",
+                       "summary":  "为任意项目、工作区或普通文件夹设计、诊断和迭代长期规则文件（面向 AI 工具如 AGENTS.md、CLAUDE.md、Cursor rules、系统提示词，或面向人类与团队的协作、写作、审核与目录规范）。当用户要求“给这个目录定规矩”“这里需要规则文件吗”“诊断或精简现有规则”“为什么这条规则没生效/过度执行”时使用，支持开发、剪辑、设计、AIGC、知识库、混合及用途未定的目录。只在讨论、起草、评审或修改规则本身时使用；日常执行项目任务、整理文件、写一次性任务提示词或制作 Skill 本身时不触发。",
+                       "tags":  [
+                                    "AGENTS.md",
+                                    "规则设计",
+                                    "工作区"
+                                ],
+                       "featured":  false,
+                       "path":  "skills/nb-workspace-rules",
+                       "github_url":  "https://github.com/branke26/skills/tree/main/skills/nb-workspace-rules",
+                       "skill_md_url":  "https://github.com/branke26/skills/blob/main/skills/nb-workspace-rules/SKILL.md",
+                       "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-workspace-rules/SKILL.md",
+                       "install_cmd":  "npx skills add branke26/skills --skill nb-workspace-rules",
+                       "file_count":  5,
+                       "updated_at":  "2026-12-19"
                    },
                    {
                        "name":  "nb-xhs-download",

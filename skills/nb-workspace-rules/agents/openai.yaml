@@ -1,0 +1,4 @@
+interface:
+  display_name: "nb-workspace-rules（工作目录规则设计与诊断）"
+  short_description: "先只读勘察项目或文件夹现场，按执行者与风险场景起草、诊断和迭代长期规则文件"
+  default_prompt: "用 $nb-workspace-rules 先只读了解当前目录现场，判断是否需要长期规则文件；已有规则时先做诊断再给最小修法。"
