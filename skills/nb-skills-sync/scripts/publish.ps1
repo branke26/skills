@@ -596,7 +596,22 @@ if ($Action -eq 'sync') {
         skills         = $allSkills
     }
     $registryJson = ($registry | ConvertTo-Json -Depth 8) + "`n"
-    Write-Utf8File -Path (Join-Path $resolvedRepo 'registry.json') -Content $registryJson
+    # 内容除了 generated_at 之外完全没变时，保留旧文件（避免每天只改时间戳产生无意义提交）
+    $registryPath = Join-Path $resolvedRepo 'registry.json'
+    $skipRegistryWrite = $false
+    if (Test-Path -LiteralPath $registryPath) {
+        try {
+            $oldRegistryRaw = [System.IO.File]::ReadAllText($registryPath, $Utf8NoBom)
+            $oldRegistryObj = $oldRegistryRaw | ConvertFrom-Json
+            $oldRegistryObj.generated_at = $registry['generated_at']
+            $normalizedOld = ($oldRegistryObj | ConvertTo-Json -Depth 8) + "`n"
+            if ($normalizedOld -eq $registryJson) { $skipRegistryWrite = $true }
+        } catch {}
+    }
+    if (-not $skipRegistryWrite) {
+        Write-Utf8File -Path $registryPath -Content $registryJson
+    }
+    $registryJson = [System.IO.File]::ReadAllText($registryPath, $Utf8NoBom)
 
     # --- Build README.md ---
     $md = New-Object System.Collections.Generic.List[string]
