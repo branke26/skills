@@ -37,97 +37,171 @@
     "nb-concept-decon": {
       "category": "thinking-content",
       "tagline": "用维特根斯坦语言哲学将模糊概念拆解到原子级，明确每个词的边界与含义",
-      "tags": ["概念拆解", "哲学", "思考"]
+      "tags": [
+        "概念拆解",
+        "哲学",
+        "思考"
+      ]
     },
     "nb-article-relation": {
       "category": "thinking-content",
       "tagline": "比对两篇或多篇文本/笔记的关系结构，提炼共识、冲突、独有命题与桥接点",
-      "tags": ["文本比对", "结构分析"]
+      "tags": [
+        "文本比对",
+        "结构分析"
+      ]
     },
     "nb-outline-distiller": {
       "category": "thinking-content",
       "tagline": "手动触发的大纲整理工具，支持按主线提炼结构化大纲或逐字保留原文",
-      "tags": ["大纲提炼", "笔记整理"]
+      "tags": [
+        "大纲提炼",
+        "笔记整理"
+      ]
+    },
+    "nb-precise-naming": {
+      "category": "thinking-content",
+      "tagline": "反查精准命名：找出能用更准术语、概念重定义或自造精准词表达的地方，每处给 1 个最准的说法",
+      "tags": [
+        "命名",
+        "术语",
+        "表达"
+      ]
     },
     "nb-topic-contention": {
       "category": "thinking-content",
       "tagline": "选题争点工作台：评估文章/口播想法是否值得讲、核心争点在哪、半成品哪里没打中",
-      "tags": ["选题", "争点", "自媒体"]
+      "tags": [
+        "选题",
+        "争点",
+        "自媒体"
+      ]
     },
     "nb-aigc-direction": {
       "category": "aigc-media",
       "tagline": "写提示词前探寻 AIGC 图片/视频的画面方向：看图拆解、拉开方向对比并输出通用视觉简报",
-      "tags": ["视觉方向", "创意总监", "AIGC"]
+      "tags": [
+        "视觉方向",
+        "创意总监",
+        "AIGC"
+      ]
     },
     "nb-image-gen": {
       "category": "aigc-media",
       "tagline": "一句话直出成品图：自动定比例/模型、上传参考图、提交轮询并下载展示（献丑平台）",
-      "tags": ["文生图", "图生图", "自动化"]
+      "tags": [
+        "文生图",
+        "图生图",
+        "自动化"
+      ]
     },
     "nb-kuaipao-video": {
       "category": "aigc-media",
       "tagline": "将本地图片通过快跑 Seedance 2.5 一键生成视频，自动提交、轮询并下载 MP4",
-      "tags": ["图生视频", "Seedance"]
+      "tags": [
+        "图生视频",
+        "Seedance"
+      ]
     },
     "nb-storyboard-3x3gc": {
       "category": "aigc-media",
       "tagline": "把剧情/文案制作成 3×3 九宫格分镜，确认后重制独立关键帧并输出分段图生视频提示词",
-      "tags": ["分镜", "九宫格", "视频"]
+      "tags": [
+        "分镜",
+        "九宫格",
+        "视频"
+      ]
     },
     "nb-obsidian-capture": {
       "category": "knowledge-docs",
       "tagline": "记录对话中值得保留的问题、判断或表达，按库根授权纯追加写入 Obsidian 并回显位置",
-      "tags": ["Obsidian", "认知捕获", "问题记录"]
+      "tags": [
+        "Obsidian",
+        "认知捕获",
+        "问题记录"
+      ]
     },
     "nb-obsidian-save": {
       "category": "knowledge-docs",
       "tagline": "抓取抖音视频/图文、转写本地录音或文稿，整理成文案落入 Obsidian 00-Inbox/Raw 并登记索引",
-      "tags": ["Obsidian", "抖音采集", "语音转写"]
+      "tags": [
+        "Obsidian",
+        "抖音采集",
+        "语音转写"
+      ]
     },
     "nb-obsidian-tender": {
       "category": "knowledge-docs",
       "tagline": "基于 Obsidian 库内材料查找、起草正式笔记、消化 Inbox、维护导读与归档，先只读预览再获批执行",
-      "tags": ["Obsidian", "笔记整理", "MOC"]
+      "tags": [
+        "Obsidian",
+        "笔记整理",
+        "MOC"
+      ]
     },
     "nb-xhs-download": {
       "category": "knowledge-docs",
       "tagline": "纯 HTTP 直取小红书 1080p 高清原片视频，不依赖 yt-dlp 或浏览器插件",
-      "tags": ["小红书", "视频下载"]
+      "tags": [
+        "小红书",
+        "视频下载"
+      ]
     },
     "nb-tool-guide": {
       "category": "ai-dev-ops",
       "tagline": "用大白话介绍 AI 工具/Skill/CLI/GitHub 项目，给出有依据、可照抄的常规与非常规用法",
-      "tags": ["工具科普", "用法指南"],
+      "tags": [
+        "工具科普",
+        "用法指南"
+      ],
       "featured": true
     },
     "nb-workspace-rules": {
       "category": "ai-dev-ops",
       "tagline": "为项目或文件夹设计、诊断和精简长期规则文件（AGENTS.md、CLAUDE.md、Cursor rules 等），先勘察再提案",
-      "tags": ["AGENTS.md", "规则设计", "工作区"]
+      "tags": [
+        "AGENTS.md",
+        "规则设计",
+        "工作区"
+      ]
     },
     "nb-skill-fit": {
       "category": "ai-dev-ops",
       "tagline": "结合具体任务评估某个 Skill 值不值得走、该用哪一段，输出「取舍单」和「使用单」",
-      "tags": ["Skill评估", "选型"]
+      "tags": [
+        "Skill评估",
+        "选型"
+      ]
     },
     "nb-skills-sync": {
       "category": "ai-dev-ops",
       "tagline": "维护全局与项目级 Skill 双端 junction 挂载，并一键安检发布自建 Skill 到 GitHub 仓库",
-      "tags": ["Skill运维", "同步", "GitHub"]
+      "tags": [
+        "Skill运维",
+        "同步",
+        "GitHub"
+      ]
     },
     "nb-desktop-clean": {
       "category": "ai-dev-ops",
       "tagline": "按固定名单与文件夹策略清理 Windows 桌面并移入归档盒，先演练确认再执行、支持撤销",
-      "tags": ["桌面清理", "Windows", "自动化"]
+      "tags": [
+        "桌面清理",
+        "Windows",
+        "自动化"
+      ]
     },
-
     "book-to-skill": {
       "category": "knowledge-docs",
       "tagline": "将电子书与文档（PDF/EPUB/DOCX/MD 等）提炼为结构化 Agent Skill，沉淀思维模型与原则",
       "source_url": "https://github.com/virgiliojr94/book-to-skill",
       "install_cmd": "npx skills add virgiliojr94/book-to-skill",
       "license": "MIT",
-      "tags": ["书籍提炼", "知识库", "Skill制作"],
+      "tags": [
+        "书籍提炼",
+        "知识库",
+        "Skill制作"
+      ],
       "featured": true
     },
     "sculta": {
@@ -135,7 +209,11 @@
       "tagline": "纯 Rust 无头 3D 建模引擎，毫秒级生成与导出可 3D 打印的水密模型（GLB/STEP/STL/SVG 等）",
       "source_url": "https://github.com/wrong-nebula/sculta",
       "install_cmd": "npx skills add wrong-nebula/sculta",
-      "tags": ["3D建模", "CAD", "Rust"],
+      "tags": [
+        "3D建模",
+        "CAD",
+        "Rust"
+      ],
       "featured": true
     },
     "officecli": {
@@ -143,7 +221,11 @@
       "tagline": "命令行创建、解析、校对与修改 Word / Excel / PPT（.docx/.xlsx/.pptx）办公文档",
       "source_url": "https://github.com/iOfficeAI/OfficeCLI",
       "install_cmd": "npx skills add iOfficeAI/OfficeCLI",
-      "tags": ["Office", "文档处理", "CLI"],
+      "tags": [
+        "Office",
+        "文档处理",
+        "CLI"
+      ],
       "featured": true
     },
     "darwin-skill": {
@@ -151,7 +233,10 @@
       "tagline": "达尔文 Skill 自动优化器：按 8 维度量表评测 SKILL.md，并用版本迭代验证优化效果",
       "source_url": "https://github.com/alchaincyf/darwin-skill",
       "install_cmd": "npx skills add alchaincyf/darwin-skill",
-      "tags": ["Skill优化", "评测"],
+      "tags": [
+        "Skill优化",
+        "评测"
+      ],
       "featured": true
     },
     "guizang-ppt-skill": {
@@ -159,678 +244,1022 @@
       "tagline": "生成横向翻页单文件网页 PPT（含电子杂志风与瑞士国际主义风、WebGL 背景与模板）",
       "source_url": "https://github.com/op7418/guizang-ppt-skill",
       "install_cmd": "npx skills add op7418/guizang-ppt-skill",
-      "tags": ["PPT", "网页演示", "设计"],
+      "tags": [
+        "PPT",
+        "网页演示",
+        "设计"
+      ],
       "featured": true
     },
     "opus55-video-prompts": {
       "category": "aigc-media",
       "tagline": "本地可检索的 703 条爆款代码视频提示词库（动效/3D/信息图/小游戏，按技术栈标注）",
       "source_url": "https://github.com/yihui-dev/awesome-opus5-5-videos",
-      "tags": ["提示词库", "代码视频", "动效"],
+      "tags": [
+        "提示词库",
+        "代码视频",
+        "动效"
+      ],
       "featured": true
     },
     "seedance-20": {
       "category": "aigc-media",
       "tagline": "Seedance 2.0 多平台视频生成与排障指南（文/图/参考生视频、首尾帧、口型音频与提示词）",
       "source_url": "https://github.com/Emily2040/seedance-2.0",
-      "tags": ["Seedance", "视频生成", "提示词"],
+      "tags": [
+        "Seedance",
+        "视频生成",
+        "提示词"
+      ],
       "featured": true
     },
     "jianying-editor": {
       "category": "aigc-media",
       "tagline": "剪映 AI 自动化剪辑封装 API，支持录屏、素材导入、字幕生成、Web 动效合成与导出",
       "source_url": "https://github.com/isYangs/jianying-editor-skill",
-      "tags": ["剪映", "视频剪辑", "自动化"]
+      "tags": [
+        "剪映",
+        "视频剪辑",
+        "自动化"
+      ]
     },
     "oil-skill-creator": {
       "category": "ai-dev-ops",
       "tagline": "创建、评审、整改、发布与商业化规划 Agent Skill 的完整工作流",
       "source_url": "https://github.com/oil-oil/oil-skill-creator",
-      "tags": ["Skill制作", "审校"]
+      "tags": [
+        "Skill制作",
+        "审校"
+      ]
     },
     "cinematic-director": {
       "category": "aigc-media",
       "tagline": "影视导演与预演总监角色，规划电影感镜头语言、分镜与视觉叙事",
       "source_url": "https://github.com/wuwangzhang1216/DirectorSKILL",
-      "tags": ["导演", "分镜", "影视"]
+      "tags": [
+        "导演",
+        "分镜",
+        "影视"
+      ]
     },
     "wedding-video-guided-wizard": {
       "category": "aigc-media",
       "tagline": "14 步定制婚礼视频向导：从故事采集卡、旁白脚本、生图/生视频提示词到配乐字幕剪辑",
       "source_url": "https://github.com/aaronyi97/wedding-video-guided-wizard",
-      "tags": ["婚礼视频", "全流程"]
+      "tags": [
+        "婚礼视频",
+        "全流程"
+      ]
     },
     "user-story": {
       "category": "thinking-content",
       "tagline": "按 Mike Cohn 格式与 Gherkin 验收标准编写可开发测试的用户故事",
       "source_url": "https://github.com/deanpeters/product-manager-prompts",
-      "tags": ["产品管理", "用户故事"]
+      "tags": [
+        "产品管理",
+        "用户故事"
+      ]
     },
-
     "aigc-video-script": {
       "category": "aigc-media",
       "tagline": "按投放目的（带货 UGC/口播/剧情/情绪片等）产出 AIGC 视频结构表、镜头表与逐镜提示词",
-      "tags": ["视频脚本", "分镜"]
+      "tags": [
+        "视频脚本",
+        "分镜"
+      ]
     },
     "blender-workflow": {
       "category": "aigc-media",
       "tagline": "在 Blender 中制作或修改 3D 模型、场景、动画与运镜，交付可编辑工程及渲染成果",
-      "tags": ["Blender", "3D", "渲染"]
+      "tags": [
+        "Blender",
+        "3D",
+        "渲染"
+      ]
     },
     "dreamina-canvas-cli": {
       "category": "aigc-media",
       "tagline": "通过即梦（Dreamina）CLI 完成图片、视频、音频、3D 模型生成与即梦画布管理",
-      "tags": ["即梦", "多模态生成"]
+      "tags": [
+        "即梦",
+        "多模态生成"
+      ]
     },
     "frame-smith": {
       "category": "aigc-media",
       "tagline": "将需求编排为 Remotion 宣传片/竖屏动效合成代码，规划节拍时间轴并注册合成组件",
-      "tags": ["Remotion", "动效视频", "代码视频"]
+      "tags": [
+        "Remotion",
+        "动效视频",
+        "代码视频"
+      ]
     },
     "h3-prompt-expert": {
       "category": "aigc-media",
       "tagline": "将视频创意、关键帧与多模态参考整理为官方 MiniMax H3 视频提示词",
-      "tags": ["MiniMax", "视频提示词"]
+      "tags": [
+        "MiniMax",
+        "视频提示词"
+      ]
     },
     "kid-papercraft": {
       "category": "aigc-media",
       "tagline": "儿童折纸定格动画生日祝福视频生成器，含风格锚图、三段剧情首帧与配音字幕方案",
-      "tags": ["定格动画", "儿童视频"]
+      "tags": [
+        "定格动画",
+        "儿童视频"
+      ]
     },
     "lemo-opuscar": {
       "category": "aigc-media",
       "tagline": "用纯代码导演并制作短片（代码动画/信息图/视觉叙事渲染流水线）",
-      "tags": ["代码视频", "短片制作"]
+      "tags": [
+        "代码视频",
+        "短片制作"
+      ]
     },
     "rea-video": {
       "category": "aigc-media",
       "tagline": "逆向拆解参考视频的拍摄/AI/动画构成、后期叠加层、音效卡点与可执行复刻方案",
-      "tags": ["拉片拆解", "复刻"]
+      "tags": [
+        "拉片拆解",
+        "复刻"
+      ]
     },
     "seedance-25-prompt-helper": {
       "category": "aigc-media",
       "tagline": "Seedance 2.5 视频生成/编辑前的结构化 Prompt 编译器，梳理事件、素材职责与主体映射",
-      "tags": ["Seedance", "提示词"]
+      "tags": [
+        "Seedance",
+        "提示词"
+      ]
     },
     "seedance-storyboard-generator": {
       "category": "aigc-media",
       "tagline": "将文章/小说/大纲转为 Seedance 2.0 完整剧本、资产提示词与分镜脚本",
-      "tags": ["Seedance", "分镜", "漫剧"]
+      "tags": [
+        "Seedance",
+        "分镜",
+        "漫剧"
+      ]
     },
     "shortfilm-prompt": {
       "category": "aigc-media",
       "tagline": "五段式电影感 AI 短片提示词生成器，适用于变形、战斗、亲情催泪等多镜头叙事",
-      "tags": ["短片", "电影感", "提示词"]
+      "tags": [
+        "短片",
+        "电影感",
+        "提示词"
+      ]
     },
     "transcript-broll-planner": {
       "category": "aigc-media",
       "tagline": "将口播逐字稿/数据讲稿按语义拆分为 B-roll 副镜头规划方案并确认后生成",
-      "tags": ["B-roll", "口播", "副镜头"]
+      "tags": [
+        "B-roll",
+        "口播",
+        "副镜头"
+      ]
     },
     "video-replica-prompt": {
       "category": "aigc-media",
       "tagline": "根据参考视频/白膜与角色参考图生成中英对照 AI 视频复刻与换角色提示词",
-      "tags": ["视频复刻", "提示词"]
+      "tags": [
+        "视频复刻",
+        "提示词"
+      ]
     },
     "video-subtitle-remover": {
       "category": "aigc-media",
       "tagline": "基于 AI 修复算法去除视频与图片中的硬字幕、花字与水印（支持本机 GPU/CPU）",
-      "tags": ["去字幕", "去水印", "视频处理"]
+      "tags": [
+        "去字幕",
+        "去水印",
+        "视频处理"
+      ]
     },
     "higgsfield-brandkit": {
       "category": "aigc-media",
       "suite": "Higgsfield",
       "tagline": "通过 Higgsfield CLI 生成完整品牌视觉系统（配色、Logo、包装、物料与品牌手册）",
-      "tags": ["Higgsfield", "品牌视觉"]
+      "tags": [
+        "Higgsfield",
+        "品牌视觉"
+      ]
     },
     "higgsfield-faceless-video": {
       "category": "aigc-media",
       "suite": "Higgsfield",
       "tagline": "制作无人出镜的解说片、纪录片、绘本故事或儿童音乐视频",
-      "tags": ["Higgsfield", "解说视频"]
+      "tags": [
+        "Higgsfield",
+        "解说视频"
+      ]
     },
     "higgsfield-generate": {
       "category": "aigc-media",
       "suite": "Higgsfield",
       "tagline": "通过 Higgsfield 生成图片、视频、3D、音频、UGC 广告与爆款潜力分析",
-      "tags": ["Higgsfield", "多模态生成"]
+      "tags": [
+        "Higgsfield",
+        "多模态生成"
+      ]
     },
     "higgsfield-marketplace-cards": {
       "category": "aigc-media",
       "suite": "Higgsfield",
       "tagline": "生成电商平台合规主图、卖点详情卡与 A+ 展示图套组",
-      "tags": ["Higgsfield", "电商视觉"]
+      "tags": [
+        "Higgsfield",
+        "电商视觉"
+      ]
     },
     "higgsfield-product-photoshoot": {
       "category": "aigc-media",
       "suite": "Higgsfield",
       "tagline": "生成品牌级商品棚拍与场景目录产品摄影图",
-      "tags": ["Higgsfield", "产品摄影"]
+      "tags": [
+        "Higgsfield",
+        "产品摄影"
+      ]
     },
     "higgsfield-soul-id": {
       "category": "aigc-media",
       "suite": "Higgsfield",
       "tagline": "训练个人面部一致性模型（Soul Character），用于固定人物形象的图/视频生成",
-      "tags": ["Higgsfield", "人物一致性"]
+      "tags": [
+        "Higgsfield",
+        "人物一致性"
+      ]
     },
     "higgsfield-video-explainer": {
       "category": "aigc-media",
       "suite": "Higgsfield",
       "tagline": "兼容旧版 Higgsfield 解说视频工作流的入口技能",
-      "tags": ["Higgsfield", "解说视频"]
+      "tags": [
+        "Higgsfield",
+        "解说视频"
+      ]
     },
     "higgsfield-websites": {
       "category": "aigc-media",
       "suite": "Higgsfield",
       "tagline": "通过 Higgsfield CLI 构建与部署全栈网站、应用、多人小游戏及游戏美术资产",
-      "tags": ["Higgsfield", "建站", "游戏资产"]
+      "tags": [
+        "Higgsfield",
+        "建站",
+        "游戏资产"
+      ]
     },
     "higgsfield-youtube-thumbnail": {
       "category": "aigc-media",
       "suite": "Higgsfield",
       "tagline": "制作高点击率 YouTube 横版缩略图与竖版短视频封面",
-      "tags": ["Higgsfield", "封面设计"]
+      "tags": [
+        "Higgsfield",
+        "封面设计"
+      ]
     },
-
     "design-photoshop": {
       "category": "frontend-design",
       "tagline": "在 Photoshop 中完成排版、精修与合成，交付可编辑的分层 PSD/PSB 工程",
-      "tags": ["Photoshop", "平面设计"]
+      "tags": [
+        "Photoshop",
+        "平面设计"
+      ]
     },
     "design-taste-frontend": {
       "category": "frontend-design",
       "tagline": "反模板化前端审美技能：用于落地页、作品集与改版，先审计再产出有质感界面",
-      "tags": ["前端", "网页设计"]
+      "tags": [
+        "前端",
+        "网页设计"
+      ]
     },
     "design-ui-designer": {
       "category": "frontend-design",
       "tagline": "从零定义产品界面设计系统、视觉方向、组件规范与交付规格",
-      "tags": ["UI设计", "设计系统"]
+      "tags": [
+        "UI设计",
+        "设计系统"
+      ]
     },
     "finesse-brief": {
       "category": "frontend-design",
       "suite": "Finesse",
       "tagline": "将模糊的界面/工作台想法整理为可直接开工的 Workbench Spec 规格文档",
-      "tags": ["Finesse", "需求规格", "UI"]
+      "tags": [
+        "Finesse",
+        "需求规格",
+        "UI"
+      ]
     },
     "finesse-term": {
       "category": "frontend-design",
       "suite": "Finesse",
       "tagline": "把口语化的网页/H5 界面描述翻译成准确的专业设计术语与 Agent 指令",
-      "tags": ["Finesse", "设计术语"]
+      "tags": [
+        "Finesse",
+        "设计术语"
+      ]
     },
     "finesse-ui": {
       "category": "frontend-design",
       "suite": "Finesse",
       "tagline": "高质感 Web 与移动界面构建、苹果风/克制美学打磨、动效与视觉审计工作流",
-      "tags": ["Finesse", "前端UI", "界面打磨"]
+      "tags": [
+        "Finesse",
+        "前端UI",
+        "界面打磨"
+      ]
     },
     "fx-home-bigtype-layout": {
       "category": "frontend-design",
       "tagline": "由家居产品图或参考版式生成杂志极简风大字排版家具品牌海报与文案",
-      "tags": ["海报", "字体排版", "家居"]
+      "tags": [
+        "海报",
+        "字体排版",
+        "家居"
+      ]
     },
     "fx-project-cover-poster": {
       "category": "frontend-design",
       "tagline": "将建筑/室内/空间效果图策展为杂志封面、展览主视觉或小红书海报方案",
-      "tags": ["海报策展", "空间设计"]
+      "tags": [
+        "海报策展",
+        "空间设计"
+      ]
     },
     "html-export": {
       "category": "frontend-design",
       "tagline": "将 HTML 页面或文件夹高质量渲染导出为 PNG 图片或 PPTX 幻灯片",
-      "tags": ["HTML导出", "PPTX", "PNG"]
+      "tags": [
+        "HTML导出",
+        "PPTX",
+        "PNG"
+      ]
     },
     "image-to-code": {
       "category": "frontend-design",
       "tagline": "先生成高可读性网页视觉设计图，再深度拆解并高保真还原为前端页面代码",
-      "tags": ["图生代码", "前端"]
+      "tags": [
+        "图生代码",
+        "前端"
+      ]
     },
     "impeccable": {
       "category": "frontend-design",
       "tagline": "全维度前端界面设计、审计、打磨、动效、可访问性与设计 Token 优化套件",
-      "tags": ["前端UI", "UX审计", "设计系统"]
+      "tags": [
+        "前端UI",
+        "UX审计",
+        "设计系统"
+      ]
     },
     "ui-ux-pro-max": {
       "category": "frontend-design",
       "tagline": "带可检索设计知识库的 UI/UX 设计智能辅助技能",
-      "tags": ["UI/UX", "前端"]
+      "tags": [
+        "UI/UX",
+        "前端"
+      ]
     },
     "ux-writer": {
       "category": "frontend-design",
       "tagline": "以 UX Writer 视角制定产品语气表并撰写、审校按钮/提示/空状态等界面文案",
-      "tags": ["界面文案", "UX写作"]
+      "tags": [
+        "界面文案",
+        "UX写作"
+      ]
     },
-
     "hv-analysis": {
       "category": "thinking-content",
       "tagline": "横纵分析法深度研究技能（卡兹克方法论）：横向对比竞品/生态、纵向拆解演进逻辑",
-      "tags": ["深度研究", "分析框架"]
+      "tags": [
+        "深度研究",
+        "分析框架"
+      ]
     },
     "khazix-writer": {
       "category": "thinking-content",
       "tagline": "按数字生命卡兹克风格将素材/链接/brief 撰写为公众号深度长文",
-      "tags": ["公众号", "长文写作"]
+      "tags": [
+        "公众号",
+        "长文写作"
+      ]
     },
     "prioritization-advisor": {
       "category": "thinking-content",
       "tagline": "根据团队阶段与利益方场景选择 RICE / ICE / 价值成本等优先级排序框架",
-      "tags": ["产品管理", "优先级"]
+      "tags": [
+        "产品管理",
+        "优先级"
+      ]
     },
     "i-have-adhd": {
       "category": "thinking-content",
       "tagline": "ADHD 友好输出模式：结论和下一步置顶、步骤编号、抑制跑题并给出时间预估",
-      "tags": ["沟通风格", "专注"]
+      "tags": [
+        "沟通风格",
+        "专注"
+      ]
     },
-
     "file-organizer": {
       "category": "knowledge-docs",
       "tagline": "扫描混乱目录（桌面/下载/文档），提出整理方案并在人工确认后分批归类移动",
-      "tags": ["文件整理", "自动化"]
+      "tags": [
+        "文件整理",
+        "自动化"
+      ]
     },
     "kb-retriever": {
       "category": "knowledge-docs",
       "tagline": "面向本地知识库目录的分层渐进式检索问答助手（支持 Markdown/PDF/Excel）",
-      "tags": ["知识库检索", "文档问答"]
+      "tags": [
+        "知识库检索",
+        "文档问答"
+      ]
     },
     "krouter": {
       "category": "knowledge-docs",
       "tagline": "基于确定性本地检索将任务精准路由到 Obsidian 知识库中的最小有效证据集",
-      "tags": ["Obsidian", "精准检索"]
+      "tags": [
+        "Obsidian",
+        "精准检索"
+      ]
     },
     "obsidian-cli": {
       "category": "knowledge-docs",
       "tagline": "通过 Obsidian CLI 命令行读写、检索、管理笔记与属性，并支持插件/主题开发调试",
-      "tags": ["Obsidian", "CLI"]
+      "tags": [
+        "Obsidian",
+        "CLI"
+      ]
     },
-
     "astra-prompt-optimizer": {
       "category": "ai-dev-ops",
       "tagline": "诊断、精简与改写 Agent 提示词，修复规则冲突并保留权限边界",
-      "tags": ["提示词优化", "Agent"]
+      "tags": [
+        "提示词优化",
+        "Agent"
+      ]
     },
     "code-review": {
       "category": "ai-dev-ops",
       "tagline": "多专职 Agent 协同自动化 Pull Request 代码评审，带置信度打分过滤误报",
-      "tags": ["代码评审", "PR"]
+      "tags": [
+        "代码评审",
+        "PR"
+      ]
     },
     "code-simplifier": {
       "category": "ai-dev-ops",
       "tagline": "Anthropic 官方代码简化技能，专注提升代码复用性、简洁性与执行效率",
-      "tags": ["代码重构", "简洁化"]
+      "tags": [
+        "代码重构",
+        "简洁化"
+      ]
     },
     "ego-browser": {
       "category": "ai-dev-ops",
       "tagline": "默认浏览器操控技能，用于网页导航、交互与页面抓取",
-      "tags": ["浏览器自动化"]
+      "tags": [
+        "浏览器自动化"
+      ]
     },
     "git-workflow-master": {
       "category": "ai-dev-ops",
       "tagline": "Git 分支策略、约定式提交、变基、工作树与 CI 友好版本管理指南",
-      "tags": ["Git", "版本控制"]
+      "tags": [
+        "Git",
+        "版本控制"
+      ]
     },
     "github-repo-search": {
       "category": "ai-dev-ops",
       "tagline": "按需求搜索与筛选 GitHub 开源项目，输出结构化对比推荐报告",
-      "tags": ["GitHub", "开源检索"]
+      "tags": [
+        "GitHub",
+        "开源检索"
+      ]
     },
     "lark-suite": {
       "category": "ai-dev-ops",
       "tagline": "飞书/Lark 聚合能力入口，管理文档、审批、妙搭应用、部署与消息协同",
-      "tags": ["飞书", "办公协同"]
+      "tags": [
+        "飞书",
+        "办公协同"
+      ]
     },
     "orca-cli": {
       "category": "ai-dev-ops",
       "suite": "Orca",
       "tagline": "通过 orca CLI 操作工作树、终端、仓库、自动化、评论与内置浏览器",
-      "tags": ["Orca", "CLI", "工作树"]
+      "tags": [
+        "Orca",
+        "CLI",
+        "工作树"
+      ]
     },
     "orca-computer-use": {
       "category": "ai-dev-ops",
       "suite": "Orca",
       "tagline": "通过 orca computer 后台操控本地桌面应用与外部浏览器 GUI 界面",
-      "tags": ["Orca", "GUI自动化"]
+      "tags": [
+        "Orca",
+        "GUI自动化"
+      ]
     },
     "orchestration": {
       "category": "ai-dev-ops",
       "suite": "Orca",
       "tagline": "派发与编排多个 Orca Worker Agent 并行干活、汇报结果与跨 Agent 协作",
-      "tags": ["Orca", "多Agent编排"]
+      "tags": [
+        "Orca",
+        "多Agent编排"
+      ]
     },
     "planning-with-files-zh": {
       "category": "ai-dev-ops",
       "tagline": "持久化文件规划系统，用 task_plan / findings / progress 三个文件管理长程任务",
-      "tags": ["任务规划", "长程Agent"]
+      "tags": [
+        "任务规划",
+        "长程Agent"
+      ]
     },
     "ralph": {
       "category": "ai-dev-ops",
       "tagline": "将产品需求文档（PRD）转换为 Ralph 自主 Agent 系统可执行的 prd.json",
-      "tags": ["PRD", "自动化开发"]
+      "tags": [
+        "PRD",
+        "自动化开发"
+      ]
     },
     "skill-creator": {
       "category": "ai-dev-ops",
       "tagline": "官方 Skill 创建、评测、基准对比与触发词描述优化工具",
-      "tags": ["Skill制作", "评测"]
+      "tags": [
+        "Skill制作",
+        "评测"
+      ]
     },
-
     "dbs": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
       "source_url": "https://github.com/dontbesilent2025/dbskill",
       "tagline": "dontbesilent 商业工具箱总调度台，根据问题路由、组合或切换具体诊断技能",
-      "tags": ["dbskill", "调度台"]
+      "tags": [
+        "dbskill",
+        "调度台"
+      ]
     },
     "dbs-diagnosis": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
       "source_url": "https://github.com/dontbesilent2025/dbskill",
       "tagline": "商业模式全面体检或具体商业困境拆解诊断",
-      "tags": ["dbskill", "商业诊断"]
+      "tags": [
+        "dbskill",
+        "商业诊断"
+      ]
     },
     "dbs-action": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
       "source_url": "https://github.com/dontbesilent2025/dbskill",
       "tagline": "用阿德勒心理学框架诊断执行阻滞、拖延与行动中断",
-      "tags": ["dbskill", "执行力"]
+      "tags": [
+        "dbskill",
+        "执行力"
+      ]
     },
     "dbs-benchmark": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
       "source_url": "https://github.com/dontbesilent2025/dbskill",
       "tagline": "用五重过滤法筛选值得模仿的对标对象，排除主体差异噪音",
-      "tags": ["dbskill", "对标分析"]
+      "tags": [
+        "dbskill",
+        "对标分析"
+      ]
     },
     "dbs-jtbd": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
       "source_url": "https://github.com/dontbesilent2025/dbskill",
       "tagline": "用 Jobs to Be Done 框架剖析用户真实购买动机、切换推力与替代方案",
-      "tags": ["dbskill", "用户洞察"]
+      "tags": [
+        "dbskill",
+        "用户洞察"
+      ]
     },
     "dbs-deconstruct": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
       "source_url": "https://github.com/dontbesilent2025/dbskill",
       "tagline": "用维特根斯坦与奥派经济学方法拆解模糊商业概念与概念混用",
-      "tags": ["dbskill", "概念拆解"]
+      "tags": [
+        "dbskill",
+        "概念拆解"
+      ]
     },
     "dbs-slowisfast": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
       "source_url": "https://github.com/dontbesilent2025/dbskill",
       "tagline": "慢就是快诊断：帮创业者找到用摩擦沉淀长期资产的方法",
-      "tags": ["dbskill", "创业策略"]
+      "tags": [
+        "dbskill",
+        "创业策略"
+      ]
     },
     "dbs-decision": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
       "source_url": "https://github.com/dontbesilent2025/dbskill",
       "tagline": "将长期业务/职业/投资决策建成本地跟踪知识工程，支持立案、回填与复盘",
-      "tags": ["dbskill", "决策复盘"]
+      "tags": [
+        "dbskill",
+        "决策复盘"
+      ]
     },
     "dbs-goal": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
       "source_url": "https://github.com/dontbesilent2025/dbskill",
       "tagline": "提取已有约束，把模糊愿望收束为可执行、可验收的交付目标",
-      "tags": ["dbskill", "目标澄清"]
+      "tags": [
+        "dbskill",
+        "目标澄清"
+      ]
     },
     "dbs-good-question": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
       "source_url": "https://github.com/dontbesilent2025/dbskill",
       "tagline": "把模糊提问改写成 Agent 可推理、可验证的问题说明书并评估自动化可解度",
-      "tags": ["dbskill", "提问优化"]
+      "tags": [
+        "dbskill",
+        "提问优化"
+      ]
     },
     "dbs-standard-answer": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
       "source_url": "https://github.com/dontbesilent2025/dbskill",
       "tagline": "结合可信理论与历史同构成功/失败反例，为复杂问题提炼带条件的标准答案",
-      "tags": ["dbskill", "历史比较"]
+      "tags": [
+        "dbskill",
+        "历史比较"
+      ]
     },
     "dbs-theory-grounding": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
       "source_url": "https://github.com/dontbesilent2025/dbskill",
       "tagline": "审查 PPT/文案中的经验判断，匹配核实可信理论并标明适用边界",
-      "tags": ["dbskill", "理论溯源"]
+      "tags": [
+        "dbskill",
+        "理论溯源"
+      ]
     },
     "dbs-chatroom": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
       "source_url": "https://github.com/dontbesilent2025/dbskill",
       "tagline": "根据话题召集多角色专家模拟辩论并总结核心分歧",
-      "tags": ["dbskill", "多角色讨论"]
+      "tags": [
+        "dbskill",
+        "多角色讨论"
+      ]
     },
     "dbs-chatroom-austrian": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
       "source_url": "https://github.com/dontbesilent2025/dbskill",
       "tagline": "哈耶克 × 米塞斯 × Claude 从奥派经济学视角展开多角色讨论",
-      "tags": ["dbskill", "奥派经济学"]
+      "tags": [
+        "dbskill",
+        "奥派经济学"
+      ]
     },
     "db-chatroom-austrian": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
       "source_url": "https://github.com/dontbesilent2025/dbskill",
       "tagline": "奥派聊天室（旧前缀兼容版）：哈耶克 × 米塞斯 × Claude 三人辩论",
-      "tags": ["dbskill", "奥派经济学"]
+      "tags": [
+        "dbskill",
+        "奥派经济学"
+      ]
     },
     "db-first-principles": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
       "tagline": "「元理」第一性原理分析引擎：质疑隐含假设、拆解到底层要素并从零重构结论",
-      "tags": ["第一性原理", "深度思考"]
+      "tags": [
+        "第一性原理",
+        "深度思考"
+      ]
     },
     "db-thinking-assistant": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
       "tagline": "首席思维架构师：系统性拆解复杂问题、探究底层逻辑与构建认知框架",
-      "tags": ["思维模型", "深度思考"]
+      "tags": [
+        "思维模型",
+        "深度思考"
+      ]
     },
     "dbs-content": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
       "source_url": "https://github.com/dontbesilent2025/dbskill",
       "tagline": "围绕已确定选题诊断内容组织、论证结构与表达方案",
-      "tags": ["dbskill", "内容策划"]
+      "tags": [
+        "dbskill",
+        "内容策划"
+      ]
     },
     "dbs-content-value": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
       "source_url": "https://github.com/dontbesilent2025/dbskill",
       "tagline": "评估发布前或低流量内容会吸引谁、开头留存力及商业价值",
-      "tags": ["dbskill", "内容评估"]
+      "tags": [
+        "dbskill",
+        "内容评估"
+      ]
     },
     "dbs-content-risk-check": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
       "source_url": "https://github.com/dontbesilent2025/dbskill",
       "tagline": "发布前逐句排查平台违规风险并给最小修改动作，可生成三行视频语境贴片声明",
-      "tags": ["dbskill", "合规排雷"]
+      "tags": [
+        "dbskill",
+        "合规排雷"
+      ]
     },
     "dbs-content-system": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
       "source_url": "https://github.com/dontbesilent2025/dbskill",
       "tagline": "把零散文稿、选题、案例整理为可重组复用的长期内容资产工程",
-      "tags": ["dbskill", "内容系统"]
+      "tags": [
+        "dbskill",
+        "内容系统"
+      ]
     },
     "dbs-resonate": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
       "source_url": "https://github.com/dontbesilent2025/dbskill",
       "tagline": "结合原句诊断成稿共鸣断点并提出具体删改建议",
-      "tags": ["dbskill", "改稿"]
+      "tags": [
+        "dbskill",
+        "改稿"
+      ]
     },
     "dbs-spread": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
       "source_url": "https://github.com/dontbesilent2025/dbskill",
       "tagline": "复盘已有内容为何引发情绪、共鸣与转发，拆解传播机制与有效立场",
-      "tags": ["dbskill", "传播分析"]
+      "tags": [
+        "dbskill",
+        "传播分析"
+      ]
     },
     "dbs-hook": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
       "source_url": "https://github.com/dontbesilent2025/dbskill",
       "tagline": "短视频开头诊断与黄金前几秒优化方案生成",
-      "tags": ["dbskill", "短视频开头"]
+      "tags": [
+        "dbskill",
+        "短视频开头"
+      ]
     },
     "dbs-script-flow": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
       "source_url": "https://github.com/dontbesilent2025/dbskill",
       "tagline": "检查短视频逐字稿段落衔接、信息密度与口播流畅度，定位观众划走风险点",
-      "tags": ["dbskill", "口播脚本"]
+      "tags": [
+        "dbskill",
+        "口播脚本"
+      ]
     },
     "dbs-title-cover-intro": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
       "source_url": "https://github.com/dontbesilent2025/dbskill",
       "tagline": "一屏生成适配小红书、B 站、抖音、视频号的标题、封面文案与冷开场",
-      "tags": ["dbskill", "标题封面"]
+      "tags": [
+        "dbskill",
+        "标题封面"
+      ]
     },
     "dbs-xhs-title": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
       "source_url": "https://github.com/dontbesilent2025/dbskill",
       "tagline": "从 75 个验证过的小红书爆款标题公式中选型并生成标题",
-      "tags": ["dbskill", "小红书标题"]
+      "tags": [
+        "dbskill",
+        "小红书标题"
+      ]
     },
     "dbs-plain-writing": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
       "source_url": "https://github.com/dontbesilent2025/dbskill",
       "tagline": "按事实与功能平铺直叙撰写产品/功能说明，去营销腔、核对指代与承诺边界",
-      "tags": ["dbskill", "清晰表达"]
+      "tags": [
+        "dbskill",
+        "清晰表达"
+      ]
     },
     "dbs-ai-check": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
       "source_url": "https://github.com/dontbesilent2025/dbskill",
       "tagline": "扫描文案中的 AI 写作特征与机器感并出诊断报告，按需引导逐条去 AI 味",
-      "tags": ["dbskill", "去AI味"]
+      "tags": [
+        "dbskill",
+        "去AI味"
+      ]
     },
     "db-noai-check": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
       "source_url": "https://github.com/dontbesilent2025/dbskill",
       "tagline": "AI 写作痕迹检测（旧前缀兼容版）：扫描并输出诊断报告",
-      "tags": ["dbskill", "去AI味"]
+      "tags": [
+        "dbskill",
+        "去AI味"
+      ]
     },
     "dbs-wechat-html": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
       "source_url": "https://github.com/dontbesilent2025/dbskill",
       "tagline": "将 Markdown 转为可粘贴到微信公众号后台的排版 HTML（内置 15 种风格）",
-      "tags": ["dbskill", "公众号排版"]
+      "tags": [
+        "dbskill",
+        "公众号排版"
+      ]
     },
     "dbs-video-extract": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
       "source_url": "https://github.com/dontbesilent2025/dbskill",
       "tagline": "解析抖音/小红书/视频号链接的数据与语音文字稿并归档为 Markdown",
-      "tags": ["dbskill", "视频提取"]
+      "tags": [
+        "dbskill",
+        "视频提取"
+      ]
     },
     "dbs-video-navigation": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
       "source_url": "https://github.com/dontbesilent2025/dbskill",
       "tagline": "为本地视频按章节生成可导入剪辑软件的顶部进度条/章节导航条 MP4",
-      "tags": ["dbskill", "视频导航条"]
+      "tags": [
+        "dbskill",
+        "视频导航条"
+      ]
     },
     "dbs-learning": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
       "source_url": "https://github.com/dontbesilent2025/dbskill",
       "tagline": "将复杂课题拆为连续学习文章，并根据阅读反馈动态调整深度与节奏",
-      "tags": ["dbskill", "系统学习"]
+      "tags": [
+        "dbskill",
+        "系统学习"
+      ]
     },
     "dbs-knowledge": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
       "source_url": "https://github.com/dontbesilent2025/dbskill",
       "tagline": "把本地文件夹建为 Agent 可稳定检索和维护的分层知识库与健康巡检体系",
-      "tags": ["dbskill", "知识库"]
+      "tags": [
+        "dbskill",
+        "知识库"
+      ]
     },
     "dbs-human-dispatch": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
       "source_url": "https://github.com/dontbesilent2025/dbskill",
       "tagline": "结合团队资料选人派单、明确验收标准并跟进协作结果（支持飞书 CLI）",
-      "tags": ["dbskill", "团队派单"]
+      "tags": [
+        "dbskill",
+        "团队派单"
+      ]
     },
     "dbs-save": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
       "source_url": "https://github.com/dontbesilent2025/dbskill",
       "tagline": "将当前商业诊断关键状态存档到本地，便于跨会话续接",
-      "tags": ["dbskill", "存档"]
+      "tags": [
+        "dbskill",
+        "存档"
+      ]
     },
     "dbs-restore": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
       "source_url": "https://github.com/dontbesilent2025/dbskill",
       "tagline": "恢复由 dbs-save 保存的最近诊断状态与上下文",
-      "tags": ["dbskill", "读档"]
+      "tags": [
+        "dbskill",
+        "读档"
+      ]
     },
     "dbs-report": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
       "source_url": "https://github.com/dontbesilent2025/dbskill",
       "tagline": "合并多次 dbs-save 存档为结构化、可分享的 Markdown 诊断报告",
-      "tags": ["dbskill", "报告汇总"]
+      "tags": [
+        "dbskill",
+        "报告汇总"
+      ]
     },
     "dbs-agent-migration": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
       "source_url": "https://github.com/dontbesilent2025/dbskill",
       "tagline": "审计规则文件与桥接关系，整理多端一致的 Agent 工作台",
-      "tags": ["dbskill", "Agent基建"]
+      "tags": [
+        "dbskill",
+        "Agent基建"
+      ]
     },
     "dbs-bridge": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
       "source_url": "https://github.com/dontbesilent2025/dbskill",
       "tagline": "将 Skill 目录批量桥接到 Claude Code / Codex / Grok 等多端 Agent",
-      "tags": ["dbskill", "Skill桥接"]
+      "tags": [
+        "dbskill",
+        "Skill桥接"
+      ]
     },
     "dbs-install-skill": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
       "source_url": "https://github.com/dontbesilent2025/dbskill",
       "tagline": "跨 Agent 批量安装、同步、查重与卸载 Skill",
-      "tags": ["dbskill", "Skill安装"]
+      "tags": [
+        "dbskill",
+        "Skill安装"
+      ]
     },
     "dbs-skill-cleaner": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
       "source_url": "https://github.com/dontbesilent2025/dbskill",
       "tagline": "扫描本地 Skill 中的广告导流、任务劫持与可疑外部调用，确认后隔离",
-      "tags": ["dbskill", "安全审查"]
+      "tags": [
+        "dbskill",
+        "安全审查"
+      ]
     },
     "dbs-skill-maker": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
       "source_url": "https://github.com/dontbesilent2025/dbskill",
       "tagline": "制作新 Skill 或按失败案例改进已有 Skill，并用真实任务对比效果",
-      "tags": ["dbskill", "Skill制作"]
+      "tags": [
+        "dbskill",
+        "Skill制作"
+      ]
     },
     "dbs-update": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
       "source_url": "https://github.com/dontbesilent2025/dbskill",
       "tagline": "更新官方 dbskill 套件并保留用户自定义 Skill 与存档",
-      "tags": ["dbskill", "升级"]
+      "tags": [
+        "dbskill",
+        "升级"
+      ]
     },
     "dbskill-upgrade": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
       "source_url": "https://github.com/dontbesilent2025/dbskill",
       "tagline": "将 dbskill 套件升级到最新版本（旧入口兼容）",
-      "tags": ["dbskill", "升级"]
+      "tags": [
+        "dbskill",
+        "升级"
+      ]
     }
   }
 }

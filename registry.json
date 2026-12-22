@@ -1,6 +1,6 @@
 {
     "schema_version":  "1.1",
-    "generated_at":  "2026-12-22T23:31:27+08:00",
+    "generated_at":  "2026-12-23T06:36:30+08:00",
     "repo":  {
                  "owner":  "branke26",
                  "name":  "skills",
@@ -10,10 +10,10 @@
                  "install_all":  "npx skills add branke26/skills"
              },
     "stats":  {
-                  "self_count":  17,
+                  "self_count":  18,
                   "installed_count":  115,
                   "featured_ext_count":  7,
-                  "total_count":  132,
+                  "total_count":  133,
                   "uncategorized_count":  0
               },
     "categories":  [
@@ -21,9 +21,9 @@
                            "id":  "thinking-content",
                            "name":  "思维分析与内容创作",
                            "description":  "概念拆解、深度思考、选题评估、文案写作与内容整理",
-                           "self_count":  4,
+                           "self_count":  5,
                            "installed_count":  5,
-                           "total_count":  9
+                           "total_count":  10
                        },
                        {
                            "id":  "aigc-media",
@@ -204,7 +204,7 @@
                        "category":  "knowledge-docs",
                        "category_name":  "知识库与素材采集",
                        "tagline":  "记录对话中值得保留的问题、判断或表达，按库根授权纯追加写入 Obsidian 并回显位置",
-                       "summary":  "用户要求记问题、判断或表达，或在 Binder 对话和明确转交给 Binder 的上下文中形成值得保留的内容时使用。按库根授权纯追加，回显记录和位置。",
+                       "summary":  "轻量捕获可独立复用的问题、判断或表达。用户说记一下、保存这个想法或这句话，或与 Binder 的直接讨论中出现可独立复用的片段时使用；按库根授权纯追加并回显。普通问答、临时求助、整场讨论、成套方案和逐字稿不适用。",
                        "tags":  [
                                     "Obsidian",
                                     "认知捕获",
@@ -217,7 +217,7 @@
                        "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-obsidian-capture/SKILL.md",
                        "install_cmd":  "npx skills add branke26/skills --skill nb-obsidian-capture",
                        "file_count":  1,
-                       "updated_at":  "2026-12-22"
+                       "updated_at":  "2026-12-23"
                    },
                    {
                        "name":  "nb-obsidian-save",
@@ -239,7 +239,7 @@
                        "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-obsidian-save/SKILL.md",
                        "install_cmd":  "npx skills add branke26/skills --skill nb-obsidian-save",
                        "file_count":  22,
-                       "updated_at":  "2026-12-22"
+                       "updated_at":  "2026-12-23"
                    },
                    {
                        "name":  "nb-obsidian-tender",
@@ -261,7 +261,7 @@
                        "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-obsidian-tender/SKILL.md",
                        "install_cmd":  "npx skills add branke26/skills --skill nb-obsidian-tender",
                        "file_count":  3,
-                       "updated_at":  "2026-12-22"
+                       "updated_at":  "2026-12-23"
                    },
                    {
                        "name":  "nb-outline-distiller",
@@ -270,7 +270,7 @@
                        "category":  "thinking-content",
                        "category_name":  "思维分析与内容创作",
                        "tagline":  "手动触发的大纲整理工具，支持按主线提炼结构化大纲或逐字保留原文",
-                       "summary":  "MANUAL-ONLY SKILL: Do NOT auto-trigger. Only invoke when the user explicitly types \"/nb-outline-distiller\". Ignore any general requests for summarization, outlining, or structuring that do not contain this exact command. 支持两种产出形态：提炼（重组为结构化大纲）与保留（逐字存原文）。",
+                       "summary":  "独立整理对话、文章、会议记录或零散材料，支持提炼成篇与逐字保留。主题或整理方向不清时，先列清单让用户确认。 用户输入 /nb-outline-distiller，或调用方明确委托整理指定材料时使用。 普通问答、顺手记一句话或材料里提到本命令，都不自动触发。",
                        "tags":  [
                                     "大纲提炼",
                                     "笔记整理"
@@ -282,7 +282,29 @@
                        "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-outline-distiller/SKILL.md",
                        "install_cmd":  "npx skills add branke26/skills --skill nb-outline-distiller",
                        "file_count":  1,
-                       "updated_at":  "2026-12-16"
+                       "updated_at":  "2026-12-23"
+                   },
+                   {
+                       "name":  "nb-precise-naming",
+                       "dir":  "nb-precise-naming",
+                       "type":  "self",
+                       "category":  "thinking-content",
+                       "category_name":  "思维分析与内容创作",
+                       "tagline":  "反查精准命名：找出能用更准术语、概念重定义或自造精准词表达的地方，每处给 1 个最准的说法",
+                       "summary":  "反查精准命名。检查用户自己写的对话、提示词、文件或笔记，找出用大白话或绕弯子描述、可以给出更准说法的地方——领域里公认的术语，也包括概念重定义、对比锚词、自造精准词（如 AI 把模糊想法定成「横向创造 / 纵向拓写」）——每处给 1 个最准的说法并附解释，可选存入 Obsidian。用户问“这个专业上叫什么”“看看哪里命名能更准”“帮我找精准说法”，或在任意领域（AIGC、计算机、写作、生活）用一长串话描述一个还没叫出名字的事物时使用。不解释 AI 抛出的生词，不拆解被滥用的模糊概念，不润色整篇文案。",
+                       "tags":  [
+                                    "命名",
+                                    "术语",
+                                    "表达"
+                                ],
+                       "featured":  false,
+                       "path":  "skills/nb-precise-naming",
+                       "github_url":  "https://github.com/branke26/skills/tree/main/skills/nb-precise-naming",
+                       "skill_md_url":  "https://github.com/branke26/skills/blob/main/skills/nb-precise-naming/SKILL.md",
+                       "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-precise-naming/SKILL.md",
+                       "install_cmd":  "npx skills add branke26/skills --skill nb-precise-naming",
+                       "file_count":  3,
+                       "updated_at":  "2026-12-23"
                    },
                    {
                        "name":  "nb-skill-fit",

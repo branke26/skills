@@ -22,7 +22,7 @@ plan.json 示例（视频 / 录音 / 文稿模式）:
 {
   "title": "标题（可选，默认从 meta.desc 生成）",
   "cluster": "AI 工作流 · 常驻 Bot 与一人公司",
-  "cluster_one_liner": "核心命题定位句（用于 !Index-Raw.md 核心命题列）",
+  "cluster_one_liner": "提要（用于 !Index-Raw.md 提要列）：这篇是什么、里面有什么，关键词罗列，不超过 50 字",
   "replacements": {"大医社群": "答疑社群", "公寓": "公域"},
   "uncertain_terms": ["某存疑人名"],
   "chapters": [
@@ -36,7 +36,7 @@ plan.json 示例（图文笔记 D1 模式）:
 {
   "title": "标题",
   "cluster": "商业 · 商业模式设计",
-  "cluster_one_liner": "核心命题定位句",
+  "cluster_one_liner": "提要：这篇是什么、里面有什么，关键词罗列，不超过 50 字",
   "sections": [
     {"nn": "01", "text": "图 1 忠实转写正文..."},
     {"nn": "02", "text": "图 2 忠实转写正文..."}
@@ -455,7 +455,7 @@ def build_note_md(workdir, meta, ingest_meta, plan):
     return "\n\n".join(parts).rstrip() + "\n"
 
 
-INDEX_HEADER = "| 文件 | 主题 | 核心命题 | 录入日期 |"
+INDEX_HEADER = "| 文件 | 主题 | 提要 | 录入日期 |"
 
 
 def ensure_raw_index_skeleton(idx_path, today=None):

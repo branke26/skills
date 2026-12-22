@@ -1,6 +1,6 @@
 # Branke Skills
 
-个人整理的 Agent Skills 仓库，收录 17 个自建 Skill（`nb-*`）和 115 个常用第三方 Skill 目录。
+个人整理的 Agent Skills 仓库，收录 18 个自建 Skill（`nb-*`）和 115 个常用第三方 Skill 目录。
 
 ## 安装
 
@@ -16,7 +16,7 @@ npx skills add branke26/skills --skill nb-tool-guide
 
 > 读取 `https://github.com/branke26/skills`，帮我安装 `<Skill 名称>`。
 
-## 自建 Skill（17）
+## 自建 Skill（18）
 
 ### 思维分析与内容创作
 
@@ -25,6 +25,7 @@ npx skills add branke26/skills --skill nb-tool-guide
 | [nb-article-relation](./skills/nb-article-relation/SKILL.md) | 比对两篇或多篇文本/笔记的关系结构，提炼共识、冲突、独有命题与桥接点 |
 | [nb-concept-decon](./skills/nb-concept-decon/SKILL.md) | 用维特根斯坦语言哲学将模糊概念拆解到原子级，明确每个词的边界与含义 |
 | [nb-outline-distiller](./skills/nb-outline-distiller/SKILL.md) | 手动触发的大纲整理工具，支持按主线提炼结构化大纲或逐字保留原文 |
+| [nb-precise-naming](./skills/nb-precise-naming/SKILL.md) | 反查精准命名：找出能用更准术语、概念重定义或自造精准词表达的地方，每处给 1 个最准的说法 |
 | [nb-topic-contention](./skills/nb-topic-contention/SKILL.md) | 选题争点工作台：评估文章/口播想法是否值得讲、核心争点在哪、半成品哪里没打中 |
 
 ### AIGC 视觉与视频创作
