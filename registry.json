@@ -1,6 +1,6 @@
 {
     "schema_version":  "1.1",
-    "generated_at":  "2026-12-20T23:31:53+08:00",
+    "generated_at":  "2026-12-22T23:31:27+08:00",
     "repo":  {
                  "owner":  "branke26",
                  "name":  "skills",
@@ -10,10 +10,10 @@
                  "install_all":  "npx skills add branke26/skills"
              },
     "stats":  {
-                  "self_count":  19,
+                  "self_count":  17,
                   "installed_count":  115,
                   "featured_ext_count":  7,
-                  "total_count":  134,
+                  "total_count":  132,
                   "uncategorized_count":  0
               },
     "categories":  [
@@ -21,9 +21,9 @@
                            "id":  "thinking-content",
                            "name":  "思维分析与内容创作",
                            "description":  "概念拆解、深度思考、选题评估、文案写作与内容整理",
-                           "self_count":  5,
+                           "self_count":  4,
                            "installed_count":  5,
-                           "total_count":  10
+                           "total_count":  9
                        },
                        {
                            "id":  "aigc-media",
@@ -37,9 +37,9 @@
                            "id":  "knowledge-docs",
                            "name":  "知识库与素材采集",
                            "description":  "Obsidian 知识库治理、外部素材抓取转写、文档与办公处理",
-                           "self_count":  5,
+                           "self_count":  4,
                            "installed_count":  6,
-                           "total_count":  11
+                           "total_count":  10
                        },
                        {
                            "id":  "frontend-design",
@@ -155,27 +155,6 @@
                        "updated_at":  "2026-12-18"
                    },
                    {
-                       "name":  "nb-dialogue-capture",
-                       "dir":  "nb-dialogue-capture",
-                       "type":  "self",
-                       "category":  "thinking-content",
-                       "category_name":  "思维分析与内容创作",
-                       "tagline":  "把对话中“消除模糊感”的关键一句话固化为可追溯认知记录，并决定是否升级原子笔记",
-                       "summary":  "把交流里消除模糊感的话整理为认知种子，分开原话与第一视角判断。用户说“记一下、这条留着、存成认知”或要升级、补充条件、修正已有种子时使用。先预览，获批后仅写当天捕获文件并维护去向。纯感叹不收，不连带录入问题台账或正式笔记。",
-                       "tags":  [
-                                    "认知捕获",
-                                    "笔记"
-                                ],
-                       "featured":  false,
-                       "path":  "skills/nb-dialogue-capture",
-                       "github_url":  "https://github.com/branke26/skills/tree/main/skills/nb-dialogue-capture",
-                       "skill_md_url":  "https://github.com/branke26/skills/blob/main/skills/nb-dialogue-capture/SKILL.md",
-                       "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-dialogue-capture/SKILL.md",
-                       "install_cmd":  "npx skills add branke26/skills --skill nb-dialogue-capture",
-                       "file_count":  1,
-                       "updated_at":  "2026-12-18"
-                   },
-                   {
                        "name":  "nb-image-gen",
                        "dir":  "nb-image-gen",
                        "type":  "self",
@@ -219,6 +198,72 @@
                        "updated_at":  "2026-12-18"
                    },
                    {
+                       "name":  "nb-obsidian-capture",
+                       "dir":  "nb-obsidian-capture",
+                       "type":  "self",
+                       "category":  "knowledge-docs",
+                       "category_name":  "知识库与素材采集",
+                       "tagline":  "记录对话中值得保留的问题、判断或表达，按库根授权纯追加写入 Obsidian 并回显位置",
+                       "summary":  "用户要求记问题、判断或表达，或在 Binder 对话和明确转交给 Binder 的上下文中形成值得保留的内容时使用。按库根授权纯追加，回显记录和位置。",
+                       "tags":  [
+                                    "Obsidian",
+                                    "认知捕获",
+                                    "问题记录"
+                                ],
+                       "featured":  false,
+                       "path":  "skills/nb-obsidian-capture",
+                       "github_url":  "https://github.com/branke26/skills/tree/main/skills/nb-obsidian-capture",
+                       "skill_md_url":  "https://github.com/branke26/skills/blob/main/skills/nb-obsidian-capture/SKILL.md",
+                       "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-obsidian-capture/SKILL.md",
+                       "install_cmd":  "npx skills add branke26/skills --skill nb-obsidian-capture",
+                       "file_count":  1,
+                       "updated_at":  "2026-12-22"
+                   },
+                   {
+                       "name":  "nb-obsidian-save",
+                       "dir":  "nb-obsidian-save",
+                       "type":  "self",
+                       "category":  "knowledge-docs",
+                       "category_name":  "知识库与素材采集",
+                       "tagline":  "抓取抖音视频/图文、转写本地录音或文稿，整理成文案落入 Obsidian 00-Inbox/Raw 并登记索引",
+                       "summary":  "收到抖音短链、分享口令、视频或图文、本地录音或文稿，或用户说“存到库里”“转成文案”“转写一下”“保存抖音文案”时使用。外部素材落到 00-Inbox/Raw/，并登记 00-Inbox/!Index-Raw.md。",
+                       "tags":  [
+                                    "Obsidian",
+                                    "抖音采集",
+                                    "语音转写"
+                                ],
+                       "featured":  false,
+                       "path":  "skills/nb-obsidian-save",
+                       "github_url":  "https://github.com/branke26/skills/tree/main/skills/nb-obsidian-save",
+                       "skill_md_url":  "https://github.com/branke26/skills/blob/main/skills/nb-obsidian-save/SKILL.md",
+                       "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-obsidian-save/SKILL.md",
+                       "install_cmd":  "npx skills add branke26/skills --skill nb-obsidian-save",
+                       "file_count":  22,
+                       "updated_at":  "2026-12-22"
+                   },
+                   {
+                       "name":  "nb-obsidian-tender",
+                       "dir":  "nb-obsidian-tender",
+                       "type":  "self",
+                       "category":  "knowledge-docs",
+                       "category_name":  "知识库与素材采集",
+                       "tagline":  "基于 Obsidian 库内材料查找、起草正式笔记、消化 Inbox、维护导读与归档，先只读预览再获批执行",
+                       "summary":  "在 Obsidian 查找和对照已有笔记、基于库内材料起草正式笔记、消化 Inbox、修改或撤回旧捕获、合并迁移、维护导读、归档及核验引用时使用。先只读，提出分项预览，当次获批后执行。",
+                       "tags":  [
+                                    "Obsidian",
+                                    "笔记整理",
+                                    "MOC"
+                                ],
+                       "featured":  false,
+                       "path":  "skills/nb-obsidian-tender",
+                       "github_url":  "https://github.com/branke26/skills/tree/main/skills/nb-obsidian-tender",
+                       "skill_md_url":  "https://github.com/branke26/skills/blob/main/skills/nb-obsidian-tender/SKILL.md",
+                       "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-obsidian-tender/SKILL.md",
+                       "install_cmd":  "npx skills add branke26/skills --skill nb-obsidian-tender",
+                       "file_count":  3,
+                       "updated_at":  "2026-12-22"
+                   },
+                   {
                        "name":  "nb-outline-distiller",
                        "dir":  "nb-outline-distiller",
                        "type":  "self",
@@ -238,27 +283,6 @@
                        "install_cmd":  "npx skills add branke26/skills --skill nb-outline-distiller",
                        "file_count":  1,
                        "updated_at":  "2026-12-16"
-                   },
-                   {
-                       "name":  "nb-question-index",
-                       "dir":  "nb-question-index",
-                       "type":  "self",
-                       "category":  "knowledge-docs",
-                       "category_name":  "知识库与素材采集",
-                       "tagline":  "管理 Obsidian 问题总台账（Question-Index.md），按五列表格沉淀发问、情境与笔记链接",
-                       "summary":  "管理 Obsidian 问题总台账（00-Inbox/Question-Index.md），按 5 列单表记录发问、情境卡点与笔记链接；缺省只读，写前统一一次预览并按获批范围执行。当用户要求记录问题、事后拆解多轮对话、更新或检索历史问题、整理主题分类时使用；独管台账，不负责正式笔记归位、查重、深化或 MOC（交 nb-vault-tender），不负责单句认知捕获（交 nb-dialogue-capture）与外部素材采集（交 nb-vault-save）。",
-                       "tags":  [
-                                    "Obsidian",
-                                    "问题索引"
-                                ],
-                       "featured":  false,
-                       "path":  "skills/nb-question-index",
-                       "github_url":  "https://github.com/branke26/skills/tree/main/skills/nb-question-index",
-                       "skill_md_url":  "https://github.com/branke26/skills/blob/main/skills/nb-question-index/SKILL.md",
-                       "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-question-index/SKILL.md",
-                       "install_cmd":  "npx skills add branke26/skills --skill nb-question-index",
-                       "file_count":  4,
-                       "updated_at":  "2026-12-18"
                    },
                    {
                        "name":  "nb-skill-fit",
@@ -367,72 +391,6 @@
                        "install_cmd":  "npx skills add branke26/skills --skill nb-topic-contention",
                        "file_count":  8,
                        "updated_at":  "2026-11-09"
-                   },
-                   {
-                       "name":  "nb-vault-curator",
-                       "dir":  "nb-vault-curator",
-                       "type":  "self",
-                       "category":  "knowledge-docs",
-                       "category_name":  "知识库与素材采集",
-                       "tagline":  "知识梳理与探索助手：依据指定材料理清笔记、比较观点、探索关联并起草增补、合并或提炼文本（只读）",
-                       "summary":  "当用户想理清笔记、比较观点、探索关联、重组素材或设计知识地图时，依据指定材料引导思考。接收 nb-vault-tender 指定的 Inbox、进行中项目或结项任务，核对内容覆盖、增量与冲突，并起草增补、摘取、合并、修订或提炼文本。全程只读，草稿交回 Tender 统一预览和获批执行。",
-                       "tags":  [
-                                    "知识梳理",
-                                    "笔记关联",
-                                    "Obsidian"
-                                ],
-                       "featured":  false,
-                       "path":  "skills/nb-vault-curator",
-                       "github_url":  "https://github.com/branke26/skills/tree/main/skills/nb-vault-curator",
-                       "skill_md_url":  "https://github.com/branke26/skills/blob/main/skills/nb-vault-curator/SKILL.md",
-                       "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-vault-curator/SKILL.md",
-                       "install_cmd":  "npx skills add branke26/skills --skill nb-vault-curator",
-                       "file_count":  2,
-                       "updated_at":  "2026-12-18"
-                   },
-                   {
-                       "name":  "nb-vault-save",
-                       "dir":  "nb-vault-save",
-                       "type":  "self",
-                       "category":  "knowledge-docs",
-                       "category_name":  "知识库与素材采集",
-                       "tagline":  "抓取抖音视频/图文、转写本地录音/文稿并整理成章节化笔记入库，自动同步收件箱索引",
-                       "summary":  "收到 v.douyin.com 短链、抖音分享口令、抖音视频或图文笔记，或本地录音（.wav/.mp3/.m4a）、文稿（.txt/.md/.srt），或用户说\"存到库里 / 转成文案 / 转写一下 / 保存抖音文案\"时使用。纯 HTTP 抓取图文并逐图 OCR，视频官方字幕优先、无则走高速转写梯队，录音/文稿梳理成章节化文案，写入给定路径或 00-Inbox/Raw 并同步 Raw-Index.md；不负责命名裁决、PARA 归位或 MOC 维护。",
-                       "tags":  [
-                                    "Obsidian",
-                                    "抖音采集",
-                                    "语音转写"
-                                ],
-                       "featured":  false,
-                       "path":  "skills/nb-vault-save",
-                       "github_url":  "https://github.com/branke26/skills/tree/main/skills/nb-vault-save",
-                       "skill_md_url":  "https://github.com/branke26/skills/blob/main/skills/nb-vault-save/SKILL.md",
-                       "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-vault-save/SKILL.md",
-                       "install_cmd":  "npx skills add branke26/skills --skill nb-vault-save",
-                       "file_count":  25,
-                       "updated_at":  "2026-12-18"
-                   },
-                   {
-                       "name":  "nb-vault-tender",
-                       "dir":  "nb-vault-tender",
-                       "type":  "self",
-                       "category":  "knowledge-docs",
-                       "category_name":  "知识库与素材采集",
-                       "tagline":  "Obsidian 笔记全生命周期管家：归档、命名、查重、PARA 归位、MOC 挂载与 SOT 维护",
-                       "summary":  "用户说“帮我消化 Inbox”“清理积压”“项目进行中提炼”，或主动要求保存 Markdown、命名归位、查重整合、处理原件、维护目录或领域 Index、归档项目、检查引用或写入知识地图时使用。结合实际索引和正文判断增量、处理方式与原件去向，统一预览，经确认后按项执行。",
-                       "tags":  [
-                                    "Obsidian",
-                                    "PARA",
-                                    "MOC"
-                                ],
-                       "featured":  false,
-                       "path":  "skills/nb-vault-tender",
-                       "github_url":  "https://github.com/branke26/skills/tree/main/skills/nb-vault-tender",
-                       "skill_md_url":  "https://github.com/branke26/skills/blob/main/skills/nb-vault-tender/SKILL.md",
-                       "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-vault-tender/SKILL.md",
-                       "install_cmd":  "npx skills add branke26/skills --skill nb-vault-tender",
-                       "file_count":  12,
-                       "updated_at":  "2026-12-18"
                    },
                    {
                        "name":  "nb-workspace-rules",

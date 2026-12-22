@@ -30,7 +30,7 @@ def http_req(url, data=None, headers=None, timeout=30):
     return urllib.request.urlopen(req, timeout=timeout)
 
 
-TTWID_CACHE_PATH = os.path.join(tempfile.gettempdir(), "nb-vault-save-ttwid.json")
+TTWID_CACHE_PATH = os.path.join(tempfile.gettempdir(), "nb-obsidian-save-ttwid.json")
 TTWID_TTL_SEC = 86400  # ttwid 实测数天有效，本地缓存 24h，失效自动刷新
 _TTWID_LOCK = threading.Lock()
 

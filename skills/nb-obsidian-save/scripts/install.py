@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-nb-vault-save 依赖自检与安装。
+nb-obsidian-save 依赖自检与安装。
 - Python 包: playwright, faster-whisper
 - 系统工具: ffmpeg, curl
 - Playwright 浏览器: chromium
@@ -128,7 +128,7 @@ def ensure_whisper_model(model="medium"):
         return False
 
 def main():
-    print("=== nb-vault-save 环境自检 ===")
+    print("=== nb-obsidian-save 环境自检 ===")
     print(f"平台: {platform.platform()}")
     print(f"Python: {sys.version.split()[0]} @ {PY}")
 

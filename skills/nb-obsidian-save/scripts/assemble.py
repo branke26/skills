@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-nb-vault-save 毫秒级文案组装、落盘、Raw-Index 同步与工作目录清理器（方案 2A 核心）。
+nb-obsidian-save 毫秒级文案组装、落盘、!Index-Raw 同步与工作目录清理器（方案 2A 核心）。
 
 核心思想：
 LLM 不再花 60~120 秒把几千字逐字稿一字不差重新打一遍，而是只输出一份 300~500 tokens 的
@@ -11,7 +11,7 @@ LLM 不再花 60~120 秒把几千字逐字稿一字不差重新打一遍，而�
   3. 套用 references/template.md & polish_prompt.md 规范生成完整 Markdown（无 H1、无冗余 frontmatter）
   4. 按 Windows 安全规则清理文件名（含全角冒号 `：` → `·`，防 NTFS ADS 0 字节 bug）
   5. 落盘到目标路径（默认 <Vault>\\00-Inbox\\Raw\\{标题}-{后缀}.md）
-  6. 若落入 00-Inbox\\Raw：机械同步 Raw-Index.md（查重 / 表头首行插入 / 聚类追加或新建 / 统计精确更新）
+  6. 若落入 00-Inbox\\Raw：机械同步 !Index-Raw.md（查重 / 表头首行插入 / 四列单表）
   7. 默认清理临时工作目录（传 --keep-workdir 保留）
 
 用法:
@@ -22,7 +22,7 @@ plan.json 示例（视频 / 录音 / 文稿模式）:
 {
   "title": "标题（可选，默认从 meta.desc 生成）",
   "cluster": "AI 工作流 · 常驻 Bot 与一人公司",
-  "cluster_one_liner": "核心命题定位句（用于 Raw-Index.md 聚类区）",
+  "cluster_one_liner": "核心命题定位句（用于 !Index-Raw.md 核心命题列）",
   "replacements": {"大医社群": "答疑社群", "公寓": "公域"},
   "uncertain_terms": ["某存疑人名"],
   "chapters": [
@@ -455,133 +455,50 @@ def build_note_md(workdir, meta, ingest_meta, plan):
     return "\n\n".join(parts).rstrip() + "\n"
 
 
-def ensure_raw_index_skeleton(idx_path, today):
-    if os.path.exists(idx_path):
-        return
+INDEX_HEADER = "| 文件 | 主题 | 核心命题 | 录入日期 |"
+
+
+def ensure_raw_index_skeleton(idx_path, today=None):
     os.makedirs(os.path.dirname(idx_path), exist_ok=True)
-    skeleton = f"""## 统计
-
-| 维度 | 数量 |
-|------|------|
-| 笔记数量 | 0 |
-| 主题聚类 | 0 |
-| 最后更新 | {today} |
-
-## 完整文件清单
-
-| 文件 | 主题聚类 | 录入日期 |
-|---|---|---|
-
-## 按主题聚类
-
-## 处理流程
-
-```
-新文件落入 Raw/ → nb-vault-save 同步登记到本索引
-  → nb-vault-tender「批量收纳」：命名 → 查重 → 归位（PARA）→ 挂 MOC
-  → 处理完一篇：从本索引移除
-```
-
-## 已处理
-
-## 维护
-
-- 新增文件 → 「完整文件清单」加一行（保持时间倒序）+ 归入聚类 + 统计数字 +1
-- 处理完成 → 从清单移除
-- 主题聚类变动 → 重排章节顺序
-"""
-    with open(idx_path, "w", encoding="utf-8") as f:
-        f.write(skeleton)
+    if not os.path.exists(idx_path):
+        with open(idx_path, "x", encoding="utf-8") as f:
+            f.write("这里登记 Raw 中的外部素材，最近录入的排在最前。\n\n")
+            f.write(INDEX_HEADER + "\n|---|---|---|---|\n")
 
 
 def sync_raw_index(vault, note_stem, cluster, one_liner):
-    """机械同步 00-Inbox\\Raw-Index.md：查重 / 首行插入 / 聚类挂载 / 统计+1。"""
-    today = datetime.date.today().strftime("%Y-%m-%d")
-    idx_path = os.path.join(vault, "00-Inbox", "Raw-Index.md")
-    ensure_raw_index_skeleton(idx_path, today)
+    """只在四列表首插入新行，保留既有条目、导语和手写内容。"""
+    def cell(value):
+        return " ".join((value or "").replace("|", "｜").splitlines()).strip()
 
-    with open(idx_path, encoding="utf-8") as f:
-        content = f.read()
-
-    wikilink = f"[[{note_stem}]]"
-    # 查重：若完整文件清单中已存在该双链，直接跳过索引更新
-    if f"| {wikilink} |" in content:
-        return {"synced": False, "action": "dedup_skipped", "index_path": idx_path}
-
-    cluster = (cluster or "未分类").strip()
-    one_liner = (one_liner or "").strip()
-    if one_liner and not one_liner.startswith("核心命题："):
-        one_liner = "核心命题：" + one_liner
-
-    # 1. 在完整文件清单表头 `|---|---|---|` 下首行插入
-    sep_pat = re.compile(r"(\|\s*-+\s*\|\s*-+\s*\|\s*-+\s*\|\r?\n)")
-    new_row = f"| {wikilink} | {cluster} | {today} |\n"
-    if sep_pat.search(content):
-        content = sep_pat.sub(lambda m: m.group(1) + new_row, content, count=1)
-    else:
-        content += f"\n{new_row}"
-
-    # 2. 挂载到 ## 按主题聚类 下的 ### {cluster}（不存在则新建聚类）
-    bullet = f"- {wikilink}" + (f" — {one_liner}" if one_liner else "") + "\n"
-    cluster_hdr = f"### {cluster}"
-    new_cluster_created = False
-
-    lines = content.splitlines(keepends=True)
-    hdr_idx = None
-    for i, ln in enumerate(lines):
-        if ln.strip() == cluster_hdr:
-            hdr_idx = i
-            break
-
-    if hdr_idx is not None:
-        # 插到该聚类小节最后一个条目之后（下一个 ### 或 ## 之前）
-        insert_at = hdr_idx + 1
-        while insert_at < len(lines) and not lines[insert_at].startswith(("### ", "## ")):
-            insert_at += 1
-        # 回退跳过尾部空行，紧跟条目后插入
-        while insert_at > hdr_idx + 1 and lines[insert_at - 1].strip() == "":
-            insert_at -= 1
-        lines.insert(insert_at, bullet)
-        content = "".join(lines)
-    else:
-        new_cluster_created = True
-        new_sec = f"\n{cluster_hdr}\n\n{bullet}\n"
-        # 插在 `## 处理流程` 之前，或文件末尾
-        proc_idx = None
-        for i, ln in enumerate(lines):
-            if ln.strip() == "## 处理流程":
-                proc_idx = i
+    idx_path = os.path.join(vault, "00-Inbox", "!Index-Raw.md")
+    ensure_raw_index_skeleton(idx_path)
+    with open(idx_path, encoding="utf-8-sig", newline="") as f:
+        lines = f.readlines()
+    link = f"[[{cell(note_stem)}]]"
+    for i, line in enumerate(lines[:-1]):
+        if re.sub(r"\s", "", line) == INDEX_HEADER.replace(" ", ""):
+            if re.fullmatch(r"\|(?:\s*:?-{3,}:?\s*\|){4}", lines[i + 1].strip()):
                 break
-        if proc_idx is not None:
-            lines.insert(proc_idx, new_sec)
-            content = "".join(lines)
-        else:
-            content = content.rstrip() + "\n" + new_sec
-
-    # 3. 更新统计数字（笔记数量 +1，如新建聚类则主题聚类 +1，更新最后更新日期）
-    def _inc_metric(text, label, delta=1):
-        pat = re.compile(rf"(\|\s*{re.escape(label)}\s*\|\s*)(\d+)(\s*\|)")
-        return pat.sub(lambda m: f"{m.group(1)}{int(m.group(2)) + delta}{m.group(3)}", text, count=1)
-
-    content = _inc_metric(content, "笔记数量", 1)
-    if new_cluster_created:
-        content = _inc_metric(content, "主题聚类", 1)
-    content = re.sub(
-        r"(\|\s*最后更新\s*\|\s*)[^|\r\n]+?(\s*\|)",
-        rf"\g<1>{today}\g<2>",
-        content,
-        count=1,
-    )
-
-    with open(idx_path, "w", encoding="utf-8") as f:
-        f.write(content)
-
-    return {
-        "synced": True,
-        "action": "new_cluster_added" if new_cluster_created else "appended_to_cluster",
-        "cluster": cluster,
-        "index_path": idx_path,
-    }
+    else:
+        raise ValueError("!Index-Raw.md 缺少四列表头或分隔行，已保留原件")
+    for line in lines[i + 2:]:
+        if not line.lstrip().startswith("|"):
+            break
+        if line.split("|")[1].strip() == link:
+            return {"synced": False, "action": "dedup_skipped", "index_path": idx_path}
+    today = datetime.date.today().isoformat()
+    topic = cell(cluster) or "未分类"
+    eol = "\r\n" if lines[i + 1].endswith("\r\n") else "\n"
+    if not lines[i + 1].endswith("\n"):
+        lines[i + 1] += eol
+    lines.insert(i + 2, f"| {link} | {topic} | {cell(one_liner)} | {today} |{eol}")
+    import tempfile
+    with tempfile.NamedTemporaryFile(dir=os.path.dirname(idx_path), delete=False,
+                                     mode="w", encoding="utf-8", newline="") as tmp:
+        tmp.writelines(lines)
+    os.replace(tmp.name, idx_path)
+    return {"synced": True, "action": "inserted", "cluster": topic, "index_path": idx_path}
 
 
 def is_in_raw_dir(out_path, vault):
@@ -591,7 +508,7 @@ def is_in_raw_dir(out_path, vault):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="nb-vault-save 毫秒级组装、写盘与 Raw 索引同步器")
+    ap = argparse.ArgumentParser(description="nb-obsidian-save 毫秒级组装、写盘与 Raw 索引同步器")
     ap.add_argument("--workdir", required=True, help="ingest.py 生成的临时工作目录")
     ap.add_argument("--plan", default="", help="plan.json 路径（省略则从 stdin 读取）")
     ap.add_argument("--vault", default=DEFAULT_VAULT, help="Obsidian Vault 根目录")
@@ -646,7 +563,7 @@ def main():
 
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     existed = os.path.exists(out_path)
-    with open(out_path, "w", encoding="utf-8") as f:
+    with open(out_path, "x" if is_in_raw_dir(out_path, args.vault) else "w", encoding="utf-8") as f:
         f.write(md)
     nbytes = os.path.getsize(out_path)
 

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-nb-vault-save 一键高速取回管线（替代多轮 resolve → fetch_http → download → transcribe / note_images）。
+nb-obsidian-save 一键高速取回管线（替代多轮 resolve → fetch_http → download → transcribe / note_images）。
 
 用法:
   # 抖音单链接 / 分享口令 / 多链接文本（自动提取并全并发处理）
@@ -16,7 +16,7 @@ nb-vault-save 一键高速取回管线（替代多轮 resolve → fetch_http →
   - 每个条目独立临时工作目录（<TMP>\\dy-<6位> 或 <TMP>\\tp-<6位>）
   - 视频：meta.json + subtitles.txt（有官方字幕时跳过下载）或 audio.mp3 + transcript.txt + transcript_numbered.txt
   - 图文：meta.json + detail.json + 90 Attachments\\douyin-<id>\\* + images-manifest.tsv
-  - 末尾打印 JSON 摘要（含每个条目的 workdir、元数据、文案路径/图片路径列表、当前 Raw-Index 已有聚类列表）
+  - 末尾打印 JSON 摘要（含每个条目的 workdir、元数据、文案路径/图片路径列表、当前 !Index-Raw 已有聚类列表）
 """
 import argparse
 import concurrent.futures
@@ -65,24 +65,28 @@ def make_workdir(prefix):
 
 
 def read_raw_index_clusters(vault):
-    """读取 Raw-Index.md 现有主题聚类清单，省掉 Agent 单独读索引文件。"""
-    idx_path = os.path.join(vault, "00-Inbox", "Raw-Index.md")
-    if not os.path.exists(idx_path):
-        return []
-    clusters = []
+    """按表格首次出现顺序返回主题。仅新索引不存在时回读旧聚类。"""
+    from pathlib import Path
+    inbox = Path(vault) / "00-Inbox"
+    index = inbox / "!Index-Raw.md"
+    legacy = not index.exists()
     try:
-        with open(idx_path, encoding="utf-8") as f:
-            in_sec = False
-            for line in f:
-                s = line.strip()
-                if s.startswith("## "):
-                    in_sec = (s == "## 按主题聚类")
-                    continue
-                if in_sec and s.startswith("### "):
-                    clusters.append(s[4:].strip())
-    except Exception:
-        pass
-    return clusters
+        lines = (inbox / "Raw-Index.md" if legacy else index).read_text(encoding="utf-8-sig").splitlines()
+    except OSError:
+        return []
+    topics = {}
+    section = False
+    for line in lines:
+        s = line.strip()
+        if s.startswith("## "):
+            section = legacy and s == "## 按主题聚类"
+        elif section and s.startswith("### "):
+            topics[s[4:].strip()] = None
+        elif s.startswith("|"):
+            cells = [c.strip() for c in s.strip("|").split("|")]
+            if len(cells) == 4 and cells[0].startswith("[[") and cells[1]:
+                topics[cells[1]] = None
+    return list(topics)
 
 
 def fmt_mmss(sec):
@@ -338,7 +342,7 @@ def process_local_file(file_path, backend="auto", language="auto"):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="nb-vault-save 一键高速取回管线")
+    ap = argparse.ArgumentParser(description="nb-obsidian-save 一键高速取回管线")
     ap.add_argument("inputs", nargs="*", help="抖音链接、分享口令文本或本地文件路径")
     ap.add_argument("--file", dest="files", action="append", default=[], help="显式指定本地音频/文稿文件")
     ap.add_argument("--vault", default=DEFAULT_VAULT, help="Obsidian Vault 根目录")

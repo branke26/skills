@@ -1,6 +1,6 @@
 # Branke Skills
 
-个人整理的 Agent Skills 仓库，收录 19 个自建 Skill（`nb-*`）和 115 个常用第三方 Skill 目录。
+个人整理的 Agent Skills 仓库，收录 17 个自建 Skill（`nb-*`）和 115 个常用第三方 Skill 目录。
 
 ## 安装
 
@@ -16,7 +16,7 @@ npx skills add branke26/skills --skill nb-tool-guide
 
 > 读取 `https://github.com/branke26/skills`，帮我安装 `<Skill 名称>`。
 
-## 自建 Skill（19）
+## 自建 Skill（17）
 
 ### 思维分析与内容创作
 
@@ -24,7 +24,6 @@ npx skills add branke26/skills --skill nb-tool-guide
 |---|---|
 | [nb-article-relation](./skills/nb-article-relation/SKILL.md) | 比对两篇或多篇文本/笔记的关系结构，提炼共识、冲突、独有命题与桥接点 |
 | [nb-concept-decon](./skills/nb-concept-decon/SKILL.md) | 用维特根斯坦语言哲学将模糊概念拆解到原子级，明确每个词的边界与含义 |
-| [nb-dialogue-capture](./skills/nb-dialogue-capture/SKILL.md) | 把对话中“消除模糊感”的关键一句话固化为可追溯认知记录，并决定是否升级原子笔记 |
 | [nb-outline-distiller](./skills/nb-outline-distiller/SKILL.md) | 手动触发的大纲整理工具，支持按主线提炼结构化大纲或逐字保留原文 |
 | [nb-topic-contention](./skills/nb-topic-contention/SKILL.md) | 选题争点工作台：评估文章/口播想法是否值得讲、核心争点在哪、半成品哪里没打中 |
 
@@ -41,10 +40,9 @@ npx skills add branke26/skills --skill nb-tool-guide
 
 | Skill | 说明 |
 |---|---|
-| [nb-question-index](./skills/nb-question-index/SKILL.md) | 管理 Obsidian 问题总台账（Question-Index.md），按五列表格沉淀发问、情境与笔记链接 |
-| [nb-vault-curator](./skills/nb-vault-curator/SKILL.md) | 知识梳理与探索助手：依据指定材料理清笔记、比较观点、探索关联并起草增补、合并或提炼文本（只读） |
-| [nb-vault-save](./skills/nb-vault-save/SKILL.md) | 抓取抖音视频/图文、转写本地录音/文稿并整理成章节化笔记入库，自动同步收件箱索引 |
-| [nb-vault-tender](./skills/nb-vault-tender/SKILL.md) | Obsidian 笔记全生命周期管家：归档、命名、查重、PARA 归位、MOC 挂载与 SOT 维护 |
+| [nb-obsidian-capture](./skills/nb-obsidian-capture/SKILL.md) | 记录对话中值得保留的问题、判断或表达，按库根授权纯追加写入 Obsidian 并回显位置 |
+| [nb-obsidian-save](./skills/nb-obsidian-save/SKILL.md) | 抓取抖音视频/图文、转写本地录音或文稿，整理成文案落入 Obsidian 00-Inbox/Raw 并登记索引 |
+| [nb-obsidian-tender](./skills/nb-obsidian-tender/SKILL.md) | 基于 Obsidian 库内材料查找、起草正式笔记、消化 Inbox、维护导读与归档，先只读预览再获批执行 |
 | [nb-xhs-download](./skills/nb-xhs-download/SKILL.md) | 纯 HTTP 直取小红书 1080p 高清原片视频，不依赖 yt-dlp 或浏览器插件 |
 
 ### AI 工具与开发运维

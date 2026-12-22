@@ -54,11 +54,6 @@
       "tagline": "选题争点工作台：评估文章/口播想法是否值得讲、核心争点在哪、半成品哪里没打中",
       "tags": ["选题", "争点", "自媒体"]
     },
-    "nb-dialogue-capture": {
-      "category": "thinking-content",
-      "tagline": "把对话中“消除模糊感”的关键一句话固化为可追溯认知记录，并决定是否升级原子笔记",
-      "tags": ["认知捕获", "笔记"]
-    },
     "nb-aigc-direction": {
       "category": "aigc-media",
       "tagline": "写提示词前探寻 AIGC 图片/视频的画面方向：看图拆解、拉开方向对比并输出通用视觉简报",
@@ -79,25 +74,20 @@
       "tagline": "把剧情/文案制作成 3×3 九宫格分镜，确认后重制独立关键帧并输出分段图生视频提示词",
       "tags": ["分镜", "九宫格", "视频"]
     },
-    "nb-vault-save": {
+    "nb-obsidian-capture": {
       "category": "knowledge-docs",
-      "tagline": "抓取抖音视频/图文、转写本地录音/文稿并整理成章节化笔记入库，自动同步收件箱索引",
+      "tagline": "记录对话中值得保留的问题、判断或表达，按库根授权纯追加写入 Obsidian 并回显位置",
+      "tags": ["Obsidian", "认知捕获", "问题记录"]
+    },
+    "nb-obsidian-save": {
+      "category": "knowledge-docs",
+      "tagline": "抓取抖音视频/图文、转写本地录音或文稿，整理成文案落入 Obsidian 00-Inbox/Raw 并登记索引",
       "tags": ["Obsidian", "抖音采集", "语音转写"]
     },
-    "nb-vault-tender": {
+    "nb-obsidian-tender": {
       "category": "knowledge-docs",
-      "tagline": "Obsidian 笔记全生命周期管家：归档、命名、查重、PARA 归位、MOC 挂载与 SOT 维护",
-      "tags": ["Obsidian", "PARA", "MOC"]
-    },
-    "nb-vault-curator": {
-      "category": "knowledge-docs",
-      "tagline": "知识梳理与探索助手：依据指定材料理清笔记、比较观点、探索关联并起草增补、合并或提炼文本（只读）",
-      "tags": ["知识梳理", "笔记关联", "Obsidian"]
-    },
-    "nb-question-index": {
-      "category": "knowledge-docs",
-      "tagline": "管理 Obsidian 问题总台账（Question-Index.md），按五列表格沉淀发问、情境与笔记链接",
-      "tags": ["Obsidian", "问题索引"]
+      "tagline": "基于 Obsidian 库内材料查找、起草正式笔记、消化 Inbox、维护导读与归档，先只读预览再获批执行",
+      "tags": ["Obsidian", "笔记整理", "MOC"]
     },
     "nb-xhs-download": {
       "category": "knowledge-docs",
