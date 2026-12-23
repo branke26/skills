@@ -1,6 +1,6 @@
 {
     "schema_version":  "1.1",
-    "generated_at":  "2026-12-23T15:30:52+08:00",
+    "generated_at":  "2026-12-23T23:30:56+08:00",
     "repo":  {
                  "owner":  "branke26",
                  "name":  "skills",
@@ -334,7 +334,7 @@
                        "category":  "ai-dev-ops",
                        "category_name":  "AI 工具与开发运维",
                        "tagline":  "维护全局与项目级 Skill 双端 junction 挂载，并一键安检发布自建 Skill 到 GitHub 仓库",
-                       "summary":  "维护 skill 双端布局：真源 ~/.agents/skills，挂载 ~/.claude/skills 用 junction 指向真源； 同时支持全量盘点本机所有 skill（自建 nb-* 与全部第三方，按领域分类呈现与关键词检索），以及将自建 skill 同步发布到 GitHub 公开仓库（带隐私安检、自动生成按领域分组的 README.md 与工作台机读索引 registry.json、维护 CHANGELOG）。 同时管理项目级布局：\u003c项目\u003e/.agents/skills → \u003c项目\u003e/.claude/skills（项目技能在 Claude Code 里不加载时用它）。 用于新建、安装、部署、下载 skill（GitHub / zip / 本机目录），同步 skill，检测或修复两端不一致，迁移修复误建目录，按领域盘点或检索我有哪些 skill，以及把本地 skill 与全量目录同步/发布到 GitHub。 触发词：加个 skill、创建 skill、安装 skill、部署 skill、装一下这个 skill、下载 skill、从 GitHub 装 skill、挂 junction、skill 同步、两边对一下、两边不一致、reconcile、项目技能不加载、项目里的 skill 看不到、.agents 里的技能没生效、我现在有哪些 skill、盘点 skill、按领域看我的 skill、查一下我有没有做 XX 的 skill、给 skill 分类、同步到 GitHub、把本地 skill 同步到 GitHub、发布 skill、更新 GitHub 技能仓、发新版 skill。",
+                       "summary":  "维护 skill 双端布局：真源 ~/.agents/skills，挂载 ~/.claude/skills 用 junction 指向真源； 同时支持全量盘点本机所有 skill（自建 nb-* 与全部第三方，按领域分类呈现与关键词检索），以及将自建 skill 同步发布到 GitHub 公开仓库（带隐私安检、自动生成按领域分组的 README.md 与工作台机读索引 registry.json、维护 CHANGELOG）。 同时管理项目级布局：\u003c项目\u003e/.agents/skills → \u003c项目\u003e/.claude/skills（项目技能在 Claude Code 里不加载时用它）。 同时同步自定义斜杠命令（Commands）：真源 ~/.agents/commands/*.md，渲染同步到 Claude Code（~/.claude/commands）、Codex CLI（~/.codex/prompts）、Antigravity CLI（~/.gemini/config/global_workflows）。 用于新建、安装、部署、下载 skill（GitHub / zip / 本机目录），同步 skill，检测或修复两端不一致，迁移修复误建目录，按领域盘点或检索我有哪些 skill，以及把本地 skill 与全量目录同步/发布到 GitHub。 触发词：加个 skill、创建 skill、安装 skill、部署 skill、装一下这个 skill、下载 skill、从 GitHub 装 skill、挂 junction、skill 同步、两边对一下、两边不一致、reconcile、项目技能不加载、项目里的 skill 看不到、.agents 里的技能没生效、我现在有哪些 skill、盘点 skill、按领域看我的 skill、查一下我有没有做 XX 的 skill、给 skill 分类、同步到 GitHub、把本地 skill 同步到 GitHub、发布 skill、更新 GitHub 技能仓、发新版 skill、同步命令、命令同步、commands 同步、斜杠命令同步。",
                        "tags":  [
                                     "Skill运维",
                                     "同步",
@@ -346,7 +346,7 @@
                        "skill_md_url":  "https://github.com/branke26/skills/blob/main/skills/nb-skills-sync/SKILL.md",
                        "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-skills-sync/SKILL.md",
                        "install_cmd":  "npx skills add branke26/skills --skill nb-skills-sync",
-                       "file_count":  3,
+                       "file_count":  4,
                        "updated_at":  "2026-12-23"
                    },
                    {
