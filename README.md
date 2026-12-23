@@ -58,17 +58,17 @@ npx skills add branke26/skills --skill nb-tool-guide
 
 ## 第三方 Skill（115）
 
-仅记录名称、用途和原仓库链接，源码归原作者所有。
+仅记录名称、用途与来源链接/说明，源码归原作者所有。
 
 <details>
 <summary>思维分析与内容创作（5）</summary>
 
 | Skill | 说明 | 来源 |
 |---|---|---|
-| hv-analysis | 横纵分析法深度研究技能（卡兹克方法论）：横向对比竞品/生态、纵向拆解演进逻辑 | — |
-| i-have-adhd | ADHD 友好输出模式：结论和下一步置顶、步骤编号、抑制跑题并给出时间预估 | — |
-| khazix-writer | 按数字生命卡兹克风格将素材/链接/brief 撰写为公众号深度长文 | — |
-| prioritization-advisor | 根据团队阶段与利益方场景选择 RICE / ICE / 价值成本等优先级排序框架 | — |
+| hv-analysis | 横纵分析法深度研究技能（卡兹克方法论）：横向对比竞品/生态、纵向拆解演进逻辑 | [khazix-skills](https://github.com/kkkkhazix/khazix-skills) |
+| i-have-adhd | ADHD 友好输出模式：结论和下一步置顶、步骤编号、抑制跑题并给出时间预估 | [i-have-adhd](https://github.com/ayghri/i-have-adhd) |
+| khazix-writer | 按数字生命卡兹克风格将素材/链接/brief 撰写为公众号深度长文 | [khazix-skills](https://github.com/kkkkhazix/khazix-skills) |
+| prioritization-advisor | 根据团队阶段与利益方场景选择 RICE / ICE / 价值成本等优先级排序框架 | [product-manager-skills](https://github.com/deanpeters/product-manager-skills) |
 | user-story | 按 Mike Cohn 格式与 Gherkin 验收标准编写可开发测试的用户故事 | [product-manager-prompts](https://github.com/deanpeters/product-manager-prompts) |
 
 </details>
@@ -78,34 +78,34 @@ npx skills add branke26/skills --skill nb-tool-guide
 
 | Skill | 说明 | 来源 |
 |---|---|---|
-| aigc-video-script | 按投放目的（带货 UGC/口播/剧情/情绪片等）产出 AIGC 视频结构表、镜头表与逐镜提示词 | — |
-| blender-workflow | 在 Blender 中制作或修改 3D 模型、场景、动画与运镜，交付可编辑工程及渲染成果 | — |
+| aigc-video-script | 按投放目的（带货 UGC/口播/剧情/情绪片等）产出 AIGC 视频结构表、镜头表与逐镜提示词 | 自建·未发布到独立仓库 |
+| blender-workflow | 在 Blender 中制作或修改 3D 模型、场景、动画与运镜，交付可编辑工程及渲染成果 | MiniMax Design 官方 Skill（无公开仓库） |
 | cinematic-director | 影视导演与预演总监角色，规划电影感镜头语言、分镜与视觉叙事 | [DirectorSKILL](https://github.com/wuwangzhang1216/DirectorSKILL) |
-| dreamina-canvas-cli | 通过即梦（Dreamina）CLI 完成图片、视频、音频、3D 模型生成与即梦画布管理 | — |
-| frame-smith | 将需求编排为 Remotion 宣传片/竖屏动效合成代码，规划节拍时间轴并注册合成组件 | — |
-| h3-prompt-expert | 将视频创意、关键帧与多模态参考整理为官方 MiniMax H3 视频提示词 | — |
-| higgsfield-brandkit | 通过 Higgsfield CLI 生成完整品牌视觉系统（配色、Logo、包装、物料与品牌手册） | Higgsfield |
-| higgsfield-faceless-video | 制作无人出镜的解说片、纪录片、绘本故事或儿童音乐视频 | Higgsfield |
-| higgsfield-generate | 通过 Higgsfield 生成图片、视频、3D、音频、UGC 广告与爆款潜力分析 | Higgsfield |
-| higgsfield-marketplace-cards | 生成电商平台合规主图、卖点详情卡与 A+ 展示图套组 | Higgsfield |
-| higgsfield-product-photoshoot | 生成品牌级商品棚拍与场景目录产品摄影图 | Higgsfield |
-| higgsfield-soul-id | 训练个人面部一致性模型（Soul Character），用于固定人物形象的图/视频生成 | Higgsfield |
-| higgsfield-video-explainer | 兼容旧版 Higgsfield 解说视频工作流的入口技能 | Higgsfield |
-| higgsfield-websites | 通过 Higgsfield CLI 构建与部署全栈网站、应用、多人小游戏及游戏美术资产 | Higgsfield |
-| higgsfield-youtube-thumbnail | 制作高点击率 YouTube 横版缩略图与竖版短视频封面 | Higgsfield |
+| dreamina-canvas-cli | 通过即梦（Dreamina）CLI 完成图片、视频、音频、3D 模型生成与即梦画布管理 | [dreamina-skills](https://github.com/full-aigc-skills/dreamina-skills) |
+| frame-smith | 将需求编排为 Remotion 宣传片/竖屏动效合成代码，规划节拍时间轴并注册合成组件 | [frame-smith](https://github.com/mouse-lin/frame-smith) |
+| h3-prompt-expert | 将视频创意、关键帧与多模态参考整理为官方 MiniMax H3 视频提示词 | MiniMax Design 官方 Skill（无公开仓库） |
+| higgsfield-brandkit | 通过 Higgsfield CLI 生成完整品牌视觉系统（配色、Logo、包装、物料与品牌手册） | [Higgsfield](https://github.com/higgsfield-ai/skills) |
+| higgsfield-faceless-video | 制作无人出镜的解说片、纪录片、绘本故事或儿童音乐视频 | [Higgsfield](https://github.com/higgsfield-ai/skills) |
+| higgsfield-generate | 通过 Higgsfield 生成图片、视频、3D、音频、UGC 广告与爆款潜力分析 | [Higgsfield](https://github.com/higgsfield-ai/skills) |
+| higgsfield-marketplace-cards | 生成电商平台合规主图、卖点详情卡与 A+ 展示图套组 | [Higgsfield](https://github.com/higgsfield-ai/skills) |
+| higgsfield-product-photoshoot | 生成品牌级商品棚拍与场景目录产品摄影图 | [Higgsfield](https://github.com/higgsfield-ai/skills) |
+| higgsfield-soul-id | 训练个人面部一致性模型（Soul Character），用于固定人物形象的图/视频生成 | [Higgsfield](https://github.com/higgsfield-ai/skills) |
+| higgsfield-video-explainer | 兼容旧版 Higgsfield 解说视频工作流的入口技能 | [Higgsfield](https://github.com/higgsfield-ai/skills) |
+| higgsfield-websites | 通过 Higgsfield CLI 构建与部署全栈网站、应用、多人小游戏及游戏美术资产 | [Higgsfield](https://github.com/higgsfield-ai/skills) |
+| higgsfield-youtube-thumbnail | 制作高点击率 YouTube 横版缩略图与竖版短视频封面 | [Higgsfield](https://github.com/higgsfield-ai/skills) |
 | jianying-editor | 剪映 AI 自动化剪辑封装 API，支持录屏、素材导入、字幕生成、Web 动效合成与导出 | [jianying-editor-skill](https://github.com/isYangs/jianying-editor-skill) |
-| kid-papercraft | 儿童折纸定格动画生日祝福视频生成器，含风格锚图、三段剧情首帧与配音字幕方案 | — |
-| lemo-opuscar | 用纯代码导演并制作短片（代码动画/信息图/视觉叙事渲染流水线） | — |
+| kid-papercraft | 儿童折纸定格动画生日祝福视频生成器，含风格锚图、三段剧情首帧与配音字幕方案 | [kid-papercraft](https://github.com/kaomei/kid-papercraft) |
+| lemo-opuscar | 用纯代码导演并制作短片（代码动画/信息图/视觉叙事渲染流水线） | [lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) |
 | opus55-video-prompts | 本地可检索的 703 条爆款代码视频提示词库（动效/3D/信息图/小游戏，按技术栈标注） | [awesome-opus5-5-videos](https://github.com/yihui-dev/awesome-opus5-5-videos) |
-| rea-video | 逆向拆解参考视频的拍摄/AI/动画构成、后期叠加层、音效卡点与可执行复刻方案 | — |
+| rea-video | 逆向拆解参考视频的拍摄/AI/动画构成、后期叠加层、音效卡点与可执行复刻方案 | [rea-video](https://github.com/juneyaooo/rea-video) |
 | sculta | 纯 Rust 无头 3D 建模引擎，毫秒级生成与导出可 3D 打印的水密模型（GLB/STEP/STL/SVG 等） | [sculta](https://github.com/wrong-nebula/sculta) |
 | seedance-20 | Seedance 2.0 多平台视频生成与排障指南（文/图/参考生视频、首尾帧、口型音频与提示词） | [seedance-2.0](https://github.com/Emily2040/seedance-2.0) |
-| seedance-25-prompt-helper | Seedance 2.5 视频生成/编辑前的结构化 Prompt 编译器，梳理事件、素材职责与主体映射 | — |
-| seedance-storyboard-generator | 将文章/小说/大纲转为 Seedance 2.0 完整剧本、资产提示词与分镜脚本 | — |
-| shortfilm-prompt | 五段式电影感 AI 短片提示词生成器，适用于变形、战斗、亲情催泪等多镜头叙事 | — |
-| transcript-broll-planner | 将口播逐字稿/数据讲稿按语义拆分为 B-roll 副镜头规划方案并确认后生成 | — |
-| video-replica-prompt | 根据参考视频/白膜与角色参考图生成中英对照 AI 视频复刻与换角色提示词 | — |
-| video-subtitle-remover | 基于 AI 修复算法去除视频与图片中的硬字幕、花字与水印（支持本机 GPU/CPU） | — |
+| seedance-25-prompt-helper | Seedance 2.5 视频生成/编辑前的结构化 Prompt 编译器，梳理事件、素材职责与主体映射 | [Flova](https://flova.tv/zh-CN/skill/?category_id=cat_short&id=779a4f12506e410bab236f24d4258aea) |
+| seedance-storyboard-generator | 将文章/小说/大纲转为 Seedance 2.0 完整剧本、资产提示词与分镜脚本 | [seedance2-storyboard-generator](https://github.com/liangdabiao/seedance2-storyboard-generator) |
+| shortfilm-prompt | 五段式电影感 AI 短片提示词生成器，适用于变形、战斗、亲情催泪等多镜头叙事 | [ai-shortfilm-prompts](https://github.com/jnmetacode/ai-shortfilm-prompts) |
+| transcript-broll-planner | 将口播逐字稿/数据讲稿按语义拆分为 B-roll 副镜头规划方案并确认后生成 | MiniMax Design 官方 Skill（无公开仓库） |
+| video-replica-prompt | 根据参考视频/白膜与角色参考图生成中英对照 AI 视频复刻与换角色提示词 | 自建·未发布到独立仓库 |
+| video-subtitle-remover | 基于 AI 修复算法去除视频与图片中的硬字幕、花字与水印（支持本机 GPU/CPU） | [video-subtitle-remover](https://github.com/YaoFANGUK/video-subtitle-remover) |
 | wedding-video-guided-wizard | 14 步定制婚礼视频向导：从故事采集卡、旁白脚本、生图/生视频提示词到配乐字幕剪辑 | [wedding-video-guided-wizard](https://github.com/aaronyi97/wedding-video-guided-wizard) |
 
 </details>
@@ -116,10 +116,10 @@ npx skills add branke26/skills --skill nb-tool-guide
 | Skill | 说明 | 来源 |
 |---|---|---|
 | book-to-skill | 将电子书与文档（PDF/EPUB/DOCX/MD 等）提炼为结构化 Agent Skill，沉淀思维模型与原则 | [book-to-skill](https://github.com/virgiliojr94/book-to-skill) |
-| file-organizer | 扫描混乱目录（桌面/下载/文档），提出整理方案并在人工确认后分批归类移动 | [llama-fs](https://github.com/iyaja/llama-fs) |
-| kb-retriever | 面向本地知识库目录的分层渐进式检索问答助手（支持 Markdown/PDF/Excel） | — |
-| krouter | 基于确定性本地检索将任务精准路由到 Obsidian 知识库中的最小有效证据集 | — |
-| obsidian-cli | 通过 Obsidian CLI 命令行读写、检索、管理笔记与属性，并支持插件/主题开发调试 | — |
+| file-organizer | 扫描混乱目录（桌面/下载/文档），提出整理方案并在人工确认后分批归类移动 | [agent-skills](https://github.com/moonlight-lupin/agent-skills) |
+| kb-retriever | 面向本地知识库目录的分层渐进式检索问答助手（支持 Markdown/PDF/Excel） | [garden-skills](https://github.com/conardli/garden-skills) |
+| krouter | 基于确定性本地检索将任务精准路由到 Obsidian 知识库中的最小有效证据集 | 自建·未发布到独立仓库 |
+| obsidian-cli | 通过 Obsidian CLI 命令行读写、检索、管理笔记与属性，并支持插件/主题开发调试 | [obsidian-skills](https://github.com/obsidianmd/obsidian-skills) |
 | officecli | 命令行创建、解析、校对与修改 Word / Excel / PPT（.docx/.xlsx/.pptx）办公文档 | [OfficeCLI](https://github.com/iOfficeAI/OfficeCLI) |
 
 </details>
@@ -129,20 +129,20 @@ npx skills add branke26/skills --skill nb-tool-guide
 
 | Skill | 说明 | 来源 |
 |---|---|---|
-| design-photoshop | 在 Photoshop 中完成排版、精修与合成，交付可编辑的分层 PSD/PSB 工程 | — |
-| design-taste-frontend | 反模板化前端审美技能：用于落地页、作品集与改版，先审计再产出有质感界面 | [material-web](https://github.com/material-components/material-web) |
-| design-ui-designer | 从零定义产品界面设计系统、视觉方向、组件规范与交付规格 | — |
-| finesse-brief | 将模糊的界面/工作台想法整理为可直接开工的 Workbench Spec 规格文档 | Finesse |
-| finesse-term | 把口语化的网页/H5 界面描述翻译成准确的专业设计术语与 Agent 指令 | Finesse |
-| finesse-ui | 高质感 Web 与移动界面构建、苹果风/克制美学打磨、动效与视觉审计工作流 | Finesse |
-| fx-home-bigtype-layout | 由家居产品图或参考版式生成杂志极简风大字排版家具品牌海报与文案 | — |
-| fx-project-cover-poster | 将建筑/室内/空间效果图策展为杂志封面、展览主视觉或小红书海报方案 | — |
+| design-photoshop | 在 Photoshop 中完成排版、精修与合成，交付可编辑的分层 PSD/PSB 工程 | MiniMax Design 官方 Skill（无公开仓库） |
+| design-taste-frontend | 反模板化前端审美技能：用于落地页、作品集与改版，先审计再产出有质感界面 | [taste-skill](https://github.com/leonxlnx/taste-skill) |
+| design-ui-designer | 从零定义产品界面设计系统、视觉方向、组件规范与交付规格 | 自建·未发布到独立仓库 |
+| finesse-brief | 将模糊的界面/工作台想法整理为可直接开工的 Workbench Spec 规格文档 | [Finesse](https://github.com/mouse-lin/finesse-brief) |
+| finesse-term | 把口语化的网页/H5 界面描述翻译成准确的专业设计术语与 Agent 指令 | [Finesse](https://github.com/mouse-lin/finesse-term) |
+| finesse-ui | 高质感 Web 与移动界面构建、苹果风/克制美学打磨、动效与视觉审计工作流 | [Finesse](https://github.com/mouse-lin/finesse-skill) |
+| fx-home-bigtype-layout | 由家居产品图或参考版式生成杂志极简风大字排版家具品牌海报与文案 | 自建·未发布到独立仓库 |
+| fx-project-cover-poster | 将建筑/室内/空间效果图策展为杂志封面、展览主视觉或小红书海报方案 | 自建·未发布到独立仓库 |
 | guizang-ppt-skill | 生成横向翻页单文件网页 PPT（含电子杂志风与瑞士国际主义风、WebGL 背景与模板） | [guizang-ppt-skill](https://github.com/op7418/guizang-ppt-skill) |
-| html-export | 将 HTML 页面或文件夹高质量渲染导出为 PNG 图片或 PPTX 幻灯片 | — |
-| image-to-code | 先生成高可读性网页视觉设计图，再深度拆解并高保真还原为前端页面代码 | — |
-| impeccable | 全维度前端界面设计、审计、打磨、动效、可访问性与设计 Token 优化套件 | — |
-| ui-ux-pro-max | 带可检索设计知识库的 UI/UX 设计智能辅助技能 | — |
-| ux-writer | 以 UX Writer 视角制定产品语气表并撰写、审校按钮/提示/空状态等界面文案 | — |
+| html-export | 将 HTML 页面或文件夹高质量渲染导出为 PNG 图片或 PPTX 幻灯片 | 自建·未发布到独立仓库 |
+| image-to-code | 先生成高可读性网页视觉设计图，再深度拆解并高保真还原为前端页面代码 | [imagegen-skills](https://github.com/leonxlnx/imagegen-skills) |
+| impeccable | 全维度前端界面设计、审计、打磨、动效、可访问性与设计 Token 优化套件 | [impeccable](https://github.com/pbakaus/impeccable) |
+| ui-ux-pro-max | 带可检索设计知识库的 UI/UX 设计智能辅助技能 | [ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |
+| ux-writer | 以 UX Writer 视角制定产品语气表并撰写、审校按钮/提示/空状态等界面文案 | 自建·未发布到独立仓库 |
 
 </details>
 
@@ -151,21 +151,21 @@ npx skills add branke26/skills --skill nb-tool-guide
 
 | Skill | 说明 | 来源 |
 |---|---|---|
-| astra-prompt-optimizer | 诊断、精简与改写 Agent 提示词，修复规则冲突并保留权限边界 | — |
-| code-review | 多专职 Agent 协同自动化 Pull Request 代码评审，带置信度打分过滤误报 | — |
-| code-simplifier | Anthropic 官方代码简化技能，专注提升代码复用性、简洁性与执行效率 | — |
+| astra-prompt-optimizer | 诊断、精简与改写 Agent 提示词，修复规则冲突并保留权限边界 | MiniMax Design 官方 Skill（无公开仓库） |
+| code-review | 多专职 Agent 协同自动化 Pull Request 代码评审，带置信度打分过滤误报 | [claude-plugins-official](https://github.com/anthropics/claude-plugins-official) |
+| code-simplifier | Anthropic 官方代码简化技能，专注提升代码复用性、简洁性与执行效率 | [claude-plugins-official](https://github.com/anthropics/claude-plugins-official) |
 | darwin-skill | 达尔文 Skill 自动优化器：按 8 维度量表评测 SKILL.md，并用版本迭代验证优化效果 | [darwin-skill](https://github.com/alchaincyf/darwin-skill) |
-| ego-browser | 默认浏览器操控技能，用于网页导航、交互与页面抓取 | — |
-| github-repo-search | 按需求搜索与筛选 GitHub 开源项目，输出结构化对比推荐报告 | — |
-| git-workflow-master | Git 分支策略、约定式提交、变基、工作树与 CI 友好版本管理指南 | — |
-| lark-suite | 飞书/Lark 聚合能力入口，管理文档、审批、妙搭应用、部署与消息协同 | — |
+| ego-browser | 默认浏览器操控技能，用于网页导航、交互与页面抓取 | [ego-lite](https://github.com/citrolabs/ego-lite) |
+| github-repo-search | 按需求搜索与筛选 GitHub 开源项目，输出结构化对比推荐报告 | [yunshu_skillshub](https://github.com/yunshu0909/yunshu_skillshub) |
+| git-workflow-master | Git 分支策略、约定式提交、变基、工作树与 CI 友好版本管理指南 | [agency-agents](https://github.com/msitarzewski/agency-agents) |
+| lark-suite | 飞书/Lark 聚合能力入口，管理文档、审批、妙搭应用、部署与消息协同 | [飞书官方](https://open.feishu.cn/lark-cli/skills/isolated) |
 | oil-skill-creator | 创建、评审、整改、发布与商业化规划 Agent Skill 的完整工作流 | [oil-skill-creator](https://github.com/oil-oil/oil-skill-creator) |
-| orca-cli | 通过 orca CLI 操作工作树、终端、仓库、自动化、评论与内置浏览器 | Orca |
-| orca-computer-use | 通过 orca computer 后台操控本地桌面应用与外部浏览器 GUI 界面 | Orca |
-| orchestration | 派发与编排多个 Orca Worker Agent 并行干活、汇报结果与跨 Agent 协作 | Orca |
-| planning-with-files-zh | 持久化文件规划系统，用 task_plan / findings / progress 三个文件管理长程任务 | — |
-| ralph | 将产品需求文档（PRD）转换为 Ralph 自主 Agent 系统可执行的 prd.json | — |
-| skill-creator | 官方 Skill 创建、评测、基准对比与触发词描述优化工具 | — |
+| orca-cli | 通过 orca CLI 操作工作树、终端、仓库、自动化、评论与内置浏览器 | [Orca](https://github.com/stablyai/orca) |
+| orca-computer-use | 通过 orca computer 后台操控本地桌面应用与外部浏览器 GUI 界面 | [Orca](https://github.com/stablyai/orca) |
+| orchestration | 派发与编排多个 Orca Worker Agent 并行干活、汇报结果与跨 Agent 协作 | [Orca](https://github.com/stablyai/orca) |
+| planning-with-files-zh | 持久化文件规划系统，用 task_plan / findings / progress 三个文件管理长程任务 | [planning-with-files](https://github.com/othmanadi/planning-with-files) |
+| ralph | 将产品需求文档（PRD）转换为 Ralph 自主 Agent 系统可执行的 prd.json | [ralph](https://github.com/snarktank/ralph) |
+| skill-creator | 官方 Skill 创建、评测、基准对比与触发词描述优化工具 | [skills](https://github.com/anthropics/skills) |
 
 </details>
 
@@ -175,7 +175,7 @@ npx skills add branke26/skills --skill nb-tool-guide
 | Skill | 说明 | 来源 |
 |---|---|---|
 | db-chatroom-austrian | 奥派聊天室（旧前缀兼容版）：哈耶克 × 米塞斯 × Claude 三人辩论 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
-| db-first-principles | 「元理」第一性原理分析引擎：质疑隐含假设、拆解到底层要素并从零重构结论 | dontbesilent/dbskill |
+| db-first-principles | 「元理」第一性原理分析引擎：质疑隐含假设、拆解到底层要素并从零重构结论 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
 | db-noai-check | AI 写作痕迹检测（旧前缀兼容版）：扫描并输出诊断报告 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
 | dbs | dontbesilent 商业工具箱总调度台，根据问题路由、组合或切换具体诊断技能 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
 | dbs-action | 用阿德勒心理学框架诊断执行阻滞、拖延与行动中断 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
@@ -219,7 +219,7 @@ npx skills add branke26/skills --skill nb-tool-guide
 | dbs-video-navigation | 为本地视频按章节生成可导入剪辑软件的顶部进度条/章节导航条 MP4 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
 | dbs-wechat-html | 将 Markdown 转为可粘贴到微信公众号后台的排版 HTML（内置 15 种风格） | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
 | dbs-xhs-title | 从 75 个验证过的小红书爆款标题公式中选型并生成标题 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
-| db-thinking-assistant | 首席思维架构师：系统性拆解复杂问题、探究底层逻辑与构建认知框架 | dontbesilent/dbskill |
+| db-thinking-assistant | 首席思维架构师：系统性拆解复杂问题、探究底层逻辑与构建认知框架 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
 
 </details>
 

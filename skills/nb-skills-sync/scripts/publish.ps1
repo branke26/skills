@@ -263,10 +263,14 @@ function Format-SourceCell {
     param($Entry)
     $url = $Entry.source_url
     $suite = $Entry.suite
+    $label = $Entry.source_label
     if ($url) {
-        $label = if ($suite) { $suite } elseif ($url -match 'github\.com/[^/]+/([^/]+)') { $Matches[1] } else { '原仓库' }
+        if (-not $label) {
+            $label = if ($suite) { $suite } elseif ($url -match 'github\.com/[^/]+/([^/]+)') { $Matches[1] } else { '原仓库' }
+        }
         return "[$label]($url)"
     }
+    if ($Entry.source_note) { return $Entry.source_note }
     if ($suite) { return $suite }
     return '—'
 }
@@ -532,6 +536,8 @@ if ($Action -eq 'sync') {
 
             $sourceUrl = [string](Get-OptionalProp $catMeta 'source_url' '')
             if (-not $sourceUrl -and $meta.detectedUrl) { $sourceUrl = $meta.detectedUrl }
+            $sourceLabel = [string](Get-OptionalProp $catMeta 'source_label' '')
+            $sourceNote = [string](Get-OptionalProp $catMeta 'source_note' '')
             $installCmd = [string](Get-OptionalProp $catMeta 'install_cmd' '')
 
             $installedEntries.Add([ordered]@{
@@ -546,6 +552,8 @@ if ($Action -eq 'sync') {
                 license       = $license
                 featured      = $featured
                 source_url    = $sourceUrl
+                source_label  = $sourceLabel
+                source_note   = $sourceNote
                 github_url    = $sourceUrl
                 install_cmd   = $installCmd
             })
@@ -656,7 +664,7 @@ if ($Action -eq 'sync') {
     if ($installedEntries.Count -gt 0) {
         $md.Add("## 第三方 Skill（$($installedEntries.Count)）")
         $md.Add("")
-        $md.Add("仅记录名称、用途和原仓库链接，源码归原作者所有。")
+        $md.Add("仅记录名称、用途与来源链接/说明，源码归原作者所有。")
         $md.Add("")
         foreach ($cs in $categoryStats) {
             $group = @($installedEntries | Where-Object { $_.category -eq $cs.id })
@@ -710,6 +718,12 @@ if ($Action -eq 'sync') {
         Write-Host "Uncategorized    : $($uncategorizedNames.Count) -> $($uncategorizedNames -join ', ')"
     } else {
         Write-Host "Uncategorized    : 0 (all classified)"
+    }
+    $missingSourceNames = @($installedEntries | Where-Object { -not $_.source_url -and -not $_.source_note } | ForEach-Object { $_.dir })
+    if ($missingSourceNames.Count -gt 0) {
+        Write-Host "Missing Source   : $($missingSourceNames.Count) -> $($missingSourceNames -join ', ')"
+    } else {
+        Write-Host "Missing Source   : 0 (all third-party entries have a source link or note)"
     }
     if ($staleInCatalog.Count -gt 0) {
         Write-Host "StaleInCatalog   : $($staleInCatalog.Count) -> $($staleInCatalog -join ', ')"

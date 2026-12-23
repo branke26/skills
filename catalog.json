@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "description": "全部本地 Skill 的统一领域分类、一句话简介与来源元数据（唯一维护入口，publish.ps1 据此自动生成 README.md 与 registry.json）",
+  "description": "全部 Skill 的统一领域分类、一句话简介与来源元数据（唯一维护入口，publish.ps1 据此自动生成 README.md 与 registry.json）",
   "categories": [
     {
       "id": "thinking-content",
@@ -323,6 +323,7 @@
     "aigc-video-script": {
       "category": "aigc-media",
       "tagline": "按投放目的（带货 UGC/口播/剧情/情绪片等）产出 AIGC 视频结构表、镜头表与逐镜提示词",
+      "source_note": "自建·未发布到独立仓库",
       "tags": [
         "视频脚本",
         "分镜"
@@ -331,6 +332,7 @@
     "blender-workflow": {
       "category": "aigc-media",
       "tagline": "在 Blender 中制作或修改 3D 模型、场景、动画与运镜，交付可编辑工程及渲染成果",
+      "source_note": "MiniMax Design 官方 Skill（无公开仓库）",
       "tags": [
         "Blender",
         "3D",
@@ -340,6 +342,7 @@
     "dreamina-canvas-cli": {
       "category": "aigc-media",
       "tagline": "通过即梦（Dreamina）CLI 完成图片、视频、音频、3D 模型生成与即梦画布管理",
+      "source_url": "https://github.com/full-aigc-skills/dreamina-skills",
       "tags": [
         "即梦",
         "多模态生成"
@@ -348,6 +351,7 @@
     "frame-smith": {
       "category": "aigc-media",
       "tagline": "将需求编排为 Remotion 宣传片/竖屏动效合成代码，规划节拍时间轴并注册合成组件",
+      "source_url": "https://github.com/mouse-lin/frame-smith",
       "tags": [
         "Remotion",
         "动效视频",
@@ -357,6 +361,7 @@
     "h3-prompt-expert": {
       "category": "aigc-media",
       "tagline": "将视频创意、关键帧与多模态参考整理为官方 MiniMax H3 视频提示词",
+      "source_note": "MiniMax Design 官方 Skill（无公开仓库）",
       "tags": [
         "MiniMax",
         "视频提示词"
@@ -365,6 +370,7 @@
     "kid-papercraft": {
       "category": "aigc-media",
       "tagline": "儿童折纸定格动画生日祝福视频生成器，含风格锚图、三段剧情首帧与配音字幕方案",
+      "source_url": "https://github.com/kaomei/kid-papercraft",
       "tags": [
         "定格动画",
         "儿童视频"
@@ -373,6 +379,7 @@
     "lemo-opuscar": {
       "category": "aigc-media",
       "tagline": "用纯代码导演并制作短片（代码动画/信息图/视觉叙事渲染流水线）",
+      "source_url": "https://github.com/lemomo-ai/lemo-opuscar",
       "tags": [
         "代码视频",
         "短片制作"
@@ -381,6 +388,7 @@
     "rea-video": {
       "category": "aigc-media",
       "tagline": "逆向拆解参考视频的拍摄/AI/动画构成、后期叠加层、音效卡点与可执行复刻方案",
+      "source_url": "https://github.com/juneyaooo/rea-video",
       "tags": [
         "拉片拆解",
         "复刻"
@@ -389,6 +397,8 @@
     "seedance-25-prompt-helper": {
       "category": "aigc-media",
       "tagline": "Seedance 2.5 视频生成/编辑前的结构化 Prompt 编译器，梳理事件、素材职责与主体映射",
+      "source_url": "https://flova.tv/zh-CN/skill/?category_id=cat_short&id=779a4f12506e410bab236f24d4258aea",
+      "source_label": "Flova",
       "tags": [
         "Seedance",
         "提示词"
@@ -397,6 +407,7 @@
     "seedance-storyboard-generator": {
       "category": "aigc-media",
       "tagline": "将文章/小说/大纲转为 Seedance 2.0 完整剧本、资产提示词与分镜脚本",
+      "source_url": "https://github.com/liangdabiao/seedance2-storyboard-generator",
       "tags": [
         "Seedance",
         "分镜",
@@ -406,6 +417,7 @@
     "shortfilm-prompt": {
       "category": "aigc-media",
       "tagline": "五段式电影感 AI 短片提示词生成器，适用于变形、战斗、亲情催泪等多镜头叙事",
+      "source_url": "https://github.com/jnmetacode/ai-shortfilm-prompts",
       "tags": [
         "短片",
         "电影感",
@@ -415,6 +427,7 @@
     "transcript-broll-planner": {
       "category": "aigc-media",
       "tagline": "将口播逐字稿/数据讲稿按语义拆分为 B-roll 副镜头规划方案并确认后生成",
+      "source_note": "MiniMax Design 官方 Skill（无公开仓库）",
       "tags": [
         "B-roll",
         "口播",
@@ -424,6 +437,7 @@
     "video-replica-prompt": {
       "category": "aigc-media",
       "tagline": "根据参考视频/白膜与角色参考图生成中英对照 AI 视频复刻与换角色提示词",
+      "source_note": "自建·未发布到独立仓库",
       "tags": [
         "视频复刻",
         "提示词"
@@ -432,6 +446,7 @@
     "video-subtitle-remover": {
       "category": "aigc-media",
       "tagline": "基于 AI 修复算法去除视频与图片中的硬字幕、花字与水印（支持本机 GPU/CPU）",
+      "source_url": "https://github.com/YaoFANGUK/video-subtitle-remover",
       "tags": [
         "去字幕",
         "去水印",
@@ -441,6 +456,7 @@
     "higgsfield-brandkit": {
       "category": "aigc-media",
       "suite": "Higgsfield",
+      "source_url": "https://github.com/higgsfield-ai/skills",
       "tagline": "通过 Higgsfield CLI 生成完整品牌视觉系统（配色、Logo、包装、物料与品牌手册）",
       "tags": [
         "Higgsfield",
@@ -450,6 +466,7 @@
     "higgsfield-faceless-video": {
       "category": "aigc-media",
       "suite": "Higgsfield",
+      "source_url": "https://github.com/higgsfield-ai/skills",
       "tagline": "制作无人出镜的解说片、纪录片、绘本故事或儿童音乐视频",
       "tags": [
         "Higgsfield",
@@ -459,6 +476,7 @@
     "higgsfield-generate": {
       "category": "aigc-media",
       "suite": "Higgsfield",
+      "source_url": "https://github.com/higgsfield-ai/skills",
       "tagline": "通过 Higgsfield 生成图片、视频、3D、音频、UGC 广告与爆款潜力分析",
       "tags": [
         "Higgsfield",
@@ -468,6 +486,7 @@
     "higgsfield-marketplace-cards": {
       "category": "aigc-media",
       "suite": "Higgsfield",
+      "source_url": "https://github.com/higgsfield-ai/skills",
       "tagline": "生成电商平台合规主图、卖点详情卡与 A+ 展示图套组",
       "tags": [
         "Higgsfield",
@@ -477,6 +496,7 @@
     "higgsfield-product-photoshoot": {
       "category": "aigc-media",
       "suite": "Higgsfield",
+      "source_url": "https://github.com/higgsfield-ai/skills",
       "tagline": "生成品牌级商品棚拍与场景目录产品摄影图",
       "tags": [
         "Higgsfield",
@@ -486,6 +506,7 @@
     "higgsfield-soul-id": {
       "category": "aigc-media",
       "suite": "Higgsfield",
+      "source_url": "https://github.com/higgsfield-ai/skills",
       "tagline": "训练个人面部一致性模型（Soul Character），用于固定人物形象的图/视频生成",
       "tags": [
         "Higgsfield",
@@ -495,6 +516,7 @@
     "higgsfield-video-explainer": {
       "category": "aigc-media",
       "suite": "Higgsfield",
+      "source_url": "https://github.com/higgsfield-ai/skills",
       "tagline": "兼容旧版 Higgsfield 解说视频工作流的入口技能",
       "tags": [
         "Higgsfield",
@@ -504,6 +526,7 @@
     "higgsfield-websites": {
       "category": "aigc-media",
       "suite": "Higgsfield",
+      "source_url": "https://github.com/higgsfield-ai/skills",
       "tagline": "通过 Higgsfield CLI 构建与部署全栈网站、应用、多人小游戏及游戏美术资产",
       "tags": [
         "Higgsfield",
@@ -514,6 +537,7 @@
     "higgsfield-youtube-thumbnail": {
       "category": "aigc-media",
       "suite": "Higgsfield",
+      "source_url": "https://github.com/higgsfield-ai/skills",
       "tagline": "制作高点击率 YouTube 横版缩略图与竖版短视频封面",
       "tags": [
         "Higgsfield",
@@ -523,6 +547,7 @@
     "design-photoshop": {
       "category": "frontend-design",
       "tagline": "在 Photoshop 中完成排版、精修与合成，交付可编辑的分层 PSD/PSB 工程",
+      "source_note": "MiniMax Design 官方 Skill（无公开仓库）",
       "tags": [
         "Photoshop",
         "平面设计"
@@ -531,6 +556,7 @@
     "design-taste-frontend": {
       "category": "frontend-design",
       "tagline": "反模板化前端审美技能：用于落地页、作品集与改版，先审计再产出有质感界面",
+      "source_url": "https://github.com/leonxlnx/taste-skill",
       "tags": [
         "前端",
         "网页设计"
@@ -539,6 +565,7 @@
     "design-ui-designer": {
       "category": "frontend-design",
       "tagline": "从零定义产品界面设计系统、视觉方向、组件规范与交付规格",
+      "source_note": "自建·未发布到独立仓库",
       "tags": [
         "UI设计",
         "设计系统"
@@ -547,6 +574,7 @@
     "finesse-brief": {
       "category": "frontend-design",
       "suite": "Finesse",
+      "source_url": "https://github.com/mouse-lin/finesse-brief",
       "tagline": "将模糊的界面/工作台想法整理为可直接开工的 Workbench Spec 规格文档",
       "tags": [
         "Finesse",
@@ -557,6 +585,7 @@
     "finesse-term": {
       "category": "frontend-design",
       "suite": "Finesse",
+      "source_url": "https://github.com/mouse-lin/finesse-term",
       "tagline": "把口语化的网页/H5 界面描述翻译成准确的专业设计术语与 Agent 指令",
       "tags": [
         "Finesse",
@@ -566,6 +595,7 @@
     "finesse-ui": {
       "category": "frontend-design",
       "suite": "Finesse",
+      "source_url": "https://github.com/mouse-lin/finesse-skill",
       "tagline": "高质感 Web 与移动界面构建、苹果风/克制美学打磨、动效与视觉审计工作流",
       "tags": [
         "Finesse",
@@ -576,6 +606,7 @@
     "fx-home-bigtype-layout": {
       "category": "frontend-design",
       "tagline": "由家居产品图或参考版式生成杂志极简风大字排版家具品牌海报与文案",
+      "source_note": "自建·未发布到独立仓库",
       "tags": [
         "海报",
         "字体排版",
@@ -585,6 +616,7 @@
     "fx-project-cover-poster": {
       "category": "frontend-design",
       "tagline": "将建筑/室内/空间效果图策展为杂志封面、展览主视觉或小红书海报方案",
+      "source_note": "自建·未发布到独立仓库",
       "tags": [
         "海报策展",
         "空间设计"
@@ -593,6 +625,7 @@
     "html-export": {
       "category": "frontend-design",
       "tagline": "将 HTML 页面或文件夹高质量渲染导出为 PNG 图片或 PPTX 幻灯片",
+      "source_note": "自建·未发布到独立仓库",
       "tags": [
         "HTML导出",
         "PPTX",
@@ -602,6 +635,7 @@
     "image-to-code": {
       "category": "frontend-design",
       "tagline": "先生成高可读性网页视觉设计图，再深度拆解并高保真还原为前端页面代码",
+      "source_url": "https://github.com/leonxlnx/imagegen-skills",
       "tags": [
         "图生代码",
         "前端"
@@ -610,6 +644,7 @@
     "impeccable": {
       "category": "frontend-design",
       "tagline": "全维度前端界面设计、审计、打磨、动效、可访问性与设计 Token 优化套件",
+      "source_url": "https://github.com/pbakaus/impeccable",
       "tags": [
         "前端UI",
         "UX审计",
@@ -619,6 +654,7 @@
     "ui-ux-pro-max": {
       "category": "frontend-design",
       "tagline": "带可检索设计知识库的 UI/UX 设计智能辅助技能",
+      "source_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
       "tags": [
         "UI/UX",
         "前端"
@@ -627,6 +663,7 @@
     "ux-writer": {
       "category": "frontend-design",
       "tagline": "以 UX Writer 视角制定产品语气表并撰写、审校按钮/提示/空状态等界面文案",
+      "source_note": "自建·未发布到独立仓库",
       "tags": [
         "界面文案",
         "UX写作"
@@ -635,6 +672,7 @@
     "hv-analysis": {
       "category": "thinking-content",
       "tagline": "横纵分析法深度研究技能（卡兹克方法论）：横向对比竞品/生态、纵向拆解演进逻辑",
+      "source_url": "https://github.com/kkkkhazix/khazix-skills",
       "tags": [
         "深度研究",
         "分析框架"
@@ -643,6 +681,7 @@
     "khazix-writer": {
       "category": "thinking-content",
       "tagline": "按数字生命卡兹克风格将素材/链接/brief 撰写为公众号深度长文",
+      "source_url": "https://github.com/kkkkhazix/khazix-skills",
       "tags": [
         "公众号",
         "长文写作"
@@ -651,6 +690,7 @@
     "prioritization-advisor": {
       "category": "thinking-content",
       "tagline": "根据团队阶段与利益方场景选择 RICE / ICE / 价值成本等优先级排序框架",
+      "source_url": "https://github.com/deanpeters/product-manager-skills",
       "tags": [
         "产品管理",
         "优先级"
@@ -659,6 +699,7 @@
     "i-have-adhd": {
       "category": "thinking-content",
       "tagline": "ADHD 友好输出模式：结论和下一步置顶、步骤编号、抑制跑题并给出时间预估",
+      "source_url": "https://github.com/ayghri/i-have-adhd",
       "tags": [
         "沟通风格",
         "专注"
@@ -667,6 +708,7 @@
     "file-organizer": {
       "category": "knowledge-docs",
       "tagline": "扫描混乱目录（桌面/下载/文档），提出整理方案并在人工确认后分批归类移动",
+      "source_url": "https://github.com/moonlight-lupin/agent-skills",
       "tags": [
         "文件整理",
         "自动化"
@@ -675,6 +717,7 @@
     "kb-retriever": {
       "category": "knowledge-docs",
       "tagline": "面向本地知识库目录的分层渐进式检索问答助手（支持 Markdown/PDF/Excel）",
+      "source_url": "https://github.com/conardli/garden-skills",
       "tags": [
         "知识库检索",
         "文档问答"
@@ -683,6 +726,7 @@
     "krouter": {
       "category": "knowledge-docs",
       "tagline": "基于确定性本地检索将任务精准路由到 Obsidian 知识库中的最小有效证据集",
+      "source_note": "自建·未发布到独立仓库",
       "tags": [
         "Obsidian",
         "精准检索"
@@ -691,6 +735,7 @@
     "obsidian-cli": {
       "category": "knowledge-docs",
       "tagline": "通过 Obsidian CLI 命令行读写、检索、管理笔记与属性，并支持插件/主题开发调试",
+      "source_url": "https://github.com/obsidianmd/obsidian-skills",
       "tags": [
         "Obsidian",
         "CLI"
@@ -699,6 +744,7 @@
     "astra-prompt-optimizer": {
       "category": "ai-dev-ops",
       "tagline": "诊断、精简与改写 Agent 提示词，修复规则冲突并保留权限边界",
+      "source_note": "MiniMax Design 官方 Skill（无公开仓库）",
       "tags": [
         "提示词优化",
         "Agent"
@@ -707,6 +753,7 @@
     "code-review": {
       "category": "ai-dev-ops",
       "tagline": "多专职 Agent 协同自动化 Pull Request 代码评审，带置信度打分过滤误报",
+      "source_url": "https://github.com/anthropics/claude-plugins-official",
       "tags": [
         "代码评审",
         "PR"
@@ -715,6 +762,7 @@
     "code-simplifier": {
       "category": "ai-dev-ops",
       "tagline": "Anthropic 官方代码简化技能，专注提升代码复用性、简洁性与执行效率",
+      "source_url": "https://github.com/anthropics/claude-plugins-official",
       "tags": [
         "代码重构",
         "简洁化"
@@ -723,6 +771,7 @@
     "ego-browser": {
       "category": "ai-dev-ops",
       "tagline": "默认浏览器操控技能，用于网页导航、交互与页面抓取",
+      "source_url": "https://github.com/citrolabs/ego-lite",
       "tags": [
         "浏览器自动化"
       ]
@@ -730,6 +779,7 @@
     "git-workflow-master": {
       "category": "ai-dev-ops",
       "tagline": "Git 分支策略、约定式提交、变基、工作树与 CI 友好版本管理指南",
+      "source_url": "https://github.com/msitarzewski/agency-agents",
       "tags": [
         "Git",
         "版本控制"
@@ -738,6 +788,7 @@
     "github-repo-search": {
       "category": "ai-dev-ops",
       "tagline": "按需求搜索与筛选 GitHub 开源项目，输出结构化对比推荐报告",
+      "source_url": "https://github.com/yunshu0909/yunshu_skillshub",
       "tags": [
         "GitHub",
         "开源检索"
@@ -746,6 +797,8 @@
     "lark-suite": {
       "category": "ai-dev-ops",
       "tagline": "飞书/Lark 聚合能力入口，管理文档、审批、妙搭应用、部署与消息协同",
+      "source_url": "https://open.feishu.cn/lark-cli/skills/isolated",
+      "source_label": "飞书官方",
       "tags": [
         "飞书",
         "办公协同"
@@ -754,6 +807,7 @@
     "orca-cli": {
       "category": "ai-dev-ops",
       "suite": "Orca",
+      "source_url": "https://github.com/stablyai/orca",
       "tagline": "通过 orca CLI 操作工作树、终端、仓库、自动化、评论与内置浏览器",
       "tags": [
         "Orca",
@@ -764,6 +818,7 @@
     "orca-computer-use": {
       "category": "ai-dev-ops",
       "suite": "Orca",
+      "source_url": "https://github.com/stablyai/orca",
       "tagline": "通过 orca computer 后台操控本地桌面应用与外部浏览器 GUI 界面",
       "tags": [
         "Orca",
@@ -773,6 +828,7 @@
     "orchestration": {
       "category": "ai-dev-ops",
       "suite": "Orca",
+      "source_url": "https://github.com/stablyai/orca",
       "tagline": "派发与编排多个 Orca Worker Agent 并行干活、汇报结果与跨 Agent 协作",
       "tags": [
         "Orca",
@@ -782,6 +838,7 @@
     "planning-with-files-zh": {
       "category": "ai-dev-ops",
       "tagline": "持久化文件规划系统，用 task_plan / findings / progress 三个文件管理长程任务",
+      "source_url": "https://github.com/othmanadi/planning-with-files",
       "tags": [
         "任务规划",
         "长程Agent"
@@ -790,6 +847,7 @@
     "ralph": {
       "category": "ai-dev-ops",
       "tagline": "将产品需求文档（PRD）转换为 Ralph 自主 Agent 系统可执行的 prd.json",
+      "source_url": "https://github.com/snarktank/ralph",
       "tags": [
         "PRD",
         "自动化开发"
@@ -798,6 +856,7 @@
     "skill-creator": {
       "category": "ai-dev-ops",
       "tagline": "官方 Skill 创建、评测、基准对比与触发词描述优化工具",
+      "source_url": "https://github.com/anthropics/skills",
       "tags": [
         "Skill制作",
         "评测"
@@ -956,6 +1015,7 @@
     "db-first-principles": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
+      "source_url": "https://github.com/dontbesilent2025/dbskill",
       "tagline": "「元理」第一性原理分析引擎：质疑隐含假设、拆解到底层要素并从零重构结论",
       "tags": [
         "第一性原理",
@@ -965,6 +1025,7 @@
     "db-thinking-assistant": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
+      "source_url": "https://github.com/dontbesilent2025/dbskill",
       "tagline": "首席思维架构师：系统性拆解复杂问题、探究底层逻辑与构建认知框架",
       "tags": [
         "思维模型",
