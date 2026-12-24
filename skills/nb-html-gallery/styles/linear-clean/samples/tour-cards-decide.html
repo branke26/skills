@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linear 的几个主要界面（图文巡览 + 决策卡样板）</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--background, #fafafa); }
+  .lt { max-width: 1080px; margin: 0 auto; padding: 28px 24px 44px; }
+</style>
+</head>
+<body>
+<div class="lt">
+  <style>
+    .lt{font-family:var(--font-sans,-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif);color:var(--foreground,#171717);font-size:14px;line-height:1.55}
+    .lt-eyebrow{font-size:12px;letter-spacing:.06em;color:var(--muted-foreground,#737373);margin:0 0 4px}
+    .lt-h{font-size:20px;font-weight:650;margin:0 0 6px;color:var(--foreground,#171717)}
+    .lt-sub{color:var(--muted-foreground,#737373);margin:0 0 16px;max-width:62em}
+    .lt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-bottom:18px}
+    .lt-card{margin:0;background:var(--card,#fff);border:1px solid var(--border,#e5e5e5);border-radius:var(--radius,12px);padding:16px;display:flex;flex-direction:column;gap:10px}
+    .lt-card img{display:block;width:100%;height:auto;border-radius:calc(var(--radius,12px) - 4px);border:1px solid var(--border,#e5e5e5);background:#0d0d0d}
+    .lt-cap{display:flex;gap:10px;align-items:flex-start}
+    .lt-num{flex:none;width:24px;height:24px;border-radius:50%;background:var(--secondary,#f0f0f0);color:var(--secondary-foreground,#171717);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:650}
+    .lt-cap-t{font-weight:650;font-size:15px;margin:1px 0 2px;color:var(--foreground,#171717)}
+    .lt-cap-d{color:var(--muted-foreground,#555);font-size:13px;line-height:1.55}
+    .lt-decide{background:var(--muted,#f7f7f7);border:1px solid var(--border,#e5e5e5);border-radius:var(--radius,12px);padding:18px 20px}
+    .lt-decide h3{font-size:16px;font-weight:650;margin:0 0 10px}
+    .lt-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:14px}
+    .lt-col{background:var(--card,#fff);border:1px solid var(--border,#e5e5e5);border-radius:calc(var(--radius,12px) - 3px);padding:14px 16px}
+    .lt-col h4{margin:0 0 6px;font-size:14px;font-weight:650}
+    .lt-col ul{margin:0;padding-left:18px}
+    .lt-col li{margin:3px 0}
+    .lt-steps{margin:0;padding-left:20px}
+    .lt-steps li{margin:4px 0}
+    .lt-foot{color:var(--muted-foreground,#737373);font-size:12px;margin-top:12px}
+    .lt a{color:var(--accent,#2563eb);text-decoration:underline;text-underline-offset:2px}
+  </style>
+
+  <p class="lt-eyebrow">LINEAR · 官方界面截图</p>
+  <p class="lt-h">Linear 的几个主要界面</p>
+  <p class="lt-sub">截图取自 Linear 官方文档（Issues、Triage、Cycles、Inbox 四个页面），2026-12-24 下载。图中「Vast.craft」等工作区名和任务内容都是官方演示数据。</p>
+
+  <div class="lt-grid">
+    <figure class="lt-card">
+      <img src="./assets/linear-issues.png" alt="Linear 主界面：左侧导航栏（Inbox、My issues、Views、Teams）和按状态分组的任务列表">
+      <figcaption class="lt-cap">
+        <span class="lt-num">1</span>
+        <span>
+          <p class="lt-cap-t">主界面：任务列表</p>
+          <p class="lt-cap-d">左边是导航（收件箱、我负责的任务、项目、视图、各团队）；右边按状态分组列出任务，每条有编号（ENG-139）、标题、标签和负责人。日常大部分时间都在这一屏。</p>
+        </span>
+      </figcaption>
+    </figure>
+
+    <figure class="lt-card">
+      <img src="./assets/linear-triage.png" alt="Linear 的 Triage 收件箱界面，列出尚未分配的新请求">
+      <figcaption class="lt-cap">
+        <span class="lt-num">2</span>
+        <span>
+          <p class="lt-cap-t">需求先收进 Triage</p>
+          <p class="lt-cap-d">同事或系统（图中来自 Intercom、Sentry）提来的、还没人认领的请求先落在这里。负责人逐条决定：接受进待办、拒绝、标重复，或稍后再看。</p>
+        </span>
+      </figcaption>
+    </figure>
+
+    <figure class="lt-card">
+      <img src="./assets/linear-cycles.png" alt="Linear 周期进度图，显示 Scope、Started、Completed 三条线与目标虚线">
+      <figcaption class="lt-cap">
+        <span class="lt-num">3</span>
+        <span>
+          <p class="lt-cap-t">用周期图看节奏</p>
+          <p class="lt-cap-d">一个周期（比如两周）里，总任务量（Scope）、已开工（Started）、已完成（Completed）三条线对比着看；没做完的任务在周期结束时自动带到下一轮。</p>
+        </span>
+      </figcaption>
+    </figure>
+
+    <figure class="lt-card">
+      <img src="./assets/linear-inbox.png" alt="Linear 个人收件箱，列出分配给自己的任务、评论提及和过期的项目更新">
+      <figcaption class="lt-cap">
+        <span class="lt-num">4</span>
+        <span>
+          <p class="lt-cap-t">自己的收件箱</p>
+          <p class="lt-cap-d">谁把任务分给了你、谁在评论里 @ 了你、哪个项目更新过期了，都在这里提醒，不用去群里翻消息。</p>
+        </span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="lt-decide">
+    <h3>你到底会不会用得上？</h3>
+    <div class="lt-two">
+      <div class="lt-col">
+        <h4>用得上，如果……</h4>
+        <ul>
+          <li>手上有几件事同时推进，需要清楚「每件到哪一步了」</li>
+          <li>要和同事分工、互相看进度，而不是一个人在脑子里记</li>
+          <li>做的事围绕软件、产品、网站，或需要和开发协作</li>
+          <li>想以后让 AI / 自己写的程序直接读写任务（API、MCP）</li>
+        </ul>
+      </div>
+      <div class="lt-col">
+        <h4>大概用不上，如果……</h4>
+        <ul>
+          <li>主要需求是记笔记、存资料（Obsidian、Notion 这类更合适）</li>
+          <li>只有几个私人待办（手机清单或备忘录就够）</li>
+          <li>业务是销售跟单、客户资料管理（那是 CRM 的活）</li>
+          <li>团队里完全没人写代码，也用不上迭代、PR 联动</li>
+        </ul>
+      </div>
+    </div>
+    <h4 style="margin:0 0 4px;font-size:14px;font-weight:650">想试的话，最小起步</h4>
+    <ol class="lt-steps">
+      <li>打开 linear.app，用邮箱注册免费工作区（免费版 250 条任务、2 个团队、成员不限）。</li>
+      <li>建一个 Team，按 <strong>C</strong> 新建几条你自己真实要做的事，填上负责人和优先级。</li>
+      <li>在 Views 里存一个「我负责的、未完成」列表收藏到侧栏。先别管周期、GitHub 和 AI，用不上也不影响。</li>
+    </ol>
+  </div>
+
+  <p class="lt-foot">截图来源：Linear 官方文档 <a href="https://linear.app/docs/creating-issues">Issues</a>、<a href="https://linear.app/docs/triage">Triage</a>、<a href="https://linear.app/docs/use-cycles">Cycles</a>、<a href="https://linear.app/docs/inbox">Inbox</a> 页面内嵌图片。</p>
+</div>
+</body>
+</html>

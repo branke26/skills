@@ -1,6 +1,6 @@
 # Branke Skills
 
-个人整理的 Agent Skills 仓库，收录 18 个自建 Skill（`nb-*`）和 115 个常用第三方 Skill 目录。
+个人整理的 Agent Skills 仓库，收录 19 个自建 Skill（`nb-*`）和 107 个常用第三方 Skill 目录。
 
 ## 安装
 
@@ -16,7 +16,7 @@ npx skills add branke26/skills --skill nb-tool-guide
 
 > 读取 `https://github.com/branke26/skills`，帮我安装 `<Skill 名称>`。
 
-## 自建 Skill（18）
+## 自建 Skill（19）
 
 ### 思维分析与内容创作
 
@@ -46,6 +46,12 @@ npx skills add branke26/skills --skill nb-tool-guide
 | [nb-obsidian-tender](./skills/nb-obsidian-tender/SKILL.md) | 基于 Obsidian 库内材料查找、起草正式笔记、消化 Inbox、维护导读与归档，先只读预览再获批执行 |
 | [nb-xhs-download](./skills/nb-xhs-download/SKILL.md) | 纯 HTTP 直取小红书 1080p 高清原片视频，不依赖 yt-dlp 或浏览器插件 |
 
+### 前端与视觉设计
+
+| Skill | 说明 |
+|---|---|
+| [nb-html-gallery](./skills/nb-html-gallery/SKILL.md) | 多风格单页 HTML 风格库与生产工坊：按收藏风格组合积木生成单页 HTML，或把喜欢的 HTML 抽离收编进风格库 |
+
 ### AI 工具与开发运维
 
 | Skill | 说明 |
@@ -56,7 +62,7 @@ npx skills add branke26/skills --skill nb-tool-guide
 | [nb-tool-guide](./skills/nb-tool-guide/SKILL.md) | 用大白话介绍 AI 工具/Skill/CLI/GitHub 项目，给出有依据、可照抄的常规与非常规用法 |
 | [nb-workspace-rules](./skills/nb-workspace-rules/SKILL.md) | 为项目或文件夹设计、诊断和精简长期规则文件（AGENTS.md、CLAUDE.md、Cursor rules 等），先勘察再提案 |
 
-## 第三方 Skill（115）
+## 第三方 Skill（107）
 
 仅记录名称、用途与来源链接/说明，源码归原作者所有。
 
@@ -74,7 +80,7 @@ npx skills add branke26/skills --skill nb-tool-guide
 </details>
 
 <details>
-<summary>AIGC 视觉与视频创作（29）</summary>
+<summary>AIGC 视觉与视频创作（21）</summary>
 
 | Skill | 说明 | 来源 |
 |---|---|---|
@@ -84,15 +90,7 @@ npx skills add branke26/skills --skill nb-tool-guide
 | dreamina-canvas-cli | 通过即梦（Dreamina）CLI 完成图片、视频、音频、3D 模型生成与即梦画布管理 | [dreamina-skills](https://github.com/full-aigc-skills/dreamina-skills) |
 | frame-smith | 将需求编排为 Remotion 宣传片/竖屏动效合成代码，规划节拍时间轴并注册合成组件 | [frame-smith](https://github.com/mouse-lin/frame-smith) |
 | h3-prompt-expert | 将视频创意、关键帧与多模态参考整理为官方 MiniMax H3 视频提示词 | MiniMax Design 官方 Skill（无公开仓库） |
-| higgsfield-brandkit | 通过 Higgsfield CLI 生成完整品牌视觉系统（配色、Logo、包装、物料与品牌手册） | [Higgsfield](https://github.com/higgsfield-ai/skills) |
-| higgsfield-faceless-video | 制作无人出镜的解说片、纪录片、绘本故事或儿童音乐视频 | [Higgsfield](https://github.com/higgsfield-ai/skills) |
-| higgsfield-generate | 通过 Higgsfield 生成图片、视频、3D、音频、UGC 广告与爆款潜力分析 | [Higgsfield](https://github.com/higgsfield-ai/skills) |
-| higgsfield-marketplace-cards | 生成电商平台合规主图、卖点详情卡与 A+ 展示图套组 | [Higgsfield](https://github.com/higgsfield-ai/skills) |
-| higgsfield-product-photoshoot | 生成品牌级商品棚拍与场景目录产品摄影图 | [Higgsfield](https://github.com/higgsfield-ai/skills) |
-| higgsfield-soul-id | 训练个人面部一致性模型（Soul Character），用于固定人物形象的图/视频生成 | [Higgsfield](https://github.com/higgsfield-ai/skills) |
-| higgsfield-video-explainer | 兼容旧版 Higgsfield 解说视频工作流的入口技能 | [Higgsfield](https://github.com/higgsfield-ai/skills) |
-| higgsfield-websites | 通过 Higgsfield CLI 构建与部署全栈网站、应用、多人小游戏及游戏美术资产 | [Higgsfield](https://github.com/higgsfield-ai/skills) |
-| higgsfield-youtube-thumbnail | 制作高点击率 YouTube 横版缩略图与竖版短视频封面 | [Higgsfield](https://github.com/higgsfield-ai/skills) |
+| higgsfield | Higgsfield 聚合路由入口：图片/视频/音频生成、品牌视觉、解说视频、建站、人物一致性等 9 项子能力 | [Higgsfield](https://github.com/higgsfield-ai/skills) |
 | jianying-editor | 剪映 AI 自动化剪辑封装 API，支持录屏、素材导入、字幕生成、Web 动效合成与导出 | [jianying-editor-skill](https://github.com/isYangs/jianying-editor-skill) |
 | kid-papercraft | 儿童折纸定格动画生日祝福视频生成器，含风格锚图、三段剧情首帧与配音字幕方案 | [kid-papercraft](https://github.com/kaomei/kid-papercraft) |
 | lemo-opuscar | 用纯代码导演并制作短片（代码动画/信息图/视觉叙事渲染流水线） | [lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) |

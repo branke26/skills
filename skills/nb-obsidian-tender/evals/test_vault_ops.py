@@ -106,7 +106,7 @@ class VaultTest(unittest.TestCase):
         self.put("20-Areas/视频/剪辑/未收.md")
         self.put("00-Inbox/Raw/a.md")
         self.put("00-Inbox/Raw/b.md")
-        self.put("00-Inbox/!Index-Raw.md", "| [[a]] | 示例 | 文字 | 2026-12-22 |")
+        self.put("00-Inbox/!Index-Raw.md", "| R261222-1 | [[a]] | 示例 | 文字 |")
         r = self.cli("links")
         self.assertEqual(r["uncurated_index_notes"][idx], ["20-Areas/视频/剪辑/未收.md"])
         self.assertEqual(r["index_dead_links"][idx][0]["line"], 1)

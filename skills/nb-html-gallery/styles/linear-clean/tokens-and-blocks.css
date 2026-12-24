@@ -1,0 +1,252 @@
+/* ==========================================================================
+   linear-clean · Tokens & 7 Atomic Blocks
+   规则：绝不覆写 :root；按需选取本次用到的积木内联进单页 <style>
+   ========================================================================== */
+
+/* === 0. 基础重置与双层语义 Token === */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif);
+  color: var(--foreground, #171717);
+  background: transparent; /* Standalone 交付壳改为: var(--background, #fafafa) */
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.clean-doc {
+  --ink: var(--foreground, #171717);
+  --sub: var(--muted-foreground, #6b7280);
+  --line: var(--border, #e5e7eb);
+  --panel: var(--card, #ffffff);
+  --soft: var(--muted, #f6f7f9);
+  --c1: var(--chart-1, #2563eb);   /* 主强调色：蓝 */
+  --c2: var(--chart-4, #7c3aed);   /* 对照强调色：紫 */
+  --ok: var(--chart-2, #16a34a);   /* 正向/核对色：绿 */
+  --r: var(--radius, 12px);        /* 外卡圆角 */
+  --r-in: calc(var(--r) - 4px);    /* 内嵌图同心圆角 (8px) */
+  --r-sub: calc(var(--r) - 3px);   /* 托盘子卡同心圆角 (9px) */
+}
+.clean-doc p { margin: 0; }
+.clean-doc b, .clean-doc strong { color: var(--ink); font-weight: 600; }
+.clean-doc a { color: var(--c1); text-decoration: none; }
+.clean-doc a:hover { text-decoration: underline; text-underline-offset: 2px; }
+.clean-doc h2 {
+  font-size: 16px; font-weight: 650; margin: 0 0 10px;
+  line-height: 1.35; letter-spacing: -.005em; color: var(--ink);
+}
+.sec { margin-top: 22px; }
+
+/* Standalone 独立交付外壳（Orca Inline 模式不要加 .standalone 或 .doc-shell） */
+.clean-doc.standalone {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 32px 24px 48px;
+}
+.doc-shell {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+.doc-toc {
+  position: sticky;
+  top: 24px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 12px 14px;
+  font-size: 12px;
+}
+.doc-toc-title {
+  font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+  font-weight: 700; color: var(--sub); margin: 0 0 8px;
+}
+.doc-toc a {
+  display: block; padding: 4px 0; color: var(--sub);
+}
+.doc-toc a:hover { color: var(--ink); text-decoration: none; }
+@media (max-width: 860px) {
+  .doc-shell { grid-template-columns: 1fr; gap: 16px; }
+  .doc-toc { position: static; }
+}
+
+/* === Block 1. Hero 眉标头与轻量胶囊 === */
+.hero { margin-bottom: 18px; }
+.eyebrow {
+  font-size: 11px; letter-spacing: .12em; font-weight: 700;
+  color: var(--c1); text-transform: uppercase; margin-bottom: 6px;
+}
+.hero h1 {
+  font-size: 22px; font-weight: 650; line-height: 1.25;
+  letter-spacing: -.01em; margin: 0 0 8px; color: var(--ink);
+}
+.lede { color: var(--sub); font-size: 13.5px; max-width: 64em; margin-bottom: 12px; }
+
+.pills { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+.pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  border: 1px solid var(--line); border-radius: 999px;
+  padding: 2px 9px; font-size: 11px; line-height: 1.5;
+  color: var(--sub); background: var(--soft); white-space: nowrap;
+}
+.pill.c1 {
+  color: var(--c1);
+  border-color: color-mix(in srgb, var(--c1) 35%, var(--line));
+  background: color-mix(in srgb, var(--c1) 9%, var(--panel));
+}
+.pill.c2 {
+  color: var(--c2);
+  border-color: color-mix(in srgb, var(--c2) 35%, var(--line));
+  background: color-mix(in srgb, var(--c2) 9%, var(--panel));
+}
+.pill.ok {
+  color: var(--ok);
+  border-color: color-mix(in srgb, var(--ok) 35%, var(--line));
+  background: color-mix(in srgb, var(--ok) 9%, var(--panel));
+}
+
+/* === Block 2. 基础卡片 & 双栏对照（Compare） === */
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 14px 16px;
+}
+.card.accent-c1 { border-top: 2px solid color-mix(in srgb, var(--c1) 60%, var(--line)); }
+.card.accent-c2 { border-top: 2px solid color-mix(in srgb, var(--c2) 60%, var(--line)); }
+.card h3 {
+  font-size: 13px; font-weight: 650; margin: 0 0 8px;
+  display: flex; align-items: center; gap: 6px; color: var(--ink);
+}
+.card .tag {
+  font-size: 10px; font-weight: 600; color: var(--sub);
+  border: 1px solid var(--line); border-radius: 5px;
+  padding: 0 5px; line-height: 1.5; background: var(--soft);
+}
+.card ul { margin: 0; padding-left: 1.15em; color: var(--sub); font-size: 12.5px; line-height: 1.62; }
+.card li { margin: 3px 0; }
+.col-c1 .card li::marker { color: var(--c1); }
+.col-c2 .card li::marker { color: var(--c2); }
+
+.compare {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.col { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.colhead { padding: 2px 2px 6px; }
+.coltitle { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 700; letter-spacing: -.005em; color: var(--ink); }
+.coltitle .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c1); flex: none; }
+.col-c2 .coltitle .dot { background: var(--c2); }
+.colsub { color: var(--sub); font-size: 12px; margin: 2px 0 6px; }
+@media (max-width: 760px) { .compare { grid-template-columns: 1fr; } }
+
+/* === Block 3. 自适应图卡网格（Card Grid + 同心圆角） === */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 14px;
+}
+.shot-card {
+  margin: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.shot-card img {
+  display: block; width: 100%; height: auto;
+  border-radius: var(--r-in);
+  border: 1px solid var(--line);
+  background: #0d0d0d;
+}
+.shot-cap { display: flex; gap: 10px; align-items: flex-start; }
+.shot-num {
+  flex: none; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--secondary, #f0f0f0);
+  color: var(--secondary-foreground, var(--ink));
+  display: inline-grid; place-items: center;
+  font-size: 12.5px; font-weight: 650;
+}
+.shot-title { font-weight: 650; font-size: 15px; margin: 1px 0 2px; color: var(--ink); }
+.shot-desc { color: var(--sub); font-size: 13px; line-height: 1.55; }
+
+/* === Block 4. 编号步骤流（Steps） === */
+.steps { display: grid; gap: 8px; }
+.stp { display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: start; }
+.stp .no {
+  width: 22px; height: 22px; border-radius: 50%;
+  display: inline-grid; place-items: center;
+  background: color-mix(in srgb, var(--c1) 14%, var(--panel));
+  color: var(--c1); font-size: 11px; font-weight: 700; margin-top: 1px;
+}
+.stp .body { font-size: 12.5px; color: var(--sub); line-height: 1.55; }
+.stp .ttl { display: block; color: var(--ink); font-weight: 650; margin-bottom: 1px; }
+
+/* === Block 5. 虚线键值清单（KV List） === */
+.kv-list { display: grid; gap: 4px; }
+.kv {
+  display: grid; grid-template-columns: minmax(96px, 136px) 1fr; gap: 8px;
+  font-size: 12px; padding: 4px 0; border-bottom: 1px dashed var(--line);
+}
+.kv:last-child { border-bottom: 0; }
+.kv code {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: 11.5px; font-weight: 600; color: var(--ink); overflow-wrap: anywhere;
+}
+.kv span { color: var(--sub); line-height: 1.5; }
+@media (max-width: 420px) { .kv { grid-template-columns: 1fr; gap: 0; } }
+
+/* === Block 6. 灰底托盘决策区（Tray） === */
+.tray {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 18px 20px;
+  margin-top: 18px;
+}
+.tray h3 { font-size: 16px; font-weight: 650; margin: 0 0 10px; color: var(--ink); }
+.tray-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.tray-col {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sub);
+  padding: 14px 16px;
+}
+.tray-col h4 { margin: 0 0 6px; font-size: 14px; font-weight: 650; color: var(--ink); }
+.tray-col ul { margin: 0; padding-left: 18px; color: var(--sub); font-size: 13px; }
+.tray-col li { margin: 3px 0; }
+.tray-steps { margin: 0; padding-left: 20px; color: var(--sub); font-size: 13px; }
+.tray-steps li { margin: 4px 0; }
+
+/* === Block 7. 轻量流程链、左竖线结论条与核对脚标 === */
+.chip-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 10px; }
+.chip {
+  border: 1px solid var(--line); background: var(--panel); border-radius: 999px;
+  padding: 5px 11px; font-size: 12px; font-weight: 600; color: var(--ink);
+}
+.chip.hl {
+  border-color: color-mix(in srgb, var(--c1) 45%, var(--line));
+  background: color-mix(in srgb, var(--c1) 10%, var(--panel));
+  color: var(--c1);
+}
+.arrow { color: var(--sub); font-size: 12px; }
+
+.takeaway { font-size: 12.5px; line-height: 1.65; margin-bottom: 8px; border-left: 3px solid var(--c1); }
+.takeaway.c2 { border-left-color: var(--c2); }
+
+.doc-foot {
+  margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--line);
+  color: var(--sub); font-size: 11.5px; line-height: 1.7;
+}
+.doc-foot .src { display: block; overflow-wrap: anywhere; }

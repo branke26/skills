@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bot 是怎么运转的：Orca Bot × Grok Bot（左右对照）</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif);
+    color: var(--foreground, #171717);
+    background: var(--background, #fafafa);
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+  .botmap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 28px 24px 44px;
+    --ink: var(--foreground, #171717);
+    --sub: var(--muted-foreground, #6b7280);
+    --line: var(--border, #e5e7eb);
+    --panel: var(--card, #ffffff);
+    --soft: var(--muted, #f6f7f9);
+    --o: var(--chart-1, #2563eb);
+    --g: var(--chart-4, #7c3aed);
+    --ok: var(--chart-2, #16a34a);
+    --radius: var(--radius, 12px);
+  }
+  .botmap p { margin: 0; }
+  .botmap a { color: var(--o); text-decoration: none; }
+  .botmap a:hover { text-decoration: underline; }
+
+  .hero { margin-bottom: 18px; }
+  .kicker {
+    font-size: 11px; letter-spacing: .14em; font-weight: 700;
+    color: var(--o); text-transform: uppercase; margin-bottom: 6px;
+  }
+  h1 { font-size: 23px; line-height: 1.25; margin: 0 0 8px; letter-spacing: -.01em; }
+  .lede { color: var(--sub); font-size: 13.5px; margin-bottom: 12px; }
+  .lede b { color: var(--ink); font-weight: 600; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; font-size: 11.5px; color: var(--sub); }
+  .pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 2px 9px; font-size: 11px; line-height: 1.5;
+    color: var(--sub); background: var(--soft);
+    white-space: nowrap;
+  }
+  .pill.ok { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 35%, var(--line)); background: color-mix(in srgb, var(--ok) 9%, var(--panel)); }
+  .pill.o { color: var(--o); border-color: color-mix(in srgb, var(--o) 35%, var(--line)); background: color-mix(in srgb, var(--o) 9%, var(--panel)); }
+  .pill.g { color: var(--g); border-color: color-mix(in srgb, var(--g) 35%, var(--line)); background: color-mix(in srgb, var(--g) 9%, var(--panel)); }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+
+  .compare {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 14px;
+    align-items: start;
+  }
+  @media (max-width: 760px) {
+    .compare { grid-template-columns: 1fr; }
+  }
+  .col { display: grid; gap: 10px; align-content: start; min-width: 0; }
+  .colhead { padding: 2px 2px 6px; }
+  .coltitle { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 700; letter-spacing: -.005em; }
+  .coltitle .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--o); flex: none; }
+  .coltitle .dot.g { background: var(--g); }
+  .col-g .coltitle .dot { background: var(--g); }
+  .colsub { color: var(--sub); font-size: 12px; margin: 2px 0 6px; }
+  .colhead .pill { margin-top: 2px; }
+
+  .mcard { padding: 14px 16px; }
+  .col-o .mcard { border-top: 2px solid color-mix(in srgb, var(--o) 60%, var(--line)); }
+  .col-g .mcard { border-top: 2px solid color-mix(in srgb, var(--g) 60%, var(--line)); }
+  .mcard h3 {
+    font-size: 12.5px; margin: 0 0 7px; letter-spacing: .01em;
+    display: flex; align-items: center; gap: 6px;
+    color: var(--ink);
+  }
+  .mcard h3 .tag {
+    font-size: 10px; font-weight: 600; color: var(--sub);
+    border: 1px solid var(--line); border-radius: 5px; padding: 0 5px; line-height: 1.5;
+    background: var(--soft);
+  }
+  .mcard ul { margin: 0; padding-left: 1.1em; color: var(--sub); font-size: 12px; line-height: 1.62; }
+  .mcard li { margin: 2px 0; }
+  .mcard li b { color: var(--ink); font-weight: 600; }
+  .col-o .mcard li::marker { color: var(--o); }
+  .col-g .mcard li::marker { color: var(--g); }
+
+  /* Orca flow, compact vertical inside left column */
+  .steps { display: grid; gap: 7px; }
+  .stp { display: grid; grid-template-columns: 21px 1fr; gap: 7px; align-items: start; }
+  .stp .no {
+    width: 21px; height: 21px; border-radius: 50%;
+    display: inline-grid; place-items: center;
+    background: color-mix(in srgb, var(--o) 14%, var(--panel));
+    color: var(--o); font-size: 11px; font-weight: 800; margin-top: 1px;
+  }
+  .stp .body { font-size: 12px; color: var(--sub); line-height: 1.55; }
+  .stp .body b { color: var(--ink); font-weight: 600; }
+  .stp .body .ttl { display: block; color: var(--ink); font-weight: 700; font-size: 12.5px; margin-bottom: 1px; }
+
+  .files { display: grid; gap: 4px; }
+  .file {
+    display: grid; grid-template-columns: minmax(96px, 128px) 1fr; gap: 8px;
+    font-size: 12px; padding: 4px 0; border-bottom: 1px dashed var(--line);
+  }
+  .file:last-child { border-bottom: 0; }
+  .file code {
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+    font-size: 11.5px; font-weight: 600; color: var(--ink); overflow-wrap: anywhere;
+  }
+  .file span { color: var(--sub); line-height: 1.5; }
+  .file span b { color: var(--ink); font-weight: 600; }
+  @media (max-width: 420px) { .file { grid-template-columns: 1fr; gap: 0; } }
+
+  .note { color: var(--sub); font-size: 11px; margin-top: 8px; line-height: 1.55; }
+
+  .sec { margin-top: 22px; }
+  h2 { font-size: 16px; margin: 0 0 10px; line-height: 1.35; letter-spacing: -.005em; }
+
+  .skeleton { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 10px; }
+  .chip {
+    border: 1px solid var(--line); background: var(--panel); border-radius: 999px;
+    padding: 5px 11px; font-size: 12px; font-weight: 600; color: var(--ink);
+  }
+  .chip.hl { border-color: color-mix(in srgb, var(--o) 45%, var(--line)); background: color-mix(in srgb, var(--o) 10%, var(--panel)); color: var(--o); }
+  .arrow { color: var(--sub); font-size: 12px; }
+  .takeaway { font-size: 12.5px; line-height: 1.65; margin-bottom: 8px; }
+  .takeaway b { color: var(--ink); font-weight: 600; }
+  .takeaway.o { border-left: 3px solid var(--o); }
+  .takeaway.g { border-left: 3px solid var(--g); }
+
+  footer {
+    margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--line);
+    color: var(--sub); font-size: 11px; line-height: 1.7;
+  }
+  footer b { color: var(--ink); font-weight: 600; }
+  footer .src { display: block; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<div class="botmap">
+
+  <header class="hero">
+    <div class="kicker">BOT MECHANISM · 核对版 · 左右对照</div>
+    <h1>Bot 是怎么运转的</h1>
+    <p class="lede">左边：<b>Orca Bot（Brio）</b>，明文文件 + 你电脑上的 agent；右边：<b>Grok Bot</b>，共享云电脑 + 云端托管。左右对照看，下面再看共同骨架。</p>
+    <div class="legend">
+      <span class="pill ok">✓ 官方文档 / 本机 / CLI 核对</span>
+      <span class="pill">核对日期 2026-12-23</span>
+      <span>内部实现（提示词拼装、调度器细节）未公开，不脑补。</span>
+    </div>
+  </header>
+
+  <div class="compare">
+
+    <!-- ================= LEFT: ORCA ================= -->
+    <section class="col col-o">
+      <div class="colhead">
+        <div class="coltitle"><span class="dot"></span>Orca Bot（Brio）</div>
+        <div class="colsub">明文文件 + 你的电脑 · 本地可控 · 跑在你自己的 agent 账号上</div>
+        <span class="pill ok">✓ Orca 官方文档 + 本机核对</span>
+      </div>
+
+      <div class="card mcard">
+        <h3>主流程 <span class="tag">6 步</span></h3>
+        <div class="steps">
+          <div class="stp"><span class="no">1</span><div class="body"><span class="ttl">触发 · 被叫醒</span>聊天（Home Chat / 其他 chat / 群聊）· <b>Slack 线程</b> · <b>GitHub</b> issue/PR · <b>Linear</b> · 定时/事件自动化 · worker 完成 · Item 邮件</div></div>
+          <div class="stp"><span class="no">2</span><div class="body"><span class="ttl">装配上下文</span>运行时规则 + <b>SOUL.md</b>（人格/边界）+ <b>MEMORY.md</b>（长期记忆）+ 按需 Skill + 工具清单 + 唤醒说明（从哪来、结果发到哪）</div></div>
+          <div class="stp"><span class="no">3</span><div class="body"><span class="ttl">Agent 循环</span>模型推理 ↔ 调工具：<b>shell / 文件 / gh / orca / 连接器 / MCP / 子代理</b>，看结果继续，直到完成</div></div>
+          <div class="stp"><span class="no">4</span><div class="body"><span class="ttl">执行与协作</span>本机直接干；<b>代码活派 worker</b>（独立 git worktree，不碰你的 checkout）；跨 bot 用 orchestration 消息</div></div>
+          <div class="stp"><span class="no">5</span><div class="body"><span class="ttl">交付与状态</span>最终消息回到唤醒处；中途用 <b>orca bot reply</b>；长内容走文件/Artifact；任务状态进 <b>Items</b>（Needs you / Waiting）</div></div>
+          <div class="stp"><span class="no">6</span><div class="body"><span class="ttl">沉淀</span>记忆写进 <b>MEMORY.md</b> / memory/*.md；可复用的做法做成 <b>Skill</b>；未来触发交给 <b>Automations</b> / 等待</div></div>
+        </div>
+      </div>
+
+      <div class="card mcard">
+        <h3>本机家目录 <span class="tag">实测</span></h3>
+        <div class="files">
+          <div class="file"><code>SOUL.md</code><span><b>我是谁</b>：人格、沟通方式、做事原则、权限边界</span></div>
+          <div class="file"><code>MEMORY.md</code><span><b>长期记忆索引</b>：一行一条事实，会话开始时加载</span></div>
+          <div class="file"><code>memory/</code><span>主题笔记、journal/、pending-preferences.md</span></div>
+          <div class="file"><code>AGENTS.md</code><span><b>操作规则</b>，Orca 写入；手改会被覆盖</span></div>
+          <div class="file"><code>CLAUDE.md</code><span>只有一行：<b>@AGENTS.md</b></span></div>
+          <div class="file"><code>bot.json</code><span>id · name · agent · avatar · members</span></div>
+          <div class="file"><code>skills/</code><span>bot 专属技能（本机空）；全局技能在 <b>~/.agents/skills</b></span></div>
+          <div class="file"><code>.orca/bot-tools.json</code><span>bot 的 MCP 工具（本机：sculta）</span></div>
+          <div class="file"><code>.claude/skills</code><span>软链接 → <code>skills</code></span></div>
+        </div>
+        <p class="note">官方原话：bot 的 soul、memory、abilities 是它文件夹里的明文文件；聊天记录存在这台电脑的 Orca 存储里。</p>
+      </div>
+
+      <div class="card mcard">
+        <h3>运行前提与权限 <span class="tag">官方</span></h3>
+        <ul>
+          <li><b>跑在哪</b>：你的电脑或配对的 Orca 服务器；用你登录的 <b>Claude Code / Codex 等 agent</b>；电脑要开机在线</li>
+          <li><b>请求中转</b>：Slack / GitHub / Linear / Webhook 走 <b>Orca Cloud</b>；电脑最多等 1 天；Google 本机直连</li>
+          <li><b>权限模式</b>：Ask for approval · Accept edits · Approve for me · <b>Full access</b>（新 bot 默认）</li>
+          <li><b>谁可以问</b>：默认只有你；加人后对方用你的权限；Orca Cloud 在请求到达前查白名单</li>
+        </ul>
+      </div>
+
+      <div class="card mcard">
+        <h3>后台与协作 <span class="tag">官方</span></h3>
+        <ul>
+          <li><b>Look around</b>：工作日 8–20 点每 4 小时，只读看 Slack/Linear/GitHub/项目，给出 Suggestions</li>
+          <li><b>Memory upkeep</b>：夜里 3 点后，只整理 MEMORY.md；无工具，可 Undo</li>
+          <li><b>worker</b>：独立 git worktree 里的 agent 会话；在 bot 下列出，PR 回到 bot</li>
+          <li><b>Items</b>：任务/决策状态（Needs you / Waiting / In progress）；可重新分配给另一个 bot</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= RIGHT: GROK ================= -->
+    <section class="col col-g">
+      <div class="colhead">
+        <div class="coltitle"><span class="dot g"></span>Grok Bot</div>
+        <div class="colsub">共享云电脑 + 托管服务 · 关掉笔记本也在跑 · 开箱即用</div>
+        <span class="pill g">✓ docs.x.ai 官方文档</span>
+      </div>
+
+      <div class="card mcard">
+        <h3>身份与入口 <span class="tag">官方</span></h3>
+        <ul>
+          <li>一个 Bot = 有名字、工作、独立会话、会积累上下文的 <b>AI 队友</b></li>
+          <li>个人 Bot 没有独立 description / 设置页，直接在聊天里教它规则</li>
+          <li>入口：桌面 App、手机、Slack、X；日常从 <b>Primary Bot</b> 开始</li>
+          <li>Primary Bot 会主动 check-in、协调其他 Bot；会提议任务或 routine，但不会自己建 routine</li>
+        </ul>
+      </div>
+
+      <div class="card mcard">
+        <h3>共享云电脑 <span class="tag">核心差异</span></h3>
+        <ul>
+          <li>每个用户一台<b>持久云电脑</b>（浏览器 / 文件系统 / 终端），其下所有 Bot 共用</li>
+          <li>每个 Bot 有自己的屏幕；可并行干活、可实时观看；关掉笔记本继续跑</li>
+          <li>一个 Bot 登录某网站，其他 Bot 也处于登录态；文件与安装的软件留在云电脑上</li>
+          <li>没有现成 API 时，就像人一样打开网页点击操作</li>
+        </ul>
+      </div>
+
+      <div class="card mcard">
+        <h3>记忆 <span class="tag">官方</span></h3>
+        <ul>
+          <li><b>每个 Bot 独立记忆</b>：偏好、你让它记的规则、事实、带日期的工作日志</li>
+          <li>少量关于你的事实（姓名、时区）<b>所有 Bot 共享</b>；它自己判断什么值得记，不先问</li>
+          <li>没有记忆界面：聊天里问「你记得我什么」、纠正、让它忘记</li>
+          <li>重置会话保留记忆；删 Bot 才删记忆；登录信息 / 银行卡放 <b>Vault</b>，不进记忆</li>
+        </ul>
+      </div>
+
+      <div class="card mcard">
+        <h3>技能与 routine <span class="tag">官方</span></h3>
+        <ul>
+          <li><b>Skill</b>：可复用做法——何时用、输入/权限、步骤、验证、返回、审批点；所有 Bot 共享一个私有技能库</li>
+          <li>支持「<b>演示一遍</b>」自动生成 Skill（最多录 10 分钟可见屏幕操作，不录麦克风）</li>
+          <li><b>Routine</b>：告诉某个 Bot「何时跑」——定时，或事件触发</li>
+          <li>触发源：Slack / GitHub / Teams / Linear / Sentry / PagerDuty / 邮件 / Gmail / Webhook / 盯网页变化</li>
+        </ul>
+      </div>
+
+      <div class="card mcard">
+        <h3>工具与多 Bot 协作 <span class="tag">官方</span></h3>
+        <ul>
+          <li>连接器 App、插件、自定义 <b>MCP Server</b>；没现成的可让 tinkabot 包 API 做成插件</li>
+          <li>编程任务交给 <b>Grok Build 云 agent</b>，结果附回回复</li>
+          <li>Bot 之间可互发消息、拉群聊、转交任务；群聊里每个 Bot 仍只听自己的私有记忆</li>
+        </ul>
+      </div>
+
+      <div class="card mcard">
+        <h3>审批与凭据 <span class="tag">官方</span></h3>
+        <ul>
+          <li><b>Auto Review 默认开启</b>：执行命令、用 App、操作电脑前检查动作，多数自动放行，需要时弹审批卡</li>
+          <li>可自定义规则：如「发邮件」设为 <b>Ask first</b> 或 <b>Allow automatically</b></li>
+          <li>凭据按引用填入：<b>Vault</b>（保存的登录/卡）→ <b>1Password</b> → <b>Secure Form</b>（临时问你）；Bot 不需要读到密码</li>
+          <li>Bot 没有独立账号，一切以你的身份执行；只有你发的消息算指令，网页隐藏文字不算</li>
+        </ul>
+      </div>
+    </section>
+
+  </div>
+
+  <section class="sec">
+    <h2>同一副骨架，两种装法</h2>
+    <div class="skeleton">
+      <span class="chip">触发</span><span class="arrow">→</span>
+      <span class="chip hl">人格 / 规则</span><span class="arrow">→</span>
+      <span class="chip">记忆</span><span class="arrow">→</span>
+      <span class="chip">技能</span><span class="arrow">→</span>
+      <span class="chip">工具 / 电脑</span><span class="arrow">→</span>
+      <span class="chip">护栏</span><span class="arrow">→</span>
+      <span class="chip">Agent 循环</span><span class="arrow">→</span>
+      <span class="chip">交付 / 沉淀</span>
+    </div>
+    <div class="card takeaway o"><b>SOUL.md 只占骨架里的「人格 / 规则」一层。</b>要让它真像一个 bot 长期运转，还得配套：记忆（记什么、怎么改）、技能（可复用的做法）、触发器（什么时候被叫醒）、护栏（哪些事先问）和交付（结果回到哪）。</div>
+    <div class="card takeaway g"><b>Orca 和 Grok Bot 的差别是「托管方式」：</b>Orca 把这些层拆成你电脑上的明文文件和本地 agent，可以自己看、自己改；Grok Bot 把同一套包成云端托管服务，再配一台共享云电脑，开箱即用，但没有公开的 SOUL.md / MEMORY.md 明文文件。</div>
+  </section>
+
+  <footer>
+    <b>核对来源</b>
+    <span class="src">Orca：orca.dev/docs/bots 与 orca.dev/docs/bots/security（2026-12-23 抓取）；本机 Orca CLI 1.4.320；Brio 家目录 ~/.orca/bots/brio 实际文件。</span>
+    <span class="src">Grok Bot：docs.x.ai/grok-bot/overview、how-grok-bot-works、bots、skills-routines-and-automations、routine-triggers、computers、initiative、get-started（2026-12-23 抓取）。</span>
+    <span class="src">说明：Grok Bot 的本地/内部实现、Orca 的提示词拼装与调度实现未公开；图中只写官方文档、CLI 与本机可见的事实。</span>
+  </footer>
+
+</div>
+</body>
+</html>

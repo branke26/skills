@@ -83,8 +83,12 @@ def read_raw_index_clusters(vault):
         elif section and s.startswith("### "):
             topics[s[4:].strip()] = None
         elif s.startswith("|"):
-            cells = [c.strip() for c in s.strip("|").split("|")]
-            if len(cells) == 4 and cells[0].startswith("[[") and cells[1]:
+            cells = [c.strip() for c in re.split(r"(?<!\\)\|", s.strip("|"))]
+            if len(cells) != 4:
+                continue
+            if re.fullmatch(r"R\d{6}-[1-9]\d*", cells[0]) and cells[1].startswith("[[") and cells[2]:
+                topics[cells[2]] = None
+            elif cells[0].startswith("[[") and cells[1]:
                 topics[cells[1]] = None
     return list(topics)
 

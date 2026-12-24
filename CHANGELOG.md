@@ -2,6 +2,10 @@
 
 记录自建 Skill 的更新。
 
+## 2026-12-24
+- 新增：nb-html-gallery
+- 更新：nb-obsidian-capture、nb-obsidian-save、nb-obsidian-tender、nb-precise-naming
+
 ## 2026-12-23
 - 更新：nb-tool-guide
 

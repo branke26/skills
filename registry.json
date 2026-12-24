@@ -1,6 +1,6 @@
 {
     "schema_version":  "1.1",
-    "generated_at":  "2026-12-23T23:30:56+08:00",
+    "generated_at":  "2026-12-24T23:31:25+08:00",
     "repo":  {
                  "owner":  "branke26",
                  "name":  "skills",
@@ -10,10 +10,10 @@
                  "install_all":  "npx skills add branke26/skills"
              },
     "stats":  {
-                  "self_count":  18,
-                  "installed_count":  115,
+                  "self_count":  19,
+                  "installed_count":  107,
                   "featured_ext_count":  7,
-                  "total_count":  133,
+                  "total_count":  126,
                   "uncategorized_count":  0
               },
     "categories":  [
@@ -30,8 +30,8 @@
                            "name":  "AIGC 视觉与视频创作",
                            "description":  "文生图/图生视频、提示词工程、分镜脚本、剪辑与 3D 建模",
                            "self_count":  4,
-                           "installed_count":  29,
-                           "total_count":  33
+                           "installed_count":  21,
+                           "total_count":  25
                        },
                        {
                            "id":  "knowledge-docs",
@@ -45,9 +45,9 @@
                            "id":  "frontend-design",
                            "name":  "前端与视觉设计",
                            "description":  "UI/UX 界面设计、前端实现、海报排版、PS 与网页 PPT",
-                           "self_count":  0,
+                           "self_count":  1,
                            "installed_count":  14,
-                           "total_count":  14
+                           "total_count":  15
                        },
                        {
                            "id":  "ai-dev-ops",
@@ -155,6 +155,28 @@
                        "updated_at":  "2026-12-18"
                    },
                    {
+                       "name":  "nb-html-gallery",
+                       "dir":  "nb-html-gallery",
+                       "type":  "self",
+                       "category":  "frontend-design",
+                       "category_name":  "前端与视觉设计",
+                       "tagline":  "多风格单页 HTML 风格库与生产工坊：按收藏风格组合积木生成单页 HTML，或把喜欢的 HTML 抽离收编进风格库",
+                       "summary":  "多风格单页 HTML 风格库与生产工坊（兼顾 Orca 聊天内联视觉与独立交付 HTML 文件），支持按收藏风格组合原子积木生成单页 HTML，以及将喜欢的 HTML 源码抽离收编进风格库。 触发词：用清爽单页 HTML、Linear 风格 HTML、按我收藏的 HTML 风格做、用 nb-html-gallery、做成单页 HTML 报告/手册/对照页、把这个 HTML 风格提取/收进样式库、收编这个 HTML 版式、看看我收藏了哪些 HTML 版式。",
+                       "tags":  [
+                                    "单页 HTML",
+                                    "风格库",
+                                    "前端"
+                                ],
+                       "featured":  false,
+                       "path":  "skills/nb-html-gallery",
+                       "github_url":  "https://github.com/branke26/skills/tree/main/skills/nb-html-gallery",
+                       "skill_md_url":  "https://github.com/branke26/skills/blob/main/skills/nb-html-gallery/SKILL.md",
+                       "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-html-gallery/SKILL.md",
+                       "install_cmd":  "npx skills add branke26/skills --skill nb-html-gallery",
+                       "file_count":  10,
+                       "updated_at":  "2026-12-24"
+                   },
+                   {
                        "name":  "nb-image-gen",
                        "dir":  "nb-image-gen",
                        "type":  "self",
@@ -204,7 +226,7 @@
                        "category":  "knowledge-docs",
                        "category_name":  "知识库与素材采集",
                        "tagline":  "记录对话中值得保留的问题、判断或表达，按库根授权纯追加写入 Obsidian 并回显位置",
-                       "summary":  "轻量捕获可独立复用的问题、判断或表达。用户说记一下、保存这个想法或这句话，或与 Binder 的直接讨论中出现可独立复用的片段时使用；按库根授权纯追加并回显。普通问答、临时求助、整场讨论、成套方案和逐字稿不适用。",
+                       "summary":  "轻量捕获可独立复用的问题、判断或表达。用户说记一下、保存这个想法或这句话，或与 Binder 的直接讨论中出现可独立复用的片段时使用；按库根授权纯追加并回显。聊出来的片段用本 Skill；带链接、文件或音视频的外部素材用 nb-obsidian-save。普通问答、临时求助、整场讨论、成套方案和逐字稿不适用。",
                        "tags":  [
                                     "Obsidian",
                                     "认知捕获",
@@ -217,7 +239,7 @@
                        "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-obsidian-capture/SKILL.md",
                        "install_cmd":  "npx skills add branke26/skills --skill nb-obsidian-capture",
                        "file_count":  1,
-                       "updated_at":  "2026-12-23"
+                       "updated_at":  "2026-12-24"
                    },
                    {
                        "name":  "nb-obsidian-save",
@@ -226,7 +248,7 @@
                        "category":  "knowledge-docs",
                        "category_name":  "知识库与素材采集",
                        "tagline":  "抓取抖音视频/图文、转写本地录音或文稿，整理成文案落入 Obsidian 00-Inbox/Raw 并登记索引",
-                       "summary":  "收到抖音短链、分享口令、视频或图文、本地录音或文稿，或用户说“存到库里”“转成文案”“转写一下”“保存抖音文案”时使用。外部素材落到 00-Inbox/Raw/，并登记 00-Inbox/!Index-Raw.md。",
+                       "summary":  "收到抖音短链、分享口令、视频或图文、本地录音或文稿，或用户说“存到库里”“转成文案”“转写一下”“保存抖音文案”时使用。带 URL、文件或音视频的外部素材用本 Skill；聊出来的可复用片段用 nb-obsidian-capture。外部素材落到 00-Inbox/Raw/，并登记 00-Inbox/!Index-Raw.md。",
                        "tags":  [
                                     "Obsidian",
                                     "抖音采集",
@@ -239,7 +261,7 @@
                        "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-obsidian-save/SKILL.md",
                        "install_cmd":  "npx skills add branke26/skills --skill nb-obsidian-save",
                        "file_count":  22,
-                       "updated_at":  "2026-12-23"
+                       "updated_at":  "2026-12-24"
                    },
                    {
                        "name":  "nb-obsidian-tender",
@@ -248,7 +270,7 @@
                        "category":  "knowledge-docs",
                        "category_name":  "知识库与素材采集",
                        "tagline":  "基于 Obsidian 库内材料查找、起草正式笔记、消化 Inbox、维护导读与归档，先只读预览再获批执行",
-                       "summary":  "在 Obsidian 查找和对照已有笔记、基于库内材料起草正式笔记、消化 Inbox、修改或撤回旧捕获、合并迁移、维护导读、归档及核验引用时使用。先只读，提出分项预览，当次获批后执行。",
+                       "summary":  "在 Obsidian 查找和对照已有笔记、基于库内材料起草正式笔记、消化 Inbox、修改或撤回旧捕获、合并迁移、维护导读、归档及核验引用时使用。先只读，提出分项预览，当次获批后执行。判断笔记存哪、放哪、归位、移动、改名或改状态时也先用本 Skill 只读核对。",
                        "tags":  [
                                     "Obsidian",
                                     "笔记整理",
@@ -261,7 +283,7 @@
                        "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-obsidian-tender/SKILL.md",
                        "install_cmd":  "npx skills add branke26/skills --skill nb-obsidian-tender",
                        "file_count":  3,
-                       "updated_at":  "2026-12-23"
+                       "updated_at":  "2026-12-24"
                    },
                    {
                        "name":  "nb-outline-distiller",
@@ -304,7 +326,7 @@
                        "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-precise-naming/SKILL.md",
                        "install_cmd":  "npx skills add branke26/skills --skill nb-precise-naming",
                        "file_count":  3,
-                       "updated_at":  "2026-12-23"
+                       "updated_at":  "2026-12-24"
                    },
                    {
                        "name":  "nb-skill-fit",
@@ -1865,176 +1887,16 @@
                        "install_cmd":  ""
                    },
                    {
-                       "name":  "higgsfield-brandkit",
-                       "dir":  "higgsfield-brandkit",
+                       "name":  "higgsfield",
+                       "dir":  "higgsfield",
                        "type":  "installed",
                        "category":  "aigc-media",
                        "category_name":  "AIGC 视觉与视频创作",
-                       "tagline":  "通过 Higgsfield CLI 生成完整品牌视觉系统（配色、Logo、包装、物料与品牌手册）",
+                       "tagline":  "Higgsfield 聚合路由入口：图片/视频/音频生成、品牌视觉、解说视频、建站、人物一致性等 9 项子能力",
                        "tags":  [
                                     "Higgsfield",
-                                    "品牌视觉"
-                                ],
-                       "suite":  "Higgsfield",
-                       "license":  "",
-                       "featured":  false,
-                       "source_url":  "https://github.com/higgsfield-ai/skills",
-                       "source_label":  "",
-                       "source_note":  "",
-                       "github_url":  "https://github.com/higgsfield-ai/skills",
-                       "install_cmd":  ""
-                   },
-                   {
-                       "name":  "higgsfield-faceless-video",
-                       "dir":  "higgsfield-faceless-video",
-                       "type":  "installed",
-                       "category":  "aigc-media",
-                       "category_name":  "AIGC 视觉与视频创作",
-                       "tagline":  "制作无人出镜的解说片、纪录片、绘本故事或儿童音乐视频",
-                       "tags":  [
-                                    "Higgsfield",
-                                    "解说视频"
-                                ],
-                       "suite":  "Higgsfield",
-                       "license":  "",
-                       "featured":  false,
-                       "source_url":  "https://github.com/higgsfield-ai/skills",
-                       "source_label":  "",
-                       "source_note":  "",
-                       "github_url":  "https://github.com/higgsfield-ai/skills",
-                       "install_cmd":  ""
-                   },
-                   {
-                       "name":  "higgsfield-generate",
-                       "dir":  "higgsfield-generate",
-                       "type":  "installed",
-                       "category":  "aigc-media",
-                       "category_name":  "AIGC 视觉与视频创作",
-                       "tagline":  "通过 Higgsfield 生成图片、视频、3D、音频、UGC 广告与爆款潜力分析",
-                       "tags":  [
-                                    "Higgsfield",
+                                    "路由入口",
                                     "多模态生成"
-                                ],
-                       "suite":  "Higgsfield",
-                       "license":  "",
-                       "featured":  false,
-                       "source_url":  "https://github.com/higgsfield-ai/skills",
-                       "source_label":  "",
-                       "source_note":  "",
-                       "github_url":  "https://github.com/higgsfield-ai/skills",
-                       "install_cmd":  ""
-                   },
-                   {
-                       "name":  "higgsfield-marketplace-cards",
-                       "dir":  "higgsfield-marketplace-cards",
-                       "type":  "installed",
-                       "category":  "aigc-media",
-                       "category_name":  "AIGC 视觉与视频创作",
-                       "tagline":  "生成电商平台合规主图、卖点详情卡与 A+ 展示图套组",
-                       "tags":  [
-                                    "Higgsfield",
-                                    "电商视觉"
-                                ],
-                       "suite":  "Higgsfield",
-                       "license":  "",
-                       "featured":  false,
-                       "source_url":  "https://github.com/higgsfield-ai/skills",
-                       "source_label":  "",
-                       "source_note":  "",
-                       "github_url":  "https://github.com/higgsfield-ai/skills",
-                       "install_cmd":  ""
-                   },
-                   {
-                       "name":  "higgsfield-product-photoshoot",
-                       "dir":  "higgsfield-product-photoshoot",
-                       "type":  "installed",
-                       "category":  "aigc-media",
-                       "category_name":  "AIGC 视觉与视频创作",
-                       "tagline":  "生成品牌级商品棚拍与场景目录产品摄影图",
-                       "tags":  [
-                                    "Higgsfield",
-                                    "产品摄影"
-                                ],
-                       "suite":  "Higgsfield",
-                       "license":  "",
-                       "featured":  false,
-                       "source_url":  "https://github.com/higgsfield-ai/skills",
-                       "source_label":  "",
-                       "source_note":  "",
-                       "github_url":  "https://github.com/higgsfield-ai/skills",
-                       "install_cmd":  ""
-                   },
-                   {
-                       "name":  "higgsfield-soul-id",
-                       "dir":  "higgsfield-soul-id",
-                       "type":  "installed",
-                       "category":  "aigc-media",
-                       "category_name":  "AIGC 视觉与视频创作",
-                       "tagline":  "训练个人面部一致性模型（Soul Character），用于固定人物形象的图/视频生成",
-                       "tags":  [
-                                    "Higgsfield",
-                                    "人物一致性"
-                                ],
-                       "suite":  "Higgsfield",
-                       "license":  "",
-                       "featured":  false,
-                       "source_url":  "https://github.com/higgsfield-ai/skills",
-                       "source_label":  "",
-                       "source_note":  "",
-                       "github_url":  "https://github.com/higgsfield-ai/skills",
-                       "install_cmd":  ""
-                   },
-                   {
-                       "name":  "higgsfield-video-explainer",
-                       "dir":  "higgsfield-video-explainer",
-                       "type":  "installed",
-                       "category":  "aigc-media",
-                       "category_name":  "AIGC 视觉与视频创作",
-                       "tagline":  "兼容旧版 Higgsfield 解说视频工作流的入口技能",
-                       "tags":  [
-                                    "Higgsfield",
-                                    "解说视频"
-                                ],
-                       "suite":  "Higgsfield",
-                       "license":  "",
-                       "featured":  false,
-                       "source_url":  "https://github.com/higgsfield-ai/skills",
-                       "source_label":  "",
-                       "source_note":  "",
-                       "github_url":  "https://github.com/higgsfield-ai/skills",
-                       "install_cmd":  ""
-                   },
-                   {
-                       "name":  "higgsfield-websites",
-                       "dir":  "higgsfield-websites",
-                       "type":  "installed",
-                       "category":  "aigc-media",
-                       "category_name":  "AIGC 视觉与视频创作",
-                       "tagline":  "通过 Higgsfield CLI 构建与部署全栈网站、应用、多人小游戏及游戏美术资产",
-                       "tags":  [
-                                    "Higgsfield",
-                                    "建站",
-                                    "游戏资产"
-                                ],
-                       "suite":  "Higgsfield",
-                       "license":  "",
-                       "featured":  false,
-                       "source_url":  "https://github.com/higgsfield-ai/skills",
-                       "source_label":  "",
-                       "source_note":  "",
-                       "github_url":  "https://github.com/higgsfield-ai/skills",
-                       "install_cmd":  ""
-                   },
-                   {
-                       "name":  "higgsfield-youtube-thumbnail",
-                       "dir":  "higgsfield-youtube-thumbnail",
-                       "type":  "installed",
-                       "category":  "aigc-media",
-                       "category_name":  "AIGC 视觉与视频创作",
-                       "tagline":  "制作高点击率 YouTube 横版缩略图与竖版短视频封面",
-                       "tags":  [
-                                    "Higgsfield",
-                                    "封面设计"
                                 ],
                        "suite":  "Higgsfield",
                        "license":  "",

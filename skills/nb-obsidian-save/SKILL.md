@@ -1,6 +1,6 @@
 ---
 name: nb-obsidian-save
-description: 收到抖音短链、分享口令、视频或图文、本地录音或文稿，或用户说“存到库里”“转成文案”“转写一下”“保存抖音文案”时使用。外部素材落到 00-Inbox/Raw/，并登记 00-Inbox/!Index-Raw.md。
+description: 收到抖音短链、分享口令、视频或图文、本地录音或文稿，或用户说“存到库里”“转成文案”“转写一下”“保存抖音文案”时使用。带 URL、文件或音视频的外部素材用本 Skill；聊出来的可复用片段用 nb-obsidian-capture。外部素材落到 00-Inbox/Raw/，并登记 00-Inbox/!Index-Raw.md。
 ---
 
 ## 先认清输入
@@ -50,7 +50,7 @@ python -B "$SKILL_DIR\scripts\ingest.py" --file "<音频或文稿路径>" --vaul
 $wd = '<当前条目 workdir>'
 python -B "$SKILL_DIR\scripts\assemble.py" --workdir "$wd" --plan "$wd\plan.json" --vault "$vault"
 ```
-只用本次取回的临时目录。按顺序逐条写，避免并发争用索引。脚本自动登记文件、主题、提要和录入日期。
+只用本次取回的临时目录。按顺序逐条写，避免并发争用索引。脚本按文件链接查重，自动在表首登记编号、文件、主题、提要。R 编号与第二列文件链接一起回读核对。编号规则见库根《Obsidian 系统维护手册》「库内托管资产」。
 核对 out_path、bytes、raw_index 和原图，回报路径、来源、存疑词与失败项。若只写成原文，保留原件并单报缺登记。
 
 环境、术语和版式见 references/local-env.md、terms.md、template.md、polish_prompt.md。

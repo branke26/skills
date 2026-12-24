@@ -239,6 +239,11 @@
       ],
       "featured": true
     },
+    "nb-html-gallery": {
+      "category": "frontend-design",
+      "tagline": "多风格单页 HTML 风格库与生产工坊：按收藏风格组合积木生成单页 HTML，或把喜欢的 HTML 抽离收编进风格库",
+      "tags": ["单页 HTML", "风格库", "前端"]
+    },
     "guizang-ppt-skill": {
       "category": "frontend-design",
       "tagline": "生成横向翻页单文件网页 PPT（含电子杂志风与瑞士国际主义风、WebGL 背景与模板）",
@@ -453,95 +458,15 @@
         "视频处理"
       ]
     },
-    "higgsfield-brandkit": {
+    "higgsfield": {
       "category": "aigc-media",
       "suite": "Higgsfield",
       "source_url": "https://github.com/higgsfield-ai/skills",
-      "tagline": "通过 Higgsfield CLI 生成完整品牌视觉系统（配色、Logo、包装、物料与品牌手册）",
+      "tagline": "Higgsfield 聚合路由入口：图片/视频/音频生成、品牌视觉、解说视频、建站、人物一致性等 9 项子能力",
       "tags": [
         "Higgsfield",
-        "品牌视觉"
-      ]
-    },
-    "higgsfield-faceless-video": {
-      "category": "aigc-media",
-      "suite": "Higgsfield",
-      "source_url": "https://github.com/higgsfield-ai/skills",
-      "tagline": "制作无人出镜的解说片、纪录片、绘本故事或儿童音乐视频",
-      "tags": [
-        "Higgsfield",
-        "解说视频"
-      ]
-    },
-    "higgsfield-generate": {
-      "category": "aigc-media",
-      "suite": "Higgsfield",
-      "source_url": "https://github.com/higgsfield-ai/skills",
-      "tagline": "通过 Higgsfield 生成图片、视频、3D、音频、UGC 广告与爆款潜力分析",
-      "tags": [
-        "Higgsfield",
+        "路由入口",
         "多模态生成"
-      ]
-    },
-    "higgsfield-marketplace-cards": {
-      "category": "aigc-media",
-      "suite": "Higgsfield",
-      "source_url": "https://github.com/higgsfield-ai/skills",
-      "tagline": "生成电商平台合规主图、卖点详情卡与 A+ 展示图套组",
-      "tags": [
-        "Higgsfield",
-        "电商视觉"
-      ]
-    },
-    "higgsfield-product-photoshoot": {
-      "category": "aigc-media",
-      "suite": "Higgsfield",
-      "source_url": "https://github.com/higgsfield-ai/skills",
-      "tagline": "生成品牌级商品棚拍与场景目录产品摄影图",
-      "tags": [
-        "Higgsfield",
-        "产品摄影"
-      ]
-    },
-    "higgsfield-soul-id": {
-      "category": "aigc-media",
-      "suite": "Higgsfield",
-      "source_url": "https://github.com/higgsfield-ai/skills",
-      "tagline": "训练个人面部一致性模型（Soul Character），用于固定人物形象的图/视频生成",
-      "tags": [
-        "Higgsfield",
-        "人物一致性"
-      ]
-    },
-    "higgsfield-video-explainer": {
-      "category": "aigc-media",
-      "suite": "Higgsfield",
-      "source_url": "https://github.com/higgsfield-ai/skills",
-      "tagline": "兼容旧版 Higgsfield 解说视频工作流的入口技能",
-      "tags": [
-        "Higgsfield",
-        "解说视频"
-      ]
-    },
-    "higgsfield-websites": {
-      "category": "aigc-media",
-      "suite": "Higgsfield",
-      "source_url": "https://github.com/higgsfield-ai/skills",
-      "tagline": "通过 Higgsfield CLI 构建与部署全栈网站、应用、多人小游戏及游戏美术资产",
-      "tags": [
-        "Higgsfield",
-        "建站",
-        "游戏资产"
-      ]
-    },
-    "higgsfield-youtube-thumbnail": {
-      "category": "aigc-media",
-      "suite": "Higgsfield",
-      "source_url": "https://github.com/higgsfield-ai/skills",
-      "tagline": "制作高点击率 YouTube 横版缩略图与竖版短视频封面",
-      "tags": [
-        "Higgsfield",
-        "封面设计"
       ]
     },
     "design-photoshop": {

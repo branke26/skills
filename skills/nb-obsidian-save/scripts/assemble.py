@@ -455,14 +455,13 @@ def build_note_md(workdir, meta, ingest_meta, plan):
     return "\n\n".join(parts).rstrip() + "\n"
 
 
-INDEX_HEADER = "| 文件 | 主题 | 提要 | 录入日期 |"
+INDEX_HEADER = "| 编号 | 文件 | 主题 | 提要 |"
 
 
 def ensure_raw_index_skeleton(idx_path, today=None):
     os.makedirs(os.path.dirname(idx_path), exist_ok=True)
     if not os.path.exists(idx_path):
         with open(idx_path, "x", encoding="utf-8") as f:
-            f.write("这里登记 Raw 中的外部素材，最近录入的排在最前。\n\n")
             f.write(INDEX_HEADER + "\n|---|---|---|---|\n")
 
 
@@ -473,32 +472,73 @@ def sync_raw_index(vault, note_stem, cluster, one_liner):
 
     idx_path = os.path.join(vault, "00-Inbox", "!Index-Raw.md")
     ensure_raw_index_skeleton(idx_path)
-    with open(idx_path, encoding="utf-8-sig", newline="") as f:
-        lines = f.readlines()
+    with open(idx_path, "rb") as f:
+        original = f.read()
+    lines = original.decode("utf-8-sig").splitlines(keepends=True)
     link = f"[[{cell(note_stem)}]]"
     for i, line in enumerate(lines[:-1]):
         if re.sub(r"\s", "", line) == INDEX_HEADER.replace(" ", ""):
             if re.fullmatch(r"\|(?:\s*:?-{3,}:?\s*\|){4}", lines[i + 1].strip()):
                 break
     else:
-        raise ValueError("!Index-Raw.md 缺少四列表头或分隔行，已保留原件")
+        raise ValueError("!Index-Raw.md 缺少编号、文件、主题、提要表头或分隔行，已保留原件")
+    today_d = f"{datetime.date.today():%y%m%d}"
+    comments = [line.strip() for line in lines[:i] if "max-seq" in line]
+    if len(comments) > 1:
+        raise ValueError("Raw 编号高水位注释重复，已保留原件")
+    highest = 0
+    if comments:
+        marker = re.fullmatch(r"<!--\s*max-seq:\s*(.*?)\s*-->", comments[0])
+        tokens = marker.group(1).split() if marker else []
+        if not tokens:
+            raise ValueError("Raw 编号高水位注释异常，已保留原件")
+        for token in tokens:
+            tm = re.fullmatch(r"R(\d{6})-([1-9]\d*)", token)
+            if not tm:
+                raise ValueError("Raw 编号高水位注释异常，已保留原件")
+            datetime.datetime.strptime(tm.group(1), "%y%m%d")
+            if tm.group(1) == today_d:
+                highest = max(highest, int(tm.group(2)))
+    keys, registered = set(), {}
+    ended = False
     for line in lines[i + 2:]:
-        if not line.lstrip().startswith("|"):
-            break
-        if line.split("|")[1].strip() == link:
-            return {"synced": False, "action": "dedup_skipped", "index_path": idx_path}
-    today = datetime.date.today().isoformat()
+        row = line.strip()
+        if not row.startswith("|"):
+            ended = True
+            continue
+        cols = [c.strip() for c in re.split(r"(?<!\\)\|", row[1:-1])]
+        if ended or not row.endswith("|") or len(cols) != 4:
+            raise ValueError("Raw 登记行格式异常，已保留原件")
+        key, file = cols[:2]
+        match = re.fullmatch(r"R(\d{6})-([1-9]\d*)", key)
+        if not match or not re.fullmatch(r"\[\[.+?\]\]", file):
+            raise ValueError("Raw 编号或文件链接异常，已保留原件")
+        datetime.datetime.strptime(match.group(1), "%y%m%d")
+        seq = int(match.group(2))
+        if key in keys or file in registered:
+            raise ValueError("Raw 编号或文件链接重复，已保留原件")
+        keys.add(key)
+        registered[file] = key
+        if match.group(1) == today_d:
+            highest = max(highest, seq)
+    if link in registered:
+        return {"synced": False, "action": "dedup_skipped", "id": registered[link], "index_path": idx_path}
+    key = f"R{today_d}-{highest + 1}"
     topic = cell(cluster) or "未分类"
     eol = "\r\n" if lines[i + 1].endswith("\r\n") else "\n"
     if not lines[i + 1].endswith("\n"):
         lines[i + 1] += eol
-    lines.insert(i + 2, f"| {link} | {topic} | {cell(one_liner)} | {today} |{eol}")
+    lines.insert(i + 2, f"| {key} | {link} | {topic} | {cell(one_liner)} |{eol}")
     import tempfile
+    encoding = "utf-8-sig" if original.startswith(b"\xef\xbb\xbf") else "utf-8"
+    with open(idx_path, "rb") as current:
+        if current.read() != original:
+            raise ValueError("Raw 索引写入期间有变化，未覆盖原件")
     with tempfile.NamedTemporaryFile(dir=os.path.dirname(idx_path), delete=False,
-                                     mode="w", encoding="utf-8", newline="") as tmp:
+                                     mode="w", encoding=encoding, newline="") as tmp:
         tmp.writelines(lines)
     os.replace(tmp.name, idx_path)
-    return {"synced": True, "action": "inserted", "cluster": topic, "index_path": idx_path}
+    return {"synced": True, "action": "inserted", "id": key, "cluster": topic, "index_path": idx_path}
 
 
 def is_in_raw_dir(out_path, vault):
