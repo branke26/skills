@@ -36,7 +36,7 @@ description: >
 | 场景 | 外壳模式 | 必须遵守的规则 |
 |---|---|---|
 | **Orca 聊天内联展示**（配合 `orca-chat-visuals`） | **Inline 壳** | 1. 存入 `$env:ORCA_CHAT_SCRATCH_DIR`，每次用新文件名（如 `topic-slug-4a1b.html`，`< 512 KB`）。<br>2. `body { background: transparent; margin: 0; padding: 0; }`；**不加外框、不设 `max-width` / 左右居中留白、不锁 `100vh`**。<br>3. **绝不覆写 `:root`** 宿主主题变量，全部走局部容器语义变量 + 浅色兜底值，自动跟随 Orca 亮/暗主题。<br>4. 若含本地图片，先复制到 `ORCA_CHAT_SCRATCH_DIR` 再用相对路径引用（且含本地图的页面不可加载外链 CDN 库或脚本）。<br>5. 回复中单独成行输出 `::orca-visual{file="文件名.html" title="标题"}`（`file` 仅写裸文件名）。 |
-| **独立文件交付**（发合作伙伴 / 存桌面 / 项目留档） | **Standalone 壳** | 1. 完整 `<!doctype html>` 文档，零外部依赖，双击浏览器即看。<br>2. `body` 浅灰底 `var(--background, #fafafa)`；居中阅读容器 `max-width: 1080px; margin: 0 auto; padding: 32px 24px 48px;`。<br>3. 内容超过 4 节且面向深度阅读/交付时，可选左侧吸顶大纲栏（`220px + 1fr`，移动端折叠）。 |
+| **独立文件交付**（发合作伙伴 / 存桌面 / 项目留档） | **Standalone 壳** | 1. 完整 `<!doctype html>` 文档，零外部依赖，双击浏览器即看。<br>2. `body` 浅灰底 `var(--background, #fafafa)`；容器全屏铺满：`width: 100%; max-width: none; margin: 0; padding: 28px 24px 48px;`（该模板本身的设计特征就是全屏，不做 1080px 居中窄栏）。<br>3. 内容超过 4 节且面向深度阅读/交付时，可选左侧吸顶大纲栏（`220px + 1fr`，移动端折叠）。 |
 
 ---
 

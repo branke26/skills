@@ -39,9 +39,10 @@ body {
 
 /* Standalone 独立交付外壳（Orca Inline 模式不要加 .standalone 或 .doc-shell） */
 .clean-doc.standalone {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 32px 24px 48px;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 28px 24px 48px;
 }
 .doc-shell {
   display: grid;

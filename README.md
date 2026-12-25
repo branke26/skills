@@ -1,6 +1,6 @@
 # Branke Skills
 
-个人整理的 Agent Skills 仓库，收录 19 个自建 Skill（`nb-*`）和 107 个常用第三方 Skill 目录。
+个人整理的 Agent Skills 仓库，收录 19 个自建 Skill（`nb-*`）和 108 个常用第三方 Skill 目录。
 
 ## 安装
 
@@ -62,7 +62,7 @@ npx skills add branke26/skills --skill nb-tool-guide
 | [nb-tool-guide](./skills/nb-tool-guide/SKILL.md) | 用大白话介绍 AI 工具/Skill/CLI/GitHub 项目，给出有依据、可照抄的常规与非常规用法 |
 | [nb-workspace-rules](./skills/nb-workspace-rules/SKILL.md) | 为项目或文件夹设计、诊断和精简长期规则文件（AGENTS.md、CLAUDE.md、Cursor rules 等），先勘察再提案 |
 
-## 第三方 Skill（107）
+## 第三方 Skill（108）
 
 仅记录名称、用途与来源链接/说明，源码归原作者所有。
 
@@ -145,7 +145,7 @@ npx skills add branke26/skills --skill nb-tool-guide
 </details>
 
 <details>
-<summary>AI 工具与开发运维（15）</summary>
+<summary>AI 工具与开发运维（16）</summary>
 
 | Skill | 说明 | 来源 |
 |---|---|---|
@@ -162,6 +162,7 @@ npx skills add branke26/skills --skill nb-tool-guide
 | orca-computer-use | 通过 orca computer 后台操控本地桌面应用与外部浏览器 GUI 界面 | [Orca](https://github.com/stablyai/orca) |
 | orchestration | 派发与编排多个 Orca Worker Agent 并行干活、汇报结果与跨 Agent 协作 | [Orca](https://github.com/stablyai/orca) |
 | planning-with-files-zh | 持久化文件规划系统，用 task_plan / findings / progress 三个文件管理长程任务 | [planning-with-files](https://github.com/othmanadi/planning-with-files) |
+| prd | 按功能描述生成结构化 PRD：先问 3–5 个关键澄清问题，再输出需求文档并保存到 tasks/prd-*.md | 本机安装的第三方 Skill（暂无公开来源链接） |
 | ralph | 将产品需求文档（PRD）转换为 Ralph 自主 Agent 系统可执行的 prd.json | [ralph](https://github.com/snarktank/ralph) |
 | skill-creator | 官方 Skill 创建、评测、基准对比与触发词描述优化工具 | [skills](https://github.com/anthropics/skills) |
 

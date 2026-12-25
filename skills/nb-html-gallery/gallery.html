@@ -16,9 +16,10 @@
   }
 
   .clean-doc {
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 32px 24px 48px;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 28px 24px 48px;
     --ink: var(--foreground, #171717);
     --sub: var(--muted-foreground, #6b7280);
     --line: var(--border, #e5e7eb);
@@ -52,10 +53,10 @@
     color: var(--c1); text-transform: uppercase; margin-bottom: 6px;
   }
   .hero h1 {
-    font-size: 23px; font-weight: 650; line-height: 1.25;
-    letter-spacing: -.01em; margin: 0 0 8px; color: var(--ink);
+    font-size: 26px; font-weight: 650; line-height: 1.25;
+    letter-spacing: -.015em; margin: 0 0 8px; color: var(--ink);
   }
-  .lede { color: var(--sub); font-size: 13.5px; max-width: 64em; margin-bottom: 12px; }
+  .lede { color: var(--sub); font-size: 14px; max-width: 64em; margin-bottom: 12px; }
 
   .pills { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
   .pill {
@@ -108,12 +109,11 @@
     border-radius: 6px; padding: 1px 7px;
   }
   .style-desc { color: var(--sub); font-size: 13px; max-width: 56em; }
-  .style-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .btn-link {
     display: inline-flex; align-items: center; gap: 4px;
-    font-size: 12px; font-weight: 600; color: var(--ink);
+    font-size: 12.5px; font-weight: 600; color: var(--ink);
     background: var(--soft); border: 1px solid var(--line);
-    border-radius: 8px; padding: 5px 10px;
+    border-radius: 8px; padding: 6px 12px;
   }
   .btn-link:hover {
     text-decoration: none;
@@ -132,130 +132,59 @@
     align-items: center; gap: 10px 16px;
     margin-bottom: 14px;
   }
-  .swatches { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .swatches { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
   .sw {
-    display: inline-flex; align-items: center; gap: 5px;
-    font-size: 11.5px; color: var(--sub);
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--soft); border: 1px solid var(--line);
+    border-radius: 8px; padding: 3px 8px;
+    font-size: 11.5px; color: var(--ink);
   }
   .sw-dot {
     width: 12px; height: 12px; border-radius: 50%;
-    border: 1px solid var(--line); flex: none;
+    border: 1px solid rgba(0,0,0,.12); flex: none;
   }
-
-  .blocks-bar {
-    background: var(--soft);
-    border: 1px solid var(--line);
-    border-radius: var(--r-sub);
-    padding: 10px 12px;
-    margin-bottom: 16px;
-    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
-  }
-  .blocks-label {
-    font-size: 11px; font-weight: 700; letter-spacing: .06em;
-    color: var(--sub); text-transform: uppercase; margin-right: 4px;
-  }
-  .chip {
-    border: 1px solid var(--line); background: var(--panel); border-radius: 999px;
-    padding: 2px 9px; font-size: 11.5px; font-weight: 600; color: var(--ink);
+  .sw-hex {
+    color: var(--sub);
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+    font-size: 10.5px;
   }
 
   /* Sample Cards */
   .card-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 14px;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    gap: 16px;
   }
   .sample-card {
     background: var(--panel);
     border: 1px solid var(--line);
     border-radius: var(--r);
-    padding: 16px;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    transition: border-color .15s ease;
   }
-
-  /* Pure-CSS Wireframe Thumbnails (Zero external assets) */
-  .wf {
-    border: 1px solid var(--line);
-    border-radius: var(--r-in);
+  .sample-card:hover { border-color: color-mix(in srgb, var(--c1) 40%, var(--line)); }
+  .sample-shot {
+    display: block; width: 100%; aspect-ratio: 16 / 10;
+    object-fit: cover; object-position: top center;
+    border-bottom: 1px solid var(--line);
     background: var(--soft);
-    padding: 12px;
-    display: grid;
-    gap: 8px;
   }
-  .wf-top { display: flex; justify-content: space-between; align-items: center; }
-  .wf-bar { height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--ink) 22%, var(--soft)); }
-  .wf-bar.sm { height: 4px; background: color-mix(in srgb, var(--sub) 30%, var(--soft)); }
-  .wf-bar.c1 { background: color-mix(in srgb, var(--c1) 55%, var(--soft)); }
-  .wf-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .wf-box {
-    background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
-    padding: 8px; display: grid; gap: 5px;
-  }
-  .wf-box.t-c1 { border-top: 2px solid color-mix(in srgb, var(--c1) 65%, var(--line)); }
-  .wf-box.t-c2 { border-top: 2px solid color-mix(in srgb, var(--c2) 65%, var(--line)); }
-  .wf-img {
-    height: 28px; border-radius: 4px;
-    background: #141416; border: 1px solid var(--line);
-  }
-  .wf-flow { display: flex; gap: 4px; align-items: center; }
-  .wf-pill {
-    height: 10px; flex: 1; border-radius: 999px;
-    background: var(--panel); border: 1px solid var(--line);
-  }
-  .wf-pill.hl {
-    background: color-mix(in srgb, var(--c1) 14%, var(--panel));
-    border-color: color-mix(in srgb, var(--c1) 45%, var(--line));
-  }
-  .wf-tray {
-    background: color-mix(in srgb, var(--line) 45%, var(--soft));
-    border: 1px solid var(--line); border-radius: 6px;
-    padding: 6px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
-  }
-
+  .sample-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
   .sample-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .sample-name { font-size: 15px; font-weight: 650; color: var(--ink); margin: 0; }
-  .sample-meta { color: var(--sub); font-size: 12.5px; line-height: 1.55; }
-  .sample-kv { display: grid; gap: 4px; }
-  .kv {
-    display: grid; grid-template-columns: 68px 1fr; gap: 8px;
-    font-size: 12px; padding: 4px 0; border-bottom: 1px dashed var(--line);
-  }
-  .kv:last-child { border-bottom: 0; }
-  .kv-k { color: var(--ink); font-weight: 600; }
-  .kv-v { color: var(--sub); }
+  .sample-name { font-size: 17px; font-weight: 650; letter-spacing: -.005em; color: var(--ink); margin: 0; }
+  .sample-desc { color: var(--sub); font-size: 13px; line-height: 1.6; }
+  .sample-fit { display: flex; gap: 8px; font-size: 12px; line-height: 1.6; color: var(--sub); }
+  .fit-tag { flex: none; color: var(--ink); font-weight: 600; }
   .sample-foot {
-    margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line);
+    margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line);
     display: flex; justify-content: space-between; align-items: center; gap: 8px;
   }
   .sample-file {
     font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
-    font-size: 11px; color: var(--sub); overflow-wrap: anywhere;
+    font-size: 11.5px; color: var(--sub); overflow-wrap: anywhere;
   }
-
-  /* Tray Guide */
-  .tray {
-    background: var(--soft);
-    border: 1px solid var(--line);
-    border-radius: var(--r);
-    padding: 18px 20px;
-  }
-  .tray h2 { font-size: 15px; font-weight: 650; margin: 0 0 12px; color: var(--ink); }
-  .tray-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 12px;
-  }
-  .tray-col {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: var(--r-sub);
-    padding: 14px 16px;
-  }
-  .tray-col h3 { font-size: 13.5px; font-weight: 650; margin: 0 0 8px; color: var(--ink); }
-  .tray-col ul { margin: 0; padding-left: 1.15em; color: var(--sub); font-size: 12.5px; line-height: 1.62; }
-  .tray-col li { margin: 4px 0; }
 
   /* Footer */
   .doc-foot {
@@ -268,14 +197,13 @@
 <div class="clean-doc">
 
   <header class="hero">
-    <div class="eyebrow">NB-HTML-GALLERY · VISUAL STYLE LIBRARY</div>
+    <div class="eyebrow">NB-HTML-GALLERY</div>
     <h1>单页 HTML 风格展厅</h1>
-    <p class="lede">本地单页 HTML 风格资产的可视化目录。每套风格拆成<b>设计规范 + 原子积木 CSS + 按版式命名的样板</b>，AI 运行时按需加载，人脑靠这一页 3 秒选型。</p>
+    <p class="lede">本地收藏的单页 HTML 风格。每套风格下面是它的样板版式，点开「打开样板」就能看原版效果。</p>
     <div class="pills">
-      <span class="pill c1">1 套已收录风格</span>
-      <span class="pill c2">2 份归档样板</span>
+      <span class="pill c1">1 套风格</span>
+      <span class="pill c2">2 份样板</span>
       <span class="pill ok">✓ 零外部依赖 · 双击即看</span>
-      <span class="pill">真源：~/.agents/skills/nb-html-gallery</span>
     </div>
   </header>
 
@@ -284,167 +212,67 @@
     <div class="style-head">
       <div>
         <h2 class="style-title">Linear 极简工具风 <span class="style-id">linear-clean</span></h2>
-        <p class="style-desc">高信息密度工具系视觉（Linear / Raycast 气质）：双层语义 Token 自动跟随亮/暗主题，零阴影、1px 细描边、<code>color-mix()</code> 极浅轻染、同心圆角与「灰字黑重」5 秒扫视法。</p>
-      </div>
-      <div class="style-links">
-        <a class="btn-link" href="styles/linear-clean/STYLE.md" target="_blank">STYLE.md 规范</a>
-        <a class="btn-link" href="styles/linear-clean/tokens-and-blocks.css" target="_blank">tokens-and-blocks.css</a>
+        <p class="style-desc">浅灰底、白卡片、1px 细描边、零阴影，蓝紫轻点缀；亮/暗主题都干净，适合信息密度高的方案与说明页。</p>
       </div>
     </div>
 
     <div class="meta-bar">
       <div class="swatches" aria-label="色板预览">
-        <span class="sw"><span class="sw-dot" style="background:#171717"></span>主墨 #171717</span>
-        <span class="sw"><span class="sw-dot" style="background:#6b7280"></span>次灰 #6b7280</span>
-        <span class="sw"><span class="sw-dot" style="background:#e5e7eb"></span>细线 #e5e7eb</span>
-        <span class="sw"><span class="sw-dot" style="background:#f6f7f9"></span>浅托盘 #f6f7f9</span>
-        <span class="sw"><span class="sw-dot" style="background:#2563eb"></span>主蓝 #2563eb</span>
-        <span class="sw"><span class="sw-dot" style="background:#7c3aed"></span>对照紫 #7c3aed</span>
-        <span class="sw"><span class="sw-dot" style="background:#16a34a"></span>核对绿 #16a34a</span>
+        <span class="sw"><span class="sw-dot" style="background:#171717"></span>主墨 <span class="sw-hex">#171717</span></span>
+        <span class="sw"><span class="sw-dot" style="background:#6b7280"></span>次灰 <span class="sw-hex">#6b7280</span></span>
+        <span class="sw"><span class="sw-dot" style="background:#e5e7eb"></span>细线 <span class="sw-hex">#e5e7eb</span></span>
+        <span class="sw"><span class="sw-dot" style="background:#f6f7f9"></span>浅托盘 <span class="sw-hex">#f6f7f9</span></span>
+        <span class="sw"><span class="sw-dot" style="background:#2563eb"></span>主蓝 <span class="sw-hex">#2563eb</span></span>
+        <span class="sw"><span class="sw-dot" style="background:#7c3aed"></span>对照紫 <span class="sw-hex">#7c3aed</span></span>
+        <span class="sw"><span class="sw-dot" style="background:#16a34a"></span>核对绿 <span class="sw-hex">#16a34a</span></span>
       </div>
       <div class="pills">
         <span class="pill">零阴影</span>
         <span class="pill">1px 描边</span>
         <span class="pill">同心圆角</span>
-        <span class="pill c1">color-mix 9%–60%</span>
         <span class="pill ok">亮/暗主题兼容</span>
       </div>
-    </div>
-
-    <div class="blocks-bar">
-      <span class="blocks-label">7 个原子积木</span>
-      <span class="chip">1. Hero 眉标头</span>
-      <span class="chip">2. 双栏对照卡</span>
-      <span class="chip">3. 自适应图卡网格</span>
-      <span class="chip">4. 编号步骤流</span>
-      <span class="chip">5. 虚线键值清单</span>
-      <span class="chip">6. 灰底托盘决策区</span>
-      <span class="chip">7. 流程链与结论条</span>
     </div>
 
     <div class="card-grid">
       <!-- Sample 1 -->
       <article class="sample-card">
-        <div class="wf" aria-hidden="true">
-          <div class="wf-top">
-            <div class="wf-bar c1" style="width:28%"></div>
-            <div class="wf-bar sm" style="width:18%"></div>
+        <img class="sample-shot" src="styles/linear-clean/samples/assets/preview-compare-2col.png" alt="双栏机制对照样板预览">
+        <div class="sample-body">
+          <div class="sample-head">
+            <h3 class="sample-name">双栏机制对照 + 共性骨架</h3>
+            <span class="pill c1">compare-2col</span>
           </div>
-          <div class="wf-bar" style="width:52%"></div>
-          <div class="wf-cols">
-            <div class="wf-box t-c1">
-              <div class="wf-bar" style="width:60%"></div>
-              <div class="wf-bar sm" style="width:92%"></div>
-              <div class="wf-bar sm" style="width:84%"></div>
-              <div class="wf-bar sm" style="width:76%"></div>
-            </div>
-            <div class="wf-box t-c2">
-              <div class="wf-bar" style="width:55%"></div>
-              <div class="wf-bar sm" style="width:90%"></div>
-              <div class="wf-bar sm" style="width:82%"></div>
-              <div class="wf-bar sm" style="width:70%"></div>
-            </div>
+          <p class="sample-desc">左右两栏并列对照两套机制，各自拆成编号步骤，底部提炼共同骨架。</p>
+          <p class="sample-fit"><span class="fit-tag">适合</span><span>A vs B 方案对比、流程步骤拆解、目录配置清单</span></p>
+          <div class="sample-foot">
+            <span class="sample-file">compare-2col.html</span>
+            <a class="btn-link primary" href="styles/linear-clean/samples/compare-2col.html" target="_blank">打开样板 →</a>
           </div>
-          <div class="wf-flow">
-            <span class="wf-pill"></span>
-            <span class="wf-pill hl"></span>
-            <span class="wf-pill"></span>
-            <span class="wf-pill"></span>
-            <span class="wf-pill"></span>
-          </div>
-        </div>
-
-        <div class="sample-head">
-          <h3 class="sample-name">双栏机制对照 + 共性骨架</h3>
-          <span class="pill c1">compare-2col</span>
-        </div>
-
-        <div class="sample-kv">
-          <div class="kv"><span class="kv-k">适用场景</span><span class="kv-v">A vs B 架构/方案对比、流程步骤拆解、目录配置清单、提炼共同底层骨架</span></div>
-          <div class="kv"><span class="kv-k">核心积木</span><span class="kv-v">Hero 眉标头 · 2px 顶色条双栏卡 · 编号步骤流 · 虚线键值表 · 胶囊流程链 · 左竖线结论条 · 核对脚标</span></div>
-        </div>
-
-        <div class="sample-foot">
-          <span class="sample-file">styles/linear-clean/samples/compare-2col.html</span>
-          <a class="btn-link primary" href="styles/linear-clean/samples/compare-2col.html" target="_blank">打开样板 →</a>
         </div>
       </article>
 
       <!-- Sample 2 -->
       <article class="sample-card">
-        <div class="wf" aria-hidden="true">
-          <div class="wf-top">
-            <div class="wf-bar c1" style="width:24%"></div>
-            <div class="wf-bar sm" style="width:22%"></div>
+        <img class="sample-shot" src="styles/linear-clean/samples/assets/preview-tour-cards-decide.png" alt="2×2 图文巡览样板预览">
+        <div class="sample-body">
+          <div class="sample-head">
+            <h3 class="sample-name">2×2 图文巡览 + 灰托盘决策卡</h3>
+            <span class="pill c2">tour-cards-decide</span>
           </div>
-          <div class="wf-bar" style="width:46%"></div>
-          <div class="wf-cols">
-            <div class="wf-box">
-              <div class="wf-img"></div>
-              <div class="wf-bar" style="width:64%"></div>
-              <div class="wf-bar sm" style="width:90%"></div>
-            </div>
-            <div class="wf-box">
-              <div class="wf-img"></div>
-              <div class="wf-bar" style="width:58%"></div>
-              <div class="wf-bar sm" style="width:86%"></div>
-            </div>
+          <p class="sample-desc">上方图文卡片巡览界面，下方灰底托盘给出适用判断与起步步骤。</p>
+          <p class="sample-fit"><span class="fit-tag">适合</span><span>产品/界面巡览、案例展示、可行性判断</span></p>
+          <div class="sample-foot">
+            <span class="sample-file">tour-cards-decide.html</span>
+            <a class="btn-link primary" href="styles/linear-clean/samples/tour-cards-decide.html" target="_blank">打开样板 →</a>
           </div>
-          <div class="wf-tray">
-            <div class="wf-box">
-              <div class="wf-bar" style="width:55%"></div>
-              <div class="wf-bar sm" style="width:88%"></div>
-            </div>
-            <div class="wf-box">
-              <div class="wf-bar" style="width:62%"></div>
-              <div class="wf-bar sm" style="width:82%"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="sample-head">
-          <h3 class="sample-name">2×2 图文巡览 + 灰托盘决策卡</h3>
-          <span class="pill c2">tour-cards-decide</span>
-        </div>
-
-        <div class="sample-kv">
-          <div class="kv"><span class="kv-k">适用场景</span><span class="kv-v">软件界面巡览、多案例图文展示、适用/不适用决策判断 + 最小起步行动步骤</span></div>
-          <div class="kv"><span class="kv-k">核心积木</span><span class="kv-v">Hero 眉标头 · 自适应图卡网格 · 同心圆角深底图框 · 圆形编号图注 · 灰底托盘双栏决策区</span></div>
-        </div>
-
-        <div class="sample-foot">
-          <span class="sample-file">styles/linear-clean/samples/tour-cards-decide.html</span>
-          <a class="btn-link primary" href="styles/linear-clean/samples/tour-cards-decide.html" target="_blank">打开样板 →</a>
         </div>
       </article>
     </div>
   </section>
 
-  <!-- ==================== USAGE TIPS TRAY ==================== -->
-  <section class="tray">
-    <h2>快速上手：怎么调用 / 怎么收编新样式</h2>
-    <div class="tray-grid">
-      <div class="tray-col">
-        <h3>模式 A｜按风格生产单页 HTML</h3>
-        <ul>
-          <li><b>Orca 内联看</b>：「用 <b>Linear 清爽单页</b>（<code>nb-html-gallery</code>），在对话里画一页 XX 对照图」→ 自动走透明无外框 Inline 壳，跟随亮/暗主题。</li>
-          <li><b>独立发给别人</b>：「按 <code>linear-clean</code> 风格做一页独立 HTML 发给合作伙伴，超 4 节带左侧大纲」→ 居中 1080px 浅灰底，双击即看。</li>
-          <li><b>指定积木不抄文案</b>：可点名「用 <code>tour-cards-decide</code> 那套图卡 + 决策托盘骨架」，AI 只取积木，绝不带入旧业务文案。</li>
-        </ul>
-      </div>
-      <div class="tray-col">
-        <h3>模式 B｜收编喜欢的 HTML 进样式库</h3>
-        <ul>
-          <li><b>一句话入库</b>：丢进一个 HTML（或指着刚生成的页面）说「把这个 HTML 风格提取并收进 <code>nb-html-gallery</code>」。</li>
-          <li><b>按结构命名</b>：样本按版式命名（如 <code>pricing-split.html</code>、<code>timeline-steps.html</code>），关联图片自动归入 <code>samples/assets/</code> 防破图。</li>
-          <li><b>3 类边界清楚</b>：自包含单文件直接抽源码；外链打包页按资源反推骨架；强依赖精修图/Canvas 页只抽外围排版壳。</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
   <footer class="doc-foot">
-    <b>nb-html-gallery</b> · 真源目录 <code>~/.agents/skills/nb-html-gallery/</code> · 渐进式加载（<code>SKILL.md</code> 只存索引，运行时按需读对应 <code>STYLE.md</code> 与 <code>tokens-and-blocks.css</code>）· 更新于 2026-12-24
+    <b>nb-html-gallery</b> · 本地单页 HTML 风格库 · 更新于 2026-12-24
   </footer>
 
 </div>

@@ -1,6 +1,6 @@
 {
     "schema_version":  "1.1",
-    "generated_at":  "2026-12-24T23:31:25+08:00",
+    "generated_at":  "2026-12-25T23:31:46+08:00",
     "repo":  {
                  "owner":  "branke26",
                  "name":  "skills",
@@ -11,9 +11,9 @@
              },
     "stats":  {
                   "self_count":  19,
-                  "installed_count":  107,
+                  "installed_count":  108,
                   "featured_ext_count":  7,
-                  "total_count":  126,
+                  "total_count":  127,
                   "uncategorized_count":  0
               },
     "categories":  [
@@ -54,8 +54,8 @@
                            "name":  "AI 工具与开发运维",
                            "description":  "Skill 评估制作与同步、编码审查、Agent 协作与效率自动化",
                            "self_count":  5,
-                           "installed_count":  15,
-                           "total_count":  20
+                           "installed_count":  16,
+                           "total_count":  21
                        },
                        {
                            "id":  "business-dbskill",
@@ -173,7 +173,7 @@
                        "skill_md_url":  "https://github.com/branke26/skills/blob/main/skills/nb-html-gallery/SKILL.md",
                        "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-html-gallery/SKILL.md",
                        "install_cmd":  "npx skills add branke26/skills --skill nb-html-gallery",
-                       "file_count":  10,
+                       "file_count":  12,
                        "updated_at":  "2026-12-24"
                    },
                    {
@@ -226,7 +226,7 @@
                        "category":  "knowledge-docs",
                        "category_name":  "知识库与素材采集",
                        "tagline":  "记录对话中值得保留的问题、判断或表达，按库根授权纯追加写入 Obsidian 并回显位置",
-                       "summary":  "轻量捕获可独立复用的问题、判断或表达。用户说记一下、保存这个想法或这句话，或与 Binder 的直接讨论中出现可独立复用的片段时使用；按库根授权纯追加并回显。聊出来的片段用本 Skill；带链接、文件或音视频的外部素材用 nb-obsidian-save。普通问答、临时求助、整场讨论、成套方案和逐字稿不适用。",
+                       "summary":  "在主人直接讨论、明确交办或指定留存时，捕获值得长期保留的问题、澄清和洞见，或按用途追加随记、表达素材。完整讨论由 Binder 处理，成篇后可再独立判断是否留下入口。精准命名交 nb-precise-naming，外部材料交 nb-obsidian-save。",
                        "tags":  [
                                     "Obsidian",
                                     "认知捕获",
@@ -239,7 +239,7 @@
                        "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-obsidian-capture/SKILL.md",
                        "install_cmd":  "npx skills add branke26/skills --skill nb-obsidian-capture",
                        "file_count":  1,
-                       "updated_at":  "2026-12-24"
+                       "updated_at":  "2026-12-25"
                    },
                    {
                        "name":  "nb-obsidian-save",
@@ -283,7 +283,7 @@
                        "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-obsidian-tender/SKILL.md",
                        "install_cmd":  "npx skills add branke26/skills --skill nb-obsidian-tender",
                        "file_count":  3,
-                       "updated_at":  "2026-12-24"
+                       "updated_at":  "2026-12-25"
                    },
                    {
                        "name":  "nb-outline-distiller",
@@ -304,7 +304,7 @@
                        "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-outline-distiller/SKILL.md",
                        "install_cmd":  "npx skills add branke26/skills --skill nb-outline-distiller",
                        "file_count":  1,
-                       "updated_at":  "2026-12-23"
+                       "updated_at":  "2026-12-25"
                    },
                    {
                        "name":  "nb-precise-naming",
@@ -313,7 +313,7 @@
                        "category":  "thinking-content",
                        "category_name":  "思维分析与内容创作",
                        "tagline":  "反查精准命名：找出能用更准术语、概念重定义或自造精准词表达的地方，每处给 1 个最准的说法",
-                       "summary":  "反查精准命名。检查用户自己写的对话、提示词、文件或笔记，找出用大白话或绕弯子描述、可以给出更准说法的地方——领域里公认的术语，也包括概念重定义、对比锚词、自造精准词（如 AI 把模糊想法定成「横向创造 / 纵向拓写」）——每处给 1 个最准的说法并附解释，可选存入 Obsidian。用户问“这个专业上叫什么”“看看哪里命名能更准”“帮我找精准说法”，或在任意领域（AIGC、计算机、写作、生活）用一长串话描述一个还没叫出名字的事物时使用。不解释 AI 抛出的生词，不拆解被滥用的模糊概念，不润色整篇文案。",
+                       "summary":  "反查精准命名。在用户明确需要准确叫法，或用一段话描述尚未叫出名字的事物时，查找领域术语、对比锚词和自造精准词。仅在明确调整词义边界时考虑概念重定义。每处给一个最准的说法和解释，存词须明确授权。",
                        "tags":  [
                                     "命名",
                                     "术语",
@@ -326,7 +326,7 @@
                        "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-precise-naming/SKILL.md",
                        "install_cmd":  "npx skills add branke26/skills --skill nb-precise-naming",
                        "file_count":  3,
-                       "updated_at":  "2026-12-24"
+                       "updated_at":  "2026-12-25"
                    },
                    {
                        "name":  "nb-skill-fit",
@@ -2311,6 +2311,27 @@
                        "source_label":  "",
                        "source_note":  "",
                        "github_url":  "https://github.com/othmanadi/planning-with-files",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "prd",
+                       "dir":  "prd",
+                       "type":  "installed",
+                       "category":  "ai-dev-ops",
+                       "category_name":  "AI 工具与开发运维",
+                       "tagline":  "按功能描述生成结构化 PRD：先问 3–5 个关键澄清问题，再输出需求文档并保存到 tasks/prd-*.md",
+                       "tags":  [
+                                    "PRD",
+                                    "产品需求",
+                                    "文档生成"
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "source_label":  "",
+                       "source_note":  "本机安装的第三方 Skill（暂无公开来源链接）",
+                       "github_url":  "",
                        "install_cmd":  ""
                    },
                    {
