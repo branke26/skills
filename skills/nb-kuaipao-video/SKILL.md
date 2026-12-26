@@ -1,6 +1,6 @@
 ---
 name: nb-kuaipao-video
-description: 把本地图片变成一条视频：用快跑（kuaipao.pro）的 seedance 2.5，脚本负责提交任务、轮询、下载 mp4。参数由你判断后直接定，不逼用户填表。用户说「用这张图生成视频」「让这张图动起来」「做个 5 秒视频」「seedance 生成一条」「图生视频」「这段视频帮我重做一下动作」时使用，即使没提快跑、没提 seedance 也要主动用。
+description: 把本地图片变成一条视频：用快跑（kuaipao.pro）的 seedance，脚本负责提交任务、轮询、下载 mp4，也能实时查快跑各视频模型的价格、估算一条多少钱（price 子命令，不花钱）。参数由你判断后直接定，不逼用户填表。用户说「用这张图生成视频」「让这张图动起来」「做个 5 秒视频」「seedance 生成一条」「图生视频」「这段视频帮我重做一下动作」「kuaipao/快跑 30 秒视频多少钱」「muse/seedance 一次多少钱」时使用，即使没提快跑、没提 seedance 也要主动用。
 ---
 
 # nb-kuaipao-video
@@ -23,23 +23,28 @@ description: 把本地图片变成一条视频：用快跑（kuaipao.pro）的 s
 python scripts/kpv.py models
 ```
 
-返回每个视频模型的 `supported_parameters`。`seedance-2.5-按次` 已核实：图片字段 `reference_images`（数组，最多 30 张）、时长 4–30 秒、仅 720p、画幅 16:9 / 9:16 / 1:1 / 4:3 / 3:4。
+返回每个视频模型的 `supported_parameters`。`seedance-2.5-按次` / `seedance-2.6-按次` 已核实：图片字段 `reference_images`（数组，最多 30 张）、参考视频 `reference_videos` 最多 10 段、时长 4–30 秒、仅 720p、画幅 16:9 / 9:16 / 1:1 / 4:3 / 3:4。
 
 ### 第 2 步：定参数
 
 | 参数 | 怎么定 | 默认 |
 |---|---|---|
-| `--seconds` | 看动作幅度：微动/呼吸感 4–5 秒；一个完整动作 5–8 秒；镜头运动+叙事 8–15 秒。**超过 5 秒先说明加价** | 5 |
+| `--seconds` | 看动作幅度：微动/呼吸感 4–5 秒；一个完整动作 5–8 秒；镜头运动+叙事 8–15 秒。**按次模型 4–30 秒同价**；按秒计费模型才随时长涨 | 5 |
 | `--ratio` | 竖屏内容/人像特写 `9:16`；横版/网页/风景 `16:9`；头像/商品 `1:1` | `16:9` |
 | `--resolution` | 这个模型只有 `720p`，别写 1080p | `720p` |
-| `--model` | 默认 `seedance-2.5-按次`（¥3.34/次，一条一结）；要更便宜试 `doubao-seedance-2.0-mini` | `seedance-2.5-按次` |
+| `--model` | 默认 `seedance-2.5-按次`（按次计费，一条一结）；新款 `seedance-2.6-按次`；想比价或换模型先跑 `price` 看实时价 | `seedance-2.5-按次` |
 | `-i` | 用户给的本地图；多张就重复 `-i`，最多 30 张 | 无 |
 
 ### 第 3 步：确认，然后跑
 
-**先发一句确认，收到「跑 / 可以 / 好」再执行：**
+**先查实时价，再发一句确认，收到「跑 / 可以 / 好」再执行：**
 
-> 将用 `seedance-2.5-按次` 生成 1 条 5 秒 16:9 视频，预计 ¥3.34，确认?
+```bash
+python scripts/kpv.py price seedance-2.5-按次 --seconds 5 --ratio 16:9
+# 带参考视频输入就加 --video-input（可加 --ref-seconds 30）；只看钱、不提交、不花钱
+```
+
+> 将用 `seedance-2.5-按次` 生成 1 条 5 秒 16:9 视频，预计 ¥（price 输出里的金额），确认?
 
 用户没有明确答应之前，不要提交。改参数重跑，也要重新确认——上一轮的确认不能顺延到这一轮。
 
@@ -71,8 +76,14 @@ python scripts/kpv.py setkey sk-xxx
 
 ## 钱的事
 
-- 每条都是真花钱，按次计费，提交即预扣（预扣额度高于标价，结算退差额）。
-- 默认 1 条 5 秒 720p，约 ¥3.34。**每一条都要确认，包括默认参数的第一条。** 确认时说清：模型、条数、秒数、画幅、预计金额。用户明确答应才跑；没回、回得含糊、或者只是继续讨论参数，都不算答应。
+- 每条都是真花钱，提交即预扣（预扣额度高于标价，结算退差额）。
+- **价格会变，一律现查，不许凭记忆报价**：每次发确认前先跑
+  `python scripts/kpv.py price <模型> --seconds <秒数> [--video-input] [--ref-seconds <参考视频秒数>] [--resolution 720p]`
+  它从快跑公开接口 `GET {BASE}/api/pricing` 拉每个模型的 `billing_expr` 现算，输出「预计: ¥x.xx / 次」、命中的档位，有坑还会提醒（时长超上限、视频输入未标注等）。
+  不带模型名就按当前参数把所有视频模型列成一张比价表；加 `--json` 出结构化结果。price 不花钱、不需要 key。
+- 按次模型（表达式里是固定「按次」价）：4–30 秒一口价，几秒、带不带参考图/参考视频都同价；`price` 列表里会标「固定按次」。
+- 按秒计费的模型（官转/特价/万相/HappyWan 等）带视频输入贵很多：Seedance 的「含视频输入」按「输出秒数 + 30 秒」计费，万相/HappyWan 按「参考视频时长 + 生成时长」；`price --video-input` 会直接算出来。
+- **每一条都要确认，包括默认参数的第一条。** 确认时写清：模型、条数、秒数、画幅、预计金额（用 price 刚查到的数）。用户明确答应才跑；没回、回得含糊、或者只是继续讨论参数，都不算答应。
 - 批量（比如一次 5 条）要单独确认总价，不要用一条的价格糊过去。
 - 余额不足会返回 403 `预扣费额度失败`，不是代码问题，直接让用户充值。
 
@@ -99,7 +110,10 @@ python scripts/kpv.py setkey sk-xxx
 
 ```bash
 python scripts/kpv.py setkey sk-xxx        # 存令牌
-python scripts/kpv.py models               # 模型能力表
+python scripts/kpv.py models               # 模型能力表（要 key）
+python scripts/kpv.py price                # 实时价：视频模型比价表（不要 key、不花钱）
+python scripts/kpv.py price <模型> -s 30 --video-input   # 单个模型报价，30 秒、含视频输入
+python scripts/kpv.py price <模型> -s 30 --video-input --json
 python scripts/kpv.py gen -i a.png -p "..." -o out.mp4
 python scripts/kpv.py gen ... --dry-run    # 只看请求体，不花钱
 python scripts/kpv.py gen ... --no-wait    # 只提交

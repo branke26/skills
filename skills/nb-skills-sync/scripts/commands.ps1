@@ -1,4 +1,4 @@
-param(
+﻿param(
     [Parameter(Mandatory = $true)]
     [ValidateSet('status', 'sync')]
     [string]$Action,
@@ -33,7 +33,9 @@ function Get-TargetDir([string]$t) {
             return Join-Path $base 'prompts'
         }
         'antigravity' {
-            return Join-Path $env:USERPROFILE '.gemini\config\global_workflows'
+            # agy 1.6+ 不再把 global_workflows 当斜杠命令（legacy workflows 已废弃），
+            # 改为把每个命令渲染成一个全局 Skill：~/.gemini/config/skills/<name>/SKILL.md
+            return Join-Path $env:USERPROFILE '.gemini\config\skills'
         }
     }
     throw "Unknown target: $t"
@@ -61,7 +63,16 @@ function Read-Command([string]$Path) {
     return @{ Fields = $fields; Body = $body }
 }
 
-function Render-Command($cmd, [string]$t) {
+function Get-ArgumentsFallback([string]$body) {
+    # Antigravity skills 不做 $ARGUMENTS 替换（官方迁移指引要求把占位符改写成一句说明），
+    # 用户随 /命令 输入的文本会附在 Skill 指令之后。
+    if ($body -match '[\u4e00-\u9fff]') {
+        return '（用户随这条命令一起发来的内容；如果用户没有附上，先问我）'
+    }
+    return '(what the user typed together with this command; if they gave none, ask them first)'
+}
+
+function Render-Command($cmd, [string]$t, [string]$name) {
     $lines = New-Object System.Collections.Generic.List[string]
     $lines.Add('---')
     $fields = $cmd.Fields
@@ -76,6 +87,8 @@ function Render-Command($cmd, [string]$t) {
             }
         }
         'antigravity' {
+            # Skill frontmatter 必须有 name（与目录名一致）和非空 description
+            $lines.Add(('name: {0}' -f $name))
             if ($fields.Contains('description')) { $lines.Add(('description: {0}' -f $fields['description'])) }
         }
     }
@@ -83,6 +96,9 @@ function Render-Command($cmd, [string]$t) {
     $body = $cmd.Body
     if ($body.StartsWith("`n")) { $body = $body.Substring(1) }
     $body = $body.TrimEnd("`n")
+    if ($t -eq 'antigravity') {
+        $body = $body.Replace('$ARGUMENTS', (Get-ArgumentsFallback $body))
+    }
     return ($lines -join "`n") + "`n`n" + $body + "`n"
 }
 
@@ -124,8 +140,14 @@ foreach ($file in $files) {
             continue
         }
         $dir = Get-TargetDir $t
-        $dest = Join-Path $dir ($name + '.md')
-        $rendered = Normalize-Text (Render-Command $cmd $t)
+        if ($t -eq 'antigravity') {
+            $destDir = Join-Path $dir $name
+            $dest = Join-Path $destDir 'SKILL.md'
+        } else {
+            $destDir = $dir
+            $dest = Join-Path $dir ($name + '.md')
+        }
+        $rendered = Normalize-Text (Render-Command $cmd $t $name)
         $exists = Test-Path $dest
         if (-not $exists) { $state = 'missing' }
         else {
@@ -140,7 +162,7 @@ foreach ($file in $files) {
                 Write-Output ("[ok]      {0} -> {1}" -f $name, $t)
                 $counts.ok++
             } else {
-                if (-not (Test-Path $dir)) { New-Item -ItemType Directory -Force -Path $dir | Out-Null }
+                if (-not (Test-Path $destDir)) { New-Item -ItemType Directory -Force -Path $destDir | Out-Null }
                 [IO.File]::WriteAllText($dest, $rendered, $Utf8NoBom)
                 if ($state -eq 'missing') { $label = 'new' } else { $label = 'update' }
                 Write-Output ("[{0,-7}] {1} -> {2}  ({3})" -f $label, $name, $t, $dest)
@@ -152,6 +174,9 @@ foreach ($file in $files) {
 
 if (-not $Name) {
     foreach ($t in $Target) {
+        # Antigravity 的命令以 Skill 形式落在 ~/.gemini/config/skills/<name>/SKILL.md，
+        # 该目录同时住着所有全局技能，没法按命令名判 extra，跳过。
+        if ($t -eq 'antigravity') { continue }
         $dir = Get-TargetDir $t
         if (Test-Path $dir) {
             foreach ($f in @(Get-ChildItem -Path $dir -Filter '*.md' -File)) {

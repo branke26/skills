@@ -6,6 +6,8 @@
 from __future__ import annotations
 
 import dataclasses
+import os
+import time
 from typing import Any
 
 
@@ -33,6 +35,12 @@ class Task:
     video_urls: list[str] = dataclasses.field(default_factory=list)
     poll_interval: float | None = None
     settled: bool = False
+    node_id: str = ""
+    project_id: str = ""
+    web_url: str = ""
+    max_credits: int | None = None
+    available_credits: int | None = None
+    approval: dict[str, Any] = dataclasses.field(default_factory=dict)
 
     @property
     def done(self) -> bool:
@@ -41,6 +49,10 @@ class Task:
     @property
     def failed(self) -> bool:
         return self.state in ("FAILURE", "REVOKED", "EXPIRED")
+
+    @property
+    def needs_approval(self) -> bool:
+        return self.state == "NEED_APPROVAL"
 
 
 class Provider:
@@ -74,8 +86,32 @@ class Provider:
 
     # ---- 主流程 ---------------------------------------------------------
     def upload(self, local_path: str) -> str:
-        """把本地文件换成平台可取用的公网 URL。"""
+        """把本地文件换成平台可取用的标识（公网 URL 或平台资源引用）。"""
         raise NotImplementedError
+
+    def resolve_refs(self, refs: list[str]) -> list[str]:
+        """把本地路径或远程 URL 转换为平台可接受的参考图引用列表。"""
+        out: list[str] = []
+        for ref in refs:
+            if ref.lower().startswith(("http://", "https://")):
+                out.append(ref)
+            else:
+                out.append(self.upload(ref))
+        return out
+
+    def quote(self, params: dict[str, Any]) -> dict[str, Any]:
+        """生成前报价（0 扣费）。不支持的平台抛出 ProviderError。"""
+        raise ProviderError(f"平台 '{self.name}' 不支持生成前报价接口")
+
+    def run_quoted(
+        self,
+        node_id: str,
+        *,
+        credit_ceiling: int | None = None,
+        project_id: str = "",
+    ) -> Task:
+        """续跑已报价草稿节点。不支持的平台抛出 ProviderError。"""
+        raise ProviderError(f"平台 '{self.name}' 不支持续跑已报价节点")
 
     def submit(self, params: dict[str, Any]) -> Task:
         """提交一次生成，返回带 task_id 的 Task。"""
@@ -85,10 +121,51 @@ class Provider:
         """查询一次任务状态。"""
         raise NotImplementedError
 
+    def wait(
+        self,
+        task: Task,
+        *,
+        timeout: float = 600.0,
+        interval: float = 5.0,
+        log_fn=None,
+    ) -> Task:
+        """等待任务到达终态。默认走轮询 fetch，子类可覆盖为原生阻塞等待。"""
+        deadline = time.time() + timeout
+        last_state = None
+        while True:
+            current = self.fetch(task.task_id)
+            if current.state != last_state:
+                if log_fn:
+                    log_fn(f"任务状态：{current.state}")
+                last_state = current.state
+            if current.done or current.failed:
+                return current
+            if time.time() > deadline:
+                return Task(
+                    task_id=current.task_id,
+                    state="TIMEOUT",
+                    detail=f"轮询超过 {timeout:.0f}s 仍未完成；未自动重提，可用 task 子命令继续查",
+                    node_id=task.node_id,
+                    project_id=task.project_id,
+                    web_url=task.web_url,
+                )
+            time.sleep(current.poll_interval or interval)
+
     def settle(self, task_id: str) -> dict[str, Any]:
-        """任务成功后结算（平台要求），返回结算结果。"""
-        raise NotImplementedError
+        """任务成功后结算（平台不需要时默认空操作）。"""
+        return {}
 
     def download(self, url: str) -> bytes:
         """下载产物字节流。"""
         raise NotImplementedError
+
+    def download_to(self, item: str, dst_path: str) -> str:
+        """原子下载单个产物到本地路径，返回最终文件路径。"""
+        blob = self.download(item)
+        target = os.path.abspath(dst_path)
+        os.makedirs(os.path.dirname(target), exist_ok=True)
+        tmp = target + ".downloading"
+        with open(tmp, "wb") as fh:
+            fh.write(blob)
+        os.replace(tmp, target)
+        return target

@@ -4,10 +4,12 @@ from __future__ import annotations
 from typing import Any
 
 from .base import Provider, ProviderError, Task
+from .jimeng import JimengProvider
 from .xianchou import XianchouProvider
 
 REGISTRY: dict[str, type[Provider]] = {
     "xianchou": XianchouProvider,
+    "jimeng": JimengProvider,
 }
 
 __all__ = ["REGISTRY", "Provider", "ProviderError", "Task", "get_provider"]

@@ -7,3 +7,4 @@ nbgen-out/
 __pycache__/
 *.pyc
 .upload-cache.json
+.jimeng_canvas.json

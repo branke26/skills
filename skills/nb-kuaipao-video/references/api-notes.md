@@ -63,21 +63,19 @@
 | `aspect_ratio` | supported：`16:9` `9:16` `1:1` `4:3` `3:4` |
 | `input_reference` / `last_frame` / `seed` / `draft` | unknown |
 
-### 模型名（`/v1/models` 实测，22 个）
+### 模型名（`/v1/models` 实测）
 
-视频相关：
+视频相关（2026-12-26 价格表里「视频」分组的模型）：
 
 ```
-seedance-2.5-按次        ← 一条一次计价，¥3.34/次
-doubao-seedance-2.5
-doubao-seedance-2.5-官转
-doubao-seedance-2.5-flash-官转
-doubao-seedance-2.5-特价
-seedance-2.0-按次
-doubao-seedance-2.0
-doubao-seedance-2.0-fast
-doubao-seedance-2.0-mini
-（另有对应的 -官转 / -特价 后缀）
+seedance-2.5-按次        ← 按次（固定一口价）
+seedance-2.6-按次        ← 按次（固定一口价，4–30 秒 720P）
+seedance-2.0-按次        ← 按次（固定一口价，仅 4–15 秒）
+doubao-seedance-2.5 / -官转 / -特价 / -flash-官转
+doubao-seedance-2.6-官转 / -flash-官转
+doubao-seedance-2.0 / -fast / -mini / -官转 / -特价
+wan3.0-video / wan3.0-video-prime / happywan / happywan-prime / MAGI-2-am / minimax-h3 / muse-video / grok-imagine-video-1.5-preview
+（以 GET /api/pricing 里 enable_groups 含「视频」的条目为准）
 ```
 
 同代里 `-官转` 走官方渠道、`-特价` 更便宜、`按次` 按条计费。别互相替换，价格和稳定性差很多。
@@ -85,8 +83,18 @@ doubao-seedance-2.0-mini
 ## 计费
 
 - 提交即预扣，失败/超时自动退费。
-- 实测 5 秒 720p 预扣 **$8.35**，而标价是 **¥3.34/次** —— 预扣远高于标价，按最坏情况估，结算退差额。
-- 余额不足时返回：
+- **价格常变，别写死**：要报价就跑 `python scripts/kpv.py price [模型] -s <秒数> [--video-input] [--ref-seconds N] [--resolution 720p]`。它拉 `GET {BASE}/api/pricing`（公开、无需 key）里对应模型的 `billing_expr` 现算，再拉 `/api/status` 拿换算系数；`--json` 出结构化结果。
+- 换算规则（对照 new-api 的 `pkg/billingexpr` 源码 + 2026-12-26 站内公告核对）：
+  - `billing_expr` 是 expr-lang 表达式，`tier(名称, 金额)` 记录命中档位并返回金额。
+  - 表达式引用 token 变量（`c` / `p` / `cr` …）→ 按 token 计费：`usd = 表达式结果 / 1_000_000`；否则（按次 / 按秒 / 任务类）→ `usd = 表达式结果`。
+  - 人民币 = `usd × 分组倍率 × 充值折扣`。分组倍率取 `/api/status` 的 `group_ratio[分组]`（视频分组 2.5），充值折扣取 `group_ratio_discount`（0.4）；视频分组 2.5 × 0.4 = 1，所以表达式里的数字就是元。其它分组（如 claude_code 6、krio_claude 0.75）要乘各自的倍率。
+- 表达式里见过的几种计费形状（结构比数字稳定，数字以现查为准）：
+  - 按次：`tier("按次", 常量)` —— 跟秒数、参考素材都无关，固定一口价。
+  - Seedance 按 token：`(输出秒数(夹在 4–30) + 含视频输入时再加 30) × 每秒 token 数(480P 10200 / 720P 22000 / 1080P 49500 / 4K 197000) × 元/百万 token`；「含视频输入」档单价低但要多算 30 秒。`-特价` 是 `max(输出秒数, 参考视频秒数) × 每秒单价`，没有 +30。
+  - 万相 3.0 / HappyWan 系列：`(输出秒数 [+ 参考视频秒数 或 0.6×参考视频秒数]) × 每秒单价`；万相 3.0 的表达式只读 `seconds`，但说明写「计费时长 = 参考视频时长 + 生成视频时长」，`kpv.py price --video-input` 遇到这种会提醒并按合计时长再给一个粗估。
+  - `muse-video` / `MAGI-2-am` 等：`输出秒数(夹在上下限内) × 每秒单价`，计费式里没有视频输入项。
+- 之前实测：5 秒 720p 预扣 **$8.35**，当时标价是 **¥3.34/次**（预扣 = 标价 × 分组倍率 2.5）—— 预扣高于标价，结算退差额。预扣金额和标价都会变，这里只说明「预扣 = 标价 × 倍率」这个关系。
+- 余额不足时返回（示例）：
 
 ```json
 {"error":{"message":"预扣费额度失败, 用户剩余额度: $6.600000, 需要预扣费额度: $8.350000",

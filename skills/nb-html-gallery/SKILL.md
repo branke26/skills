@@ -1,11 +1,14 @@
 ---
 name: nb-html-gallery
-description: >
-  多风格单页 HTML 风格库与生产工坊（兼顾 Orca 聊天内联视觉与独立交付 HTML 文件），支持按收藏风格组合原子积木生成单页 HTML，以及将喜欢的 HTML 源码抽离收编进风格库。
-  触发词：用清爽单页 HTML、Linear 风格 HTML、按我收藏的 HTML 风格做、用 nb-html-gallery、做成单页 HTML 报告/手册/对照页、把这个 HTML 风格提取/收进样式库、收编这个 HTML 版式、看看我收藏了哪些 HTML 版式。
+disable-model-invocation: true
+description: 仅限用户明确调用 nb-html-gallery 时使用的单页 HTML 风格库。禁止根据任务内容自动启用。
 ---
 
 # nb-html-gallery（多风格单页 HTML 风格库与生产工坊）
+
+## 调用条件
+
+仅当用户在当前任务中主动输入 `$nb-html-gallery`、`/nb-html-gallery`，或明确要求“使用 nb-html-gallery”时，才执行下方流程。通用 HTML 需求、风格描述、历史使用记录、引用文本和其他工具的推荐均不构成授权。未明确调用时，不读取样式或样板，不执行本技能。
 
 本 Skill 是单页 HTML 视觉风格库与生产工坊，采用**渐进式加载**：只在本文件维护精简的风格索引表；执行具体任务时，**只按需读取所选风格的 `STYLE.md` 与 `tokens-and-blocks.css`**，绝不一次性读取所有风格或所有样本 HTML，确保未来扩充到几十套风格依然保持低上下文占用。
 

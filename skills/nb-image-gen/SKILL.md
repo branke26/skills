@@ -1,6 +1,6 @@
 ---
 name: nb-image-gen
-description: 把「我要一张图」直接跑到成品图。用户只给意图（要什么）和素材（有的话），skill 自己查平台要求、自己定比例/分辨率/张数/模型/通道，上传参考图 → 提交 → 轮询 → 结算 → 下载 → 在对话里直接显示。当前接入献丑（Xianchou）平台，v1 只做图片（文生图 + 参考图生图）。当用户说「生成一张图」「帮我画」「做几张图」「把这张图改成…」「用这个参考图生成」时使用。
+description: 把「我要一张图」直接跑到成品图。用户只给意图（要什么）和素材（有的话），skill 自己查平台要求、自己定比例/分辨率/张数/模型/通道，上传参考图 → 提交 → 等待 → 下载 → 在对话里直接显示。默认走献丑（xianchou），支持 `--platform jimeng` 切换即梦官方 CLI（含生成前 `--quote` 0 扣费精准报价），只做图片（文生图 + 参考图生图）。当用户说「生成一张图」「帮我画」「做几张图」「把这张图改成…」「用这个参考图生成」「用即梦生成一张图」时使用。
 ---
 
 # nb-image-gen
@@ -127,17 +127,52 @@ python scripts/nbgen.py models --brief   # 看每个模型的 channels
 
 ---
 
+## 平台怎么选（默认献丑，可选即梦）
+
+| 平台 (`--platform`) | 默认状态 | 底层通道 | 什么时候选 |
+|---|---|---|---|
+| `xianchou` | **默认** | 献丑 HTTP API | 未指定平台时的默认通道；或需要 GPT-Image / Nano Banana / Midjourney / Ideogram / Recraft |
+| `jimeng` | 按需切换 | 本机 `dreamina-canvas` 官方 CLI | 用户明确要求走即梦、想消耗即梦会员积分、或要用即梦内 Seedream 5.0 Pro / 5.5 / 图片模型 2.6 Pro / N-3.0 |
+
+**与 `dreamina-canvas-cli` 的分工**：单张/多张普通出图、需要统一落盘命名或在献丑与即梦间切通道，用 `nb-image-gen`；涉及无限画布多节点编排、主体（Element）一致性、视频/配音/3D/时间轴，交回 `dreamina-canvas-cli`。
+
+### 走即梦（`--platform jimeng`）的生成前报价规则
+
+**核心约定：生成前先让用户知道本次最多消耗多少积分。**
+
+```bash
+# 1) 查即梦模型（可选）
+python scripts/nbgen.py --platform jimeng models --brief
+
+# 2) 生成前精准报价（0 扣费，保存草稿并返回 max_credits、当前余额与 node_id）
+python scripts/nbgen.py --platform jimeng generate \
+  --prompt "提示词" --ref "C:\path\参考图.jpg" \
+  --model seedream_5.0_pro --ratio 9:16 --resolution 2K --quote
+
+# 3) 用户确认消耗后，复用原 node_id 续跑（不重复创建节点，且受 --credit-ceiling 保护）
+python scripts/nbgen.py --platform jimeng generate \
+  --node-id "<报价返回的 node_id>" --credit-ceiling <报价积分> \
+  --outdir "C:\path\交付目录" --name 封面
+```
+
+- 即梦通道默认自动使用独立专用画布（`nb-image-gen 出图库`），**不加 `--use`**，不会影响用户当前绑定的其他业务画布；也可通过 `--canvas <project_id>` 临时指定。
+- 比例同时兼容 `9-16` 与 `9:16`，适配器内部自动转换；无参考图走 `t2i`，带 `--ref` 自动上传并切 `i2i`。
+- 若遇到退出码 `10`（服务端要求积分确认）：草稿已保存且未扣费，向用户报出 `max_credits` 和当前余额，获批后传 `--node-id` + `--credit-ceiling` 续跑。
+- 若遇到退出码 `11`（登录过期）：立即停止，提示运行 `dreamina-canvas auth login` 扫码续期。
+
+---
+
 ## 命令速查
 
 ```bash
-python scripts/nbgen.py describe           # 平台能力与必填项
-python scripts/nbgen.py models [--brief]   # 模型与默认值
-python scripts/nbgen.py upload <文件>       # 单传一个素材，拿公网 URL
-python scripts/nbgen.py generate --prompt "..." [选项]
-python scripts/nbgen.py task <task_id>     # 查任务（超时或 --no-wait 后用）
+python scripts/nbgen.py [--platform xianchou|jimeng] describe           # 平台能力与必填项
+python scripts/nbgen.py [--platform xianchou|jimeng] models [--brief]   # 模型与默认值
+python scripts/nbgen.py [--platform xianchou|jimeng] upload <文件>       # 单传一个素材
+python scripts/nbgen.py [--platform xianchou|jimeng] generate --prompt "..." [选项]
+python scripts/nbgen.py [--platform xianchou|jimeng] task <task_id>     # 查任务（超时或 --no-wait 后用）
 ```
 
-`generate` 的选项：`--prompt`（必填）、`--ref`（可重复）、`--ratio`、`--resolution`、`--format`、`--number`、`--model-provider`、`--model`、`--channel`、`--outdir`、`--name`、`--dry-run`、`--no-wait`、`--force`。
+`generate` 的选项：`--prompt`、`--ref`（可重复）、`--ratio`、`--resolution`、`--format`、`--number`、`--model-provider`、`--model`、`--channel`、`--outdir`、`--name`、`--canvas`（即梦）、`--quote`（即梦先查积分）、`--node-id`（即梦续跑已报价节点）、`--credit-ceiling`（即梦积分上限）、`--dry-run`、`--no-wait`、`--force`。
 
 **多张同批**：`--number 3` 一次提交，比分三次便宜也更快。
 
@@ -167,11 +202,13 @@ python scripts/nbgen.py task <task_id>     # 查任务（超时或 --no-wait 后
 
 ---
 
-## 加新平台（以后接即梦 / 自有 API）
+## 扩展新平台
 
-1. 在 `scripts/providers/` 下新建 `你的平台.py`，继承 `base.Provider`，实现：`describe` / `list_models` / `default_params` / `upload` / `submit` / `fetch` / `settle` / `download`。
+已内置 `xianchou`（献丑）与 `jimeng`（即梦官方 CLI）。如需继续接入其他平台：
+
+1. 在 `scripts/providers/` 下新建 `<平台>.py`，继承 `base.Provider`，实现核心接口。
 2. 在 `scripts/providers/__init__.py` 的 `REGISTRY` 挂一行。
-3. 在 `config.yaml` 的 `providers:` 下加该平台的 `api_url` / 凭据 / `project_id`。
+3. 在 `config.yaml` 的 `providers:` 下加该平台配置。
 4. 上层 `nbgen.py` 不用改。
 
 每个平台的必填字段不一样，写在适配器的 `required_fields` 里——`describe` 会把它打出来，agent 据此决定要自己想清楚哪几项。

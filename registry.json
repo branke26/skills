@@ -1,6 +1,6 @@
 {
     "schema_version":  "1.1",
-    "generated_at":  "2026-12-25T23:31:46+08:00",
+    "generated_at":  "2026-12-26T19:47:55+08:00",
     "repo":  {
                  "owner":  "branke26",
                  "name":  "skills",
@@ -161,7 +161,7 @@
                        "category":  "frontend-design",
                        "category_name":  "前端与视觉设计",
                        "tagline":  "多风格单页 HTML 风格库与生产工坊：按收藏风格组合积木生成单页 HTML，或把喜欢的 HTML 抽离收编进风格库",
-                       "summary":  "多风格单页 HTML 风格库与生产工坊（兼顾 Orca 聊天内联视觉与独立交付 HTML 文件），支持按收藏风格组合原子积木生成单页 HTML，以及将喜欢的 HTML 源码抽离收编进风格库。 触发词：用清爽单页 HTML、Linear 风格 HTML、按我收藏的 HTML 风格做、用 nb-html-gallery、做成单页 HTML 报告/手册/对照页、把这个 HTML 风格提取/收进样式库、收编这个 HTML 版式、看看我收藏了哪些 HTML 版式。",
+                       "summary":  "仅限用户明确调用 nb-html-gallery 时使用的单页 HTML 风格库。禁止根据任务内容自动启用。",
                        "tags":  [
                                     "单页 HTML",
                                     "风格库",
@@ -173,8 +173,8 @@
                        "skill_md_url":  "https://github.com/branke26/skills/blob/main/skills/nb-html-gallery/SKILL.md",
                        "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-html-gallery/SKILL.md",
                        "install_cmd":  "npx skills add branke26/skills --skill nb-html-gallery",
-                       "file_count":  12,
-                       "updated_at":  "2026-12-24"
+                       "file_count":  13,
+                       "updated_at":  "2026-12-26"
                    },
                    {
                        "name":  "nb-image-gen",
@@ -183,7 +183,7 @@
                        "category":  "aigc-media",
                        "category_name":  "AIGC 视觉与视频创作",
                        "tagline":  "一句话直出成品图：自动定比例/模型、上传参考图、提交轮询并下载展示（献丑平台）",
-                       "summary":  "把「我要一张图」直接跑到成品图。用户只给意图（要什么）和素材（有的话），skill 自己查平台要求、自己定比例/分辨率/张数/模型/通道，上传参考图 → 提交 → 轮询 → 结算 → 下载 → 在对话里直接显示。当前接入献丑（Xianchou）平台，v1 只做图片（文生图 + 参考图生图）。当用户说「生成一张图」「帮我画」「做几张图」「把这张图改成…」「用这个参考图生成」时使用。",
+                       "summary":  "把「我要一张图」直接跑到成品图。用户只给意图（要什么）和素材（有的话），skill 自己查平台要求、自己定比例/分辨率/张数/模型/通道，上传参考图 → 提交 → 等待 → 下载 → 在对话里直接显示。默认走献丑（xianchou），支持 `--platform jimeng` 切换即梦官方 CLI（含生成前 `--quote` 0 扣费精准报价），只做图片（文生图 + 参考图生图）。当用户说「生成一张图」「帮我画」「做几张图」「把这张图改成…」「用这个参考图生成」「用即梦生成一张图」时使用。",
                        "tags":  [
                                     "文生图",
                                     "图生图",
@@ -195,8 +195,8 @@
                        "skill_md_url":  "https://github.com/branke26/skills/blob/main/skills/nb-image-gen/SKILL.md",
                        "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-image-gen/SKILL.md",
                        "install_cmd":  "npx skills add branke26/skills --skill nb-image-gen",
-                       "file_count":  7,
-                       "updated_at":  "2026-12-03"
+                       "file_count":  9,
+                       "updated_at":  "2026-12-26"
                    },
                    {
                        "name":  "nb-kuaipao-video",
@@ -205,7 +205,7 @@
                        "category":  "aigc-media",
                        "category_name":  "AIGC 视觉与视频创作",
                        "tagline":  "将本地图片通过快跑 Seedance 2.5 一键生成视频，自动提交、轮询并下载 MP4",
-                       "summary":  "把本地图片变成一条视频：用快跑（kuaipao.pro）的 seedance 2.5，脚本负责提交任务、轮询、下载 mp4。参数由你判断后直接定，不逼用户填表。用户说「用这张图生成视频」「让这张图动起来」「做个 5 秒视频」「seedance 生成一条」「图生视频」「这段视频帮我重做一下动作」时使用，即使没提快跑、没提 seedance 也要主动用。",
+                       "summary":  "把本地图片变成一条视频：用快跑（kuaipao.pro）的 seedance，脚本负责提交任务、轮询、下载 mp4，也能实时查快跑各视频模型的价格、估算一条多少钱（price 子命令，不花钱）。参数由你判断后直接定，不逼用户填表。用户说「用这张图生成视频」「让这张图动起来」「做个 5 秒视频」「seedance 生成一条」「图生视频」「这段视频帮我重做一下动作」「kuaipao/快跑 30 秒视频多少钱」「muse/seedance 一次多少钱」时使用，即使没提快跑、没提 seedance 也要主动用。",
                        "tags":  [
                                     "图生视频",
                                     "Seedance"
@@ -217,7 +217,7 @@
                        "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-kuaipao-video/SKILL.md",
                        "install_cmd":  "npx skills add branke26/skills --skill nb-kuaipao-video",
                        "file_count":  4,
-                       "updated_at":  "2026-12-18"
+                       "updated_at":  "2026-12-26"
                    },
                    {
                        "name":  "nb-obsidian-capture",
@@ -356,7 +356,7 @@
                        "category":  "ai-dev-ops",
                        "category_name":  "AI 工具与开发运维",
                        "tagline":  "维护全局与项目级 Skill 双端 junction 挂载，并一键安检发布自建 Skill 到 GitHub 仓库",
-                       "summary":  "维护 skill 双端布局：真源 ~/.agents/skills，挂载 ~/.claude/skills 用 junction 指向真源； 同时支持全量盘点本机所有 skill（自建 nb-* 与全部第三方，按领域分类呈现与关键词检索），以及将自建 skill 同步发布到 GitHub 公开仓库（带隐私安检、自动生成按领域分组的 README.md 与工作台机读索引 registry.json、维护 CHANGELOG）。 同时管理项目级布局：\u003c项目\u003e/.agents/skills → \u003c项目\u003e/.claude/skills（项目技能在 Claude Code 里不加载时用它）。 同时同步自定义斜杠命令（Commands）：真源 ~/.agents/commands/*.md，渲染同步到 Claude Code（~/.claude/commands）、Codex CLI（~/.codex/prompts）、Antigravity CLI（~/.gemini/config/global_workflows）。 用于新建、安装、部署、下载 skill（GitHub / zip / 本机目录），同步 skill，检测或修复两端不一致，迁移修复误建目录，按领域盘点或检索我有哪些 skill，以及把本地 skill 与全量目录同步/发布到 GitHub。 触发词：加个 skill、创建 skill、安装 skill、部署 skill、装一下这个 skill、下载 skill、从 GitHub 装 skill、挂 junction、skill 同步、两边对一下、两边不一致、reconcile、项目技能不加载、项目里的 skill 看不到、.agents 里的技能没生效、我现在有哪些 skill、盘点 skill、按领域看我的 skill、查一下我有没有做 XX 的 skill、给 skill 分类、同步到 GitHub、把本地 skill 同步到 GitHub、发布 skill、更新 GitHub 技能仓、发新版 skill、同步命令、命令同步、commands 同步、斜杠命令同步。",
+                       "summary":  "维护 skill 双端布局：真源 ~/.agents/skills，挂载 ~/.claude/skills 用 junction 指向真源； 同时支持全量盘点本机所有 skill（自建 nb-* 与全部第三方，按领域分类呈现与关键词检索），以及将自建 skill 同步发布到 GitHub 公开仓库（带隐私安检、自动生成按领域分组的 README.md 与工作台机读索引 registry.json、维护 CHANGELOG）。 同时管理项目级布局：\u003c项目\u003e/.agents/skills → \u003c项目\u003e/.claude/skills（项目技能在 Claude Code 里不加载时用它）。 同时同步自定义斜杠命令（Commands）：真源 ~/.agents/commands/*.md，渲染同步到 Claude Code（~/.claude/commands）、Codex CLI（~/.codex/prompts）、Antigravity CLI（~/.gemini/config/skills/\u003cname\u003e/SKILL.md）。 用于新建、安装、部署、下载 skill（GitHub / zip / 本机目录），同步 skill，检测或修复两端不一致，迁移修复误建目录，按领域盘点或检索我有哪些 skill，以及把本地 skill 与全量目录同步/发布到 GitHub。 触发词：加个 skill、创建 skill、安装 skill、部署 skill、装一下这个 skill、下载 skill、从 GitHub 装 skill、挂 junction、skill 同步、两边对一下、两边不一致、reconcile、项目技能不加载、项目里的 skill 看不到、.agents 里的技能没生效、我现在有哪些 skill、盘点 skill、按领域看我的 skill、查一下我有没有做 XX 的 skill、给 skill 分类、同步到 GitHub、把本地 skill 同步到 GitHub、发布 skill、更新 GitHub 技能仓、发新版 skill、同步命令、命令同步、commands 同步、斜杠命令同步。",
                        "tags":  [
                                     "Skill运维",
                                     "同步",
@@ -369,7 +369,7 @@
                        "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-skills-sync/SKILL.md",
                        "install_cmd":  "npx skills add branke26/skills --skill nb-skills-sync",
                        "file_count":  4,
-                       "updated_at":  "2026-12-23"
+                       "updated_at":  "2026-12-26"
                    },
                    {
                        "name":  "nb-storyboard-3x3gc",

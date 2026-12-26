@@ -4,7 +4,7 @@ description: >
   维护 skill 双端布局：真源 ~/.agents/skills，挂载 ~/.claude/skills 用 junction 指向真源；
   同时支持全量盘点本机所有 skill（自建 nb-* 与全部第三方，按领域分类呈现与关键词检索），以及将自建 skill 同步发布到 GitHub 公开仓库（带隐私安检、自动生成按领域分组的 README.md 与工作台机读索引 registry.json、维护 CHANGELOG）。
   同时管理项目级布局：<项目>/.agents/skills → <项目>/.claude/skills（项目技能在 Claude Code 里不加载时用它）。
-  同时同步自定义斜杠命令（Commands）：真源 ~/.agents/commands/*.md，渲染同步到 Claude Code（~/.claude/commands）、Codex CLI（~/.codex/prompts）、Antigravity CLI（~/.gemini/config/global_workflows）。
+  同时同步自定义斜杠命令（Commands）：真源 ~/.agents/commands/*.md，渲染同步到 Claude Code（~/.claude/commands）、Codex CLI（~/.codex/prompts）、Antigravity CLI（~/.gemini/config/skills/<name>/SKILL.md）。
   用于新建、安装、部署、下载 skill（GitHub / zip / 本机目录），同步 skill，检测或修复两端不一致，迁移修复误建目录，按领域盘点或检索我有哪些 skill，以及把本地 skill 与全量目录同步/发布到 GitHub。
   触发词：加个 skill、创建 skill、安装 skill、部署 skill、装一下这个 skill、下载 skill、从 GitHub 装 skill、挂 junction、skill 同步、两边对一下、两边不一致、reconcile、项目技能不加载、项目里的 skill 看不到、.agents 里的技能没生效、我现在有哪些 skill、盘点 skill、按领域看我的 skill、查一下我有没有做 XX 的 skill、给 skill 分类、同步到 GitHub、把本地 skill 同步到 GitHub、发布 skill、更新 GitHub 技能仓、发新版 skill、同步命令、命令同步、commands 同步、斜杠命令同步。
 ---
@@ -142,12 +142,13 @@ Get-Item "$env:USERPROFILE\.claude\skills\<name>" -Force | Select-Object LinkTyp
 |---|---|---|---|
 | Claude Code | `~/.claude/commands/<name>.md` | `/name` | 自动加 `disable-model-invocation: true`（模型不可见，纯手动） |
 | Codex CLI | `~/.codex/prompts/<name>.md` | `/prompts:<name>` | 仅保留 `description`、`argument-hint`；不进上下文 |
-| Antigravity CLI | `~/.gemini/config/global_workflows/<name>.md` | `/name` | 仅 `description`；旧 workflows 兼容层，同名内置命令则跳过 |
+| Antigravity CLI | `~/.gemini/config/skills/<name>/SKILL.md` | `/name` | 渲染成全局 Skill：frontmatter 写 `name`（=目录名）+ `description`；正文的 `$ARGUMENTS` 换成一句说明（agy Skill 不做占位符替换）；同名内置命令则跳过 |
 
 - **唯一真源**：`~/.agents/commands/<name>.md`（frontmatter 用 `description`、`argument-hint`；正文用 `$ARGUMENTS`，且工具无关，不要写死 `AskUserQuestion` / `Agent` 等某一端的工具名）。
-- **跳过名单**：`~/.agents/commands/.commands-sync.json` 的 `antigravitySkip`（默认 `["grill-me"]`，因 Antigravity CLI 内置同名命令）。
-- **漂移处理**：目标端被手改或落后 → `drift`，`sync` 覆盖回真源版本；目标端有真源里没有的命令只报 `extra`，不删除。
-- **生效时机**：Codex 自定义 prompt 改完要新开 chat 或重启才重新加载。
+- **Antigravity 为什么走 Skill**：agy 1.6+ 已废弃 legacy workflows，`~/.gemini/config/global_workflows/*.md` 不再出现在 `/` 菜单里；所有 Skill 会自动变成斜杠命令，且 `~/.gemini/config/skills/` 优先于 `~/.agents/skills/`。所以命令不放进 `~/.agents/skills`（否则 Claude Code 会同时看到命令和同名 Skill）。
+- **跳过名单**：`~/.agents/commands/.commands-sync.json` 的 `antigravitySkip`（默认 `["grill-me"]`，因 Antigravity CLI 内置同名 `/grill-me`；实测同名 Skill 会与内置命令并列出现两条，不去覆盖）。
+- **漂移处理**：目标端被手改或落后 → `drift`，`sync` 覆盖回真源版本；目标端有真源里没有的命令只报 `extra`，不删除（Antigravity 的 skills 目录混着全部全局 Skill，不做 extra 检查）。
+- **生效时机**：Codex 自定义 prompt 改完要新开 chat 或重启才重新加载；agy 改完在会话里跑 `/skills reload` 或重开。
 - 这里只写各端的**命令文件**，不动各端 `skills/` 目录。
 
 ```powershell
