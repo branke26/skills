@@ -271,17 +271,6 @@
       ],
       "featured": true
     },
-    "seedance-20": {
-      "category": "aigc-media",
-      "tagline": "Seedance 2.0 多平台视频生成与排障指南（文/图/参考生视频、首尾帧、口型音频与提示词）",
-      "source_url": "https://github.com/Emily2040/seedance-2.0",
-      "tags": [
-        "Seedance",
-        "视频生成",
-        "提示词"
-      ],
-      "featured": true
-    },
     "jianying-editor": {
       "category": "aigc-media",
       "tagline": "剪映 AI 自动化剪辑封装 API，支持录屏、素材导入、字幕生成、Web 动效合成与导出",
@@ -411,16 +400,6 @@
       "tags": [
         "Seedance",
         "提示词"
-      ]
-    },
-    "seedance-storyboard-generator": {
-      "category": "aigc-media",
-      "tagline": "将文章/小说/大纲转为 Seedance 2.0 完整剧本、资产提示词与分镜脚本",
-      "source_url": "https://github.com/liangdabiao/seedance2-storyboard-generator",
-      "tags": [
-        "Seedance",
-        "分镜",
-        "漫剧"
       ]
     },
     "shortfilm-prompt": {

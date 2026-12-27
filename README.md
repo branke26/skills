@@ -1,6 +1,6 @@
 # Branke Skills
 
-个人整理的 Agent Skills 仓库，收录 19 个自建 Skill（`nb-*`）和 106 个常用第三方 Skill 目录。
+个人整理的 Agent Skills 仓库，收录 19 个自建 Skill（`nb-*`）和 104 个常用第三方 Skill 目录。
 
 ## 安装
 
@@ -62,7 +62,7 @@ npx skills add branke26/skills --skill nb-tool-guide
 | [nb-tool-guide](./skills/nb-tool-guide/SKILL.md) | 用大白话介绍 AI 工具/Skill/CLI/GitHub 项目，给出有依据、可照抄的常规与非常规用法 |
 | [nb-workspace-rules](./skills/nb-workspace-rules/SKILL.md) | 为项目或文件夹设计、诊断和精简长期规则文件（AGENTS.md、CLAUDE.md、Cursor rules 等），先勘察再提案 |
 
-## 第三方 Skill（106）
+## 第三方 Skill（104）
 
 仅记录名称、用途与来源链接/说明，源码归原作者所有。
 
@@ -80,7 +80,7 @@ npx skills add branke26/skills --skill nb-tool-guide
 </details>
 
 <details>
-<summary>AIGC 视觉与视频创作（20）</summary>
+<summary>AIGC 视觉与视频创作（18）</summary>
 
 | Skill | 说明 | 来源 |
 |---|---|---|
@@ -97,9 +97,7 @@ npx skills add branke26/skills --skill nb-tool-guide
 | opus55-video-prompts | 本地可检索的 703 条爆款代码视频提示词库（动效/3D/信息图/小游戏，按技术栈标注） | [awesome-opus5-5-videos](https://github.com/yihui-dev/awesome-opus5-5-videos) |
 | rea-video | 逆向拆解参考视频的拍摄/AI/动画构成、后期叠加层、音效卡点与可执行复刻方案 | [rea-video](https://github.com/juneyaooo/rea-video) |
 | sculta | 纯 Rust 无头 3D 建模引擎，毫秒级生成与导出可 3D 打印的水密模型（GLB/STEP/STL/SVG 等） | [sculta](https://github.com/wrong-nebula/sculta) |
-| seedance-20 | Seedance 2.0 多平台视频生成与排障指南（文/图/参考生视频、首尾帧、口型音频与提示词） | [seedance-2.0](https://github.com/Emily2040/seedance-2.0) |
 | seedance-25-prompt-helper | Seedance 2.5 视频生成/编辑前的结构化 Prompt 编译器，梳理事件、素材职责与主体映射 | [Flova](https://flova.tv/zh-CN/skill/?category_id=cat_short&id=779a4f12506e410bab236f24d4258aea) |
-| seedance-storyboard-generator | 将文章/小说/大纲转为 Seedance 2.0 完整剧本、资产提示词与分镜脚本 | [seedance2-storyboard-generator](https://github.com/liangdabiao/seedance2-storyboard-generator) |
 | shortfilm-prompt | 五段式电影感 AI 短片提示词生成器，适用于变形、战斗、亲情催泪等多镜头叙事 | [ai-shortfilm-prompts](https://github.com/jnmetacode/ai-shortfilm-prompts) |
 | transcript-broll-planner | 将口播逐字稿/数据讲稿按语义拆分为 B-roll 副镜头规划方案并确认后生成 | MiniMax Design 官方 Skill（无公开仓库） |
 | video-subtitle-remover | 基于 AI 修复算法去除视频与图片中的硬字幕、花字与水印（支持本机 GPU/CPU） | [video-subtitle-remover](https://github.com/YaoFANGUK/video-subtitle-remover) |
