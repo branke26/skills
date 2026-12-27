@@ -652,15 +652,6 @@
         "文档问答"
       ]
     },
-    "krouter": {
-      "category": "knowledge-docs",
-      "tagline": "基于确定性本地检索将任务精准路由到 Obsidian 知识库中的最小有效证据集",
-      "source_note": "自建·未发布到独立仓库",
-      "tags": [
-        "Obsidian",
-        "精准检索"
-      ]
-    },
     "obsidian-cli": {
       "category": "knowledge-docs",
       "tagline": "通过 Obsidian CLI 命令行读写、检索、管理笔记与属性，并支持插件/主题开发调试",

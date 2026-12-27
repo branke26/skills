@@ -1,6 +1,6 @@
 {
     "schema_version":  "1.1",
-    "generated_at":  "2026-12-28T04:51:49+08:00",
+    "generated_at":  "2026-12-28T04:54:49+08:00",
     "repo":  {
                  "owner":  "branke26",
                  "name":  "skills",
@@ -11,9 +11,9 @@
              },
     "stats":  {
                   "self_count":  19,
-                  "installed_count":  108,
+                  "installed_count":  107,
                   "featured_ext_count":  6,
-                  "total_count":  127,
+                  "total_count":  126,
                   "uncategorized_count":  0
               },
     "categories":  [
@@ -38,8 +38,8 @@
                            "name":  "知识库与素材采集",
                            "description":  "Obsidian 知识库治理、外部素材抓取转写、文档与办公处理",
                            "self_count":  4,
-                           "installed_count":  6,
-                           "total_count":  10
+                           "installed_count":  5,
+                           "total_count":  9
                        },
                        {
                            "id":  "frontend-design",
@@ -2097,26 +2097,6 @@
                        "source_label":  "",
                        "source_note":  "",
                        "github_url":  "https://github.com/kaomei/kid-papercraft",
-                       "install_cmd":  ""
-                   },
-                   {
-                       "name":  "krouter",
-                       "dir":  "krouter",
-                       "type":  "installed",
-                       "category":  "knowledge-docs",
-                       "category_name":  "知识库与素材采集",
-                       "tagline":  "基于确定性本地检索将任务精准路由到 Obsidian 知识库中的最小有效证据集",
-                       "tags":  [
-                                    "Obsidian",
-                                    "精准检索"
-                                ],
-                       "suite":  "",
-                       "license":  "",
-                       "featured":  false,
-                       "source_url":  "",
-                       "source_label":  "",
-                       "source_note":  "自建·未发布到独立仓库",
-                       "github_url":  "",
                        "install_cmd":  ""
                    },
                    {

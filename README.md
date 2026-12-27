@@ -1,6 +1,6 @@
 # Branke Skills
 
-个人整理的 Agent Skills 仓库，收录 19 个自建 Skill（`nb-*`）和 108 个常用第三方 Skill 目录。
+个人整理的 Agent Skills 仓库，收录 19 个自建 Skill（`nb-*`）和 107 个常用第三方 Skill 目录。
 
 ## 安装
 
@@ -62,7 +62,7 @@ npx skills add branke26/skills --skill nb-tool-guide
 | [nb-tool-guide](./skills/nb-tool-guide/SKILL.md) | 用大白话介绍 AI 工具/Skill/CLI/GitHub 项目，给出有依据、可照抄的常规与非常规用法 |
 | [nb-workspace-rules](./skills/nb-workspace-rules/SKILL.md) | 为项目或文件夹设计、诊断和精简长期规则文件（AGENTS.md、CLAUDE.md、Cursor rules 等），先勘察再提案 |
 
-## 第三方 Skill（108）
+## 第三方 Skill（107）
 
 仅记录名称、用途与来源链接/说明，源码归原作者所有。
 
@@ -109,14 +109,13 @@ npx skills add branke26/skills --skill nb-tool-guide
 </details>
 
 <details>
-<summary>知识库与素材采集（6）</summary>
+<summary>知识库与素材采集（5）</summary>
 
 | Skill | 说明 | 来源 |
 |---|---|---|
 | book-to-skill | 将电子书与文档（PDF/EPUB/DOCX/MD 等）提炼为结构化 Agent Skill，沉淀思维模型与原则 | [book-to-skill](https://github.com/virgiliojr94/book-to-skill) |
 | file-organizer | 扫描混乱目录（桌面/下载/文档），提出整理方案并在人工确认后分批归类移动 | [agent-skills](https://github.com/moonlight-lupin/agent-skills) |
 | kb-retriever | 面向本地知识库目录的分层渐进式检索问答助手（支持 Markdown/PDF/Excel） | [garden-skills](https://github.com/conardli/garden-skills) |
-| krouter | 基于确定性本地检索将任务精准路由到 Obsidian 知识库中的最小有效证据集 | 自建·未发布到独立仓库 |
 | obsidian-cli | 通过 Obsidian CLI 命令行读写、检索、管理笔记与属性，并支持插件/主题开发调试 | [obsidian-skills](https://github.com/obsidianmd/obsidian-skills) |
 | officecli | 命令行创建、解析、校对与修改 Word / Excel / PPT（.docx/.xlsx/.pptx）办公文档 | [OfficeCLI](https://github.com/iOfficeAI/OfficeCLI) |
 
