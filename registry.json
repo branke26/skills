@@ -1,6 +1,6 @@
 {
     "schema_version":  "1.1",
-    "generated_at":  "2026-12-26T19:47:55+08:00",
+    "generated_at":  "2026-12-27T23:31:15+08:00",
     "repo":  {
                  "owner":  "branke26",
                  "name":  "skills",
@@ -226,7 +226,7 @@
                        "category":  "knowledge-docs",
                        "category_name":  "知识库与素材采集",
                        "tagline":  "记录对话中值得保留的问题、判断或表达，按库根授权纯追加写入 Obsidian 并回显位置",
-                       "summary":  "在主人直接讨论、明确交办或指定留存时，捕获值得长期保留的问题、澄清和洞见，或按用途追加随记、表达素材。完整讨论由 Binder 处理，成篇后可再独立判断是否留下入口。精准命名交 nb-precise-naming，外部材料交 nb-obsidian-save。",
+                       "summary":  "在主人直接讨论、明确交办或指定留存时，捕获值得长期保留的问题、概念等内容（类型开放），或按用途追加随记、表达素材。完整讨论由 Binder 处理，成篇后可再独立判断是否留下入口。精准命名交 nb-precise-naming，外部材料交 nb-obsidian-save。",
                        "tags":  [
                                     "Obsidian",
                                     "认知捕获",
@@ -239,7 +239,7 @@
                        "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-obsidian-capture/SKILL.md",
                        "install_cmd":  "npx skills add branke26/skills --skill nb-obsidian-capture",
                        "file_count":  1,
-                       "updated_at":  "2026-12-25"
+                       "updated_at":  "2026-12-27"
                    },
                    {
                        "name":  "nb-obsidian-save",
@@ -283,7 +283,7 @@
                        "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-obsidian-tender/SKILL.md",
                        "install_cmd":  "npx skills add branke26/skills --skill nb-obsidian-tender",
                        "file_count":  3,
-                       "updated_at":  "2026-12-25"
+                       "updated_at":  "2026-12-27"
                    },
                    {
                        "name":  "nb-outline-distiller",
@@ -304,7 +304,7 @@
                        "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-outline-distiller/SKILL.md",
                        "install_cmd":  "npx skills add branke26/skills --skill nb-outline-distiller",
                        "file_count":  1,
-                       "updated_at":  "2026-12-25"
+                       "updated_at":  "2026-12-27"
                    },
                    {
                        "name":  "nb-precise-naming",
@@ -326,7 +326,7 @@
                        "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-precise-naming/SKILL.md",
                        "install_cmd":  "npx skills add branke26/skills --skill nb-precise-naming",
                        "file_count":  3,
-                       "updated_at":  "2026-12-25"
+                       "updated_at":  "2026-12-27"
                    },
                    {
                        "name":  "nb-skill-fit",
