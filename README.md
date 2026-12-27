@@ -145,14 +145,13 @@ npx skills add branke26/skills --skill nb-tool-guide
 </details>
 
 <details>
-<summary>AI 工具与开发运维（16）</summary>
+<summary>AI 工具与开发运维（15）</summary>
 
 | Skill | 说明 | 来源 |
 |---|---|---|
 | astra-prompt-optimizer | 诊断、精简与改写 Agent 提示词，修复规则冲突并保留权限边界 | MiniMax Design 官方 Skill（无公开仓库） |
 | code-review | 多专职 Agent 协同自动化 Pull Request 代码评审，带置信度打分过滤误报 | [claude-plugins-official](https://github.com/anthropics/claude-plugins-official) |
 | code-simplifier | Anthropic 官方代码简化技能，专注提升代码复用性、简洁性与执行效率 | [claude-plugins-official](https://github.com/anthropics/claude-plugins-official) |
-| darwin-skill | 达尔文 Skill 自动优化器：按 8 维度量表评测 SKILL.md，并用版本迭代验证优化效果 | [darwin-skill](https://github.com/alchaincyf/darwin-skill) |
 | ego-browser | 默认浏览器操控技能，用于网页导航、交互与页面抓取 | [ego-lite](https://github.com/citrolabs/ego-lite) |
 | github-repo-search | 按需求搜索与筛选 GitHub 开源项目，输出结构化对比推荐报告 | [yunshu_skillshub](https://github.com/yunshu0909/yunshu_skillshub) |
 | git-workflow-master | Git 分支策略、约定式提交、变基、工作树与 CI 友好版本管理指南 | [agency-agents](https://github.com/msitarzewski/agency-agents) |
@@ -219,6 +218,15 @@ npx skills add branke26/skills --skill nb-tool-guide
 | dbs-wechat-html | 将 Markdown 转为可粘贴到微信公众号后台的排版 HTML（内置 15 种风格） | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
 | dbs-xhs-title | 从 75 个验证过的小红书爆款标题公式中选型并生成标题 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
 | db-thinking-assistant | 首席思维架构师：系统性拆解复杂问题、探究底层逻辑与构建认知框架 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
+
+</details>
+
+<details>
+<summary>待分类（1）</summary>
+
+| Skill | 说明 | 来源 |
+|---|---|---|
+| hairline-create | Use when someone asks for a new Hairline figure, or runs /hairline-create … | — |
 
 </details>
 

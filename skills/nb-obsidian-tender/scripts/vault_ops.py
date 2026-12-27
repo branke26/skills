@@ -7,7 +7,9 @@ import os
 from pathlib import Path, PurePosixPath, PureWindowsPath
 import posixpath
 import re
+import sqlite3
 import stat
+import subprocess
 import sys
 import tempfile
 import unicodedata
@@ -340,10 +342,323 @@ def impact(cat, target):
     return dict(target=target, scanned=len(cat.refs), references=refs, ambiguous=uncertain)
 
 
+DEFAULT_RECALL_DB = Path.home() / ".orca" / "bots" / "binder" / "memory" / "vault-recall.db"
+
+
+def tokenize_cjk(text):
+    """Segment CJK runs into bigrams + keep ASCII alphanumeric words for SQLite FTS5."""
+    if not text:
+        return ""
+    tokens = []
+    for part in re.findall(r"[\u4e00-\u9fff]+|[a-z0-9_]+", unicodedata.normalize("NFKC", text).casefold()):
+        if "\u4e00" <= part[0] <= "\u9fff":
+            if len(part) == 1:
+                tokens.append(part)
+            else:
+                tokens.extend(part[i : i + 2] for i in range(len(part) - 1))
+        else:
+            tokens.append(part)
+    return " ".join(tokens)
+
+
+def parse_treasure_rows(path):
+    if not path.is_file():
+        return []
+    lines = path.read_text(encoding="utf-8-sig").splitlines()
+    rows = []
+    in_body = False
+    for line in lines:
+        s = line.strip()
+        if not in_body:
+            if re.fullmatch(r"\|(?:\s*:?-{3,}:?\s*\|){6}", s):
+                in_body = True
+            continue
+        if not s.startswith("|") or not s.endswith("|"):
+            continue
+        cols = [c.strip() for c in re.split(r"(?<!\\)\|", s[1:-1])]
+        if len(cols) == 6 and cols[0]:
+            rows.append(dict(id=cols[0], type=cols[1], content=cols[2],
+                             context=cols[3], related=cols[4], ref=cols[5]))
+    return rows
+
+
+def extract_snippet(text, query_terms, width=160):
+    clean = " ".join(text.splitlines())
+    if not clean:
+        return ""
+    low = clean.casefold()
+    pos = -1
+    for term in query_terms:
+        idx = low.find(term)
+        if idx != -1:
+            pos = idx
+            break
+    if pos == -1:
+        return clean[:width] + ("..." if len(clean) > width else "")
+    start = max(0, pos - 40)
+    end = min(len(clean), start + width)
+    prefix = "..." if start > 0 else ""
+    suffix = "..." if end < len(clean) else ""
+    return prefix + clean[start:end] + suffix
+
+
+def recall(root, scopes, args):
+    db_path = Path(args.index_file).absolute()
+    if db_path.is_relative_to(root):
+        raise ValueError("召回索引数据库必须位于库外")
+    db_path.parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(str(db_path))
+    try:
+        conn.execute("CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT)")
+        conn.execute("CREATE TABLE IF NOT EXISTS files (path TEXT PRIMARY KEY, mtime_ns INTEGER, size INTEGER)")
+        conn.execute(
+            "CREATE TABLE IF NOT EXISTS docs ("
+            "doc_id TEXT PRIMARY KEY, kind TEXT, path TEXT, title TEXT, "
+            "extra_json TEXT, raw_text TEXT)"
+        )
+        conn.execute(
+            "CREATE VIRTUAL TABLE IF NOT EXISTS docs_fts USING fts5("
+            "doc_id UNINDEXED, kind UNINDEXED, title_tok, body_tok)"
+        )
+        stored_vault = conn.execute("SELECT value FROM meta WHERE key='vault'").fetchone()
+        if not stored_vault or stored_vault[0] != str(root):
+            conn.execute("DELETE FROM files")
+            conn.execute("DELETE FROM docs")
+            conn.execute("DELETE FROM docs_fts")
+            conn.execute("INSERT OR REPLACE INTO meta(key, value) VALUES('vault', ?)", (str(root),))
+
+        existing = {r[0]: (r[1], r[2]) for r in conn.execute("SELECT path, mtime_ns, size FROM files")}
+        current_paths = {}
+        for rel in sorted({n for p in scopes for n in walk(root, p)}):
+            if not rel.lower().endswith(".md"):
+                continue
+            p = root / rel
+            st = p.stat()
+            current_paths[rel] = (st.st_mtime_ns, st.st_size)
+
+        # Remove deleted files
+        deleted = set(existing) - set(current_paths)
+        rebuilt = 0
+        for rel in deleted:
+            doc_ids = [r[0] for r in conn.execute("SELECT doc_id FROM docs WHERE path=?", (rel,))]
+            for did in doc_ids:
+                conn.execute("DELETE FROM docs_fts WHERE doc_id=?", (did,))
+            conn.execute("DELETE FROM docs WHERE path=?", (rel,))
+            conn.execute("DELETE FROM files WHERE path=?", (rel,))
+            rebuilt += 1
+
+        # Upsert new/modified files
+        for rel, (mtime_ns, size) in current_paths.items():
+            if existing.get(rel) == (mtime_ns, size) and not args.rebuild:
+                continue
+            old_ids = [r[0] for r in conn.execute("SELECT doc_id FROM docs WHERE path=?", (rel,))]
+            for did in old_ids:
+                conn.execute("DELETE FROM docs_fts WHERE doc_id=?", (did,))
+            conn.execute("DELETE FROM docs WHERE path=?", (rel,))
+
+            full_path = root / rel
+            if rel == "00-Inbox/!Treasure.md":
+                for row in parse_treasure_rows(full_path):
+                    did = f"treasure:{row['id']}"
+                    title = f"{row['id']} [{row['type']}] {row['content'][:60]}"
+                    body = " ".join([row["content"], row["context"], row["related"], row["ref"]])
+                    conn.execute(
+                        "INSERT INTO docs(doc_id, kind, path, title, extra_json, raw_text) VALUES(?,?,?,?,?,?)",
+                        (did, "treasure", rel, title, json.dumps(row, ensure_ascii=False), body),
+                    )
+                    conn.execute(
+                        "INSERT INTO docs_fts(doc_id, kind, title_tok, body_tok) VALUES(?,?,?,?)",
+                        (did, "treasure", tokenize_cjk(title + " " + row["related"]), tokenize_cjk(body)),
+                    )
+            elif not PurePosixPath(rel).name.startswith("!Index-"):
+                text = full_path.read_text(encoding="utf-8-sig")
+                lines = text.splitlines()
+                stem = PurePosixPath(rel).stem
+                al = list(aliases(lines))
+                title = stem + (" " + " ".join(al) if al else "")
+                did = f"note:{rel}"
+                conn.execute(
+                    "INSERT INTO docs(doc_id, kind, path, title, extra_json, raw_text) VALUES(?,?,?,?,?,?)",
+                    (did, "note", rel, stem, json.dumps({"aliases": al}, ensure_ascii=False), text),
+                )
+                conn.execute(
+                    "INSERT INTO docs_fts(doc_id, kind, title_tok, body_tok) VALUES(?,?,?,?)",
+                    (did, "note", tokenize_cjk(title), tokenize_cjk(text)),
+                )
+            conn.execute("INSERT OR REPLACE INTO files(path, mtime_ns, size) VALUES(?,?,?)",
+                         (rel, mtime_ns, size))
+            rebuilt += 1
+        conn.commit()
+
+        q_tokens = list(dict.fromkeys(tokenize_cjk(args.query).split()))
+        if not q_tokens:
+            raise ValueError("查询词不能为空")
+        fts_query = " OR ".join(f'"{t}"' for t in q_tokens[:24])
+        raw_terms = [t.casefold() for t in re.findall(r"[\u4e00-\u9fff]{2,}|[a-z0-9_]{2,}", args.query)] or q_tokens
+
+        def query_kind(kind, limit):
+            rows = conn.execute(
+                "SELECT d.doc_id, d.path, d.title, d.extra_json, d.raw_text, "
+                "bm25(docs_fts, 3.0, 1.0) AS score "
+                "FROM docs_fts JOIN docs d ON d.doc_id = docs_fts.doc_id "
+                "WHERE docs_fts.kind = ? AND docs_fts MATCH ? "
+                "ORDER BY score ASC LIMIT ?",
+                (kind, fts_query, limit),
+            ).fetchall()
+            out = []
+            for did, path, title, extra_json, raw_text, score in rows:
+                extra = json.loads(extra_json) if extra_json else {}
+                if kind == "treasure":
+                    out.append({**extra, "score": round(-score, 3)})
+                else:
+                    out.append({
+                        "path": path,
+                        "title": title,
+                        "aliases": extra.get("aliases", []),
+                        "score": round(-score, 3),
+                        "snippet": extract_snippet(raw_text, raw_terms),
+                    })
+            return out
+
+        t_count = conn.execute("SELECT COUNT(*) FROM docs WHERE kind='treasure'").fetchone()[0]
+        n_count = conn.execute("SELECT COUNT(*) FROM docs WHERE kind='note'").fetchone()[0]
+        top = max(1, int(args.top))
+        return {
+            "query": args.query,
+            "indexed_treasure": t_count,
+            "indexed_notes": n_count,
+            "rebuilt_files": rebuilt,
+            "treasure_hits": query_kind("treasure", top),
+            "note_hits": query_kind("note", top),
+        }
+    finally:
+        conn.close()
+
+
+def git_changes(root):
+    if not (root / ".git").exists():
+        return {"git_enabled": False, "rule_changes": [], "note_changes": [], "other_changes": []}
+    try:
+        proc = subprocess.run(
+            ["git", "-c", "core.quotepath=false", "-C", str(root), "status", "--porcelain", "-uall"],
+            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=15,
+        )
+    except (OSError, subprocess.SubprocessError) as err:
+        return {"git_enabled": True, "error": str(err), "rule_changes": [], "note_changes": [], "other_changes": []}
+    if proc.returncode != 0:
+        return {"git_enabled": True, "error": proc.stderr.strip(), "rule_changes": [], "note_changes": [], "other_changes": []}
+    rules, notes, others = [], [], []
+    for raw in proc.stdout.splitlines():
+        if len(raw) < 4:
+            continue
+        status = raw[:2].strip()
+        rel = raw[3:].strip().strip('"').replace("\\", "/")
+        entry = {"status": status, "path": rel}
+        if "/" not in rel and rel.lower().endswith(".md"):
+            rules.append(entry)
+        elif any(rel.startswith(p + "/") for p in ACTIVE):
+            notes.append(entry)
+        else:
+            others.append(entry)
+    return {"git_enabled": True, "rule_changes": rules, "note_changes": notes, "other_changes": others}
+
+
+def check_binder_junctions(binder_dir=None):
+    bdir = Path(binder_dir) if binder_dir else (Path.home() / ".orca" / "bots" / "binder")
+    if not bdir.is_dir():
+        return {"present": False, "issues": []}
+    src_root = bdir / "skills"
+    issues = []
+    for sub in (".agents/skills", ".claude/skills"):
+        p = bdir / sub
+        if not p.exists():
+            continue
+        if indirect(p.lstat()):
+            continue
+        # Orca may materialize .agents/skills as a copy; verify byte-level parity against skills/
+        if src_root.is_dir():
+            src_map = {
+                f.relative_to(src_root).as_posix(): digest(f)
+                for f in src_root.rglob("*")
+                if f.is_file() and "__pycache__" not in f.parts
+            }
+            dst_map = {
+                f.relative_to(p).as_posix(): digest(f)
+                for f in p.rglob("*")
+                if f.is_file() and "__pycache__" not in f.parts
+            }
+            drifted = sorted(k for k in (set(src_map) | set(dst_map)) if src_map.get(k) != dst_map.get(k))
+            if drifted:
+                issues.append({"path": str(p), "issue": "stale_copy_drift", "drifted_files": drifted})
+        else:
+            issues.append({"path": str(p), "issue": "not_a_junction_or_symlink"})
+    return {"present": True, "issues": issues}
+
+
+def sync_check(root, scopes, args):
+    git_info = git_changes(root)
+    cat = Catalog(root, scopes, None)
+    link_audit = links(cat, scopes)
+    junc = check_binder_junctions(args.binder_dir)
+
+    term_hits = []
+    if args.term:
+        scan_script = Path(args.binder_dir or (Path.home() / ".orca" / "bots" / "binder")) / "skills" / "update-log" / "rule_scan.py"
+        if scan_script.is_file():
+            cmd = [sys.executable, "-B", str(scan_script), "--json"]
+            for t in args.term:
+                cmd.extend(["--term", t])
+            env = dict(os.environ, OBSIDIAN_VAULT_PATH=str(root))
+            proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", env=env)
+            if proc.stdout.strip():
+                try:
+                    term_hits = json.loads(proc.stdout).get("hits", [])
+                except json.JSONDecodeError:
+                    term_hits = []
+
+    actions = []
+    if link_audit["broken_links"]:
+        actions.append(f"发现 {len(link_audit['broken_links'])} 条断链需修复")
+    if link_audit["broken_anchors"]:
+        actions.append(f"发现 {len(link_audit['broken_anchors'])} 条断锚点需修复")
+    raw_idx = link_audit.get("raw_index", {})
+    if raw_idx.get("missing"):
+        actions.append(f"Raw 有 {len(raw_idx['missing'])} 篇未登记到 !Index-Raw.md")
+    if raw_idx.get("broken"):
+        actions.append(f"!Index-Raw.md 有 {len(raw_idx['broken'])} 条失效链接需同步移除")
+    if raw_idx.get("outside"):
+        actions.append(f"!Index-Raw.md 有 {len(raw_idx['outside'])} 条指向 Raw 外部，应撤下登记")
+    dead_idx = sum(len(v) for v in link_audit.get("index_dead_links", {}).values())
+    if dead_idx:
+        actions.append(f"领域导读有 {dead_idx} 条死链")
+    if junc["issues"]:
+        actions.append(f"Binder 技能目录存在 {len(junc['issues'])} 处非联接副本风险")
+    if git_info.get("rule_changes"):
+        actions.append(f"检测到 {len(git_info['rule_changes'])} 份库根规则文档有未提交微调，建议核对是否需变更传播")
+    if term_hits:
+        actions.append(f"旧词扫描命中 {len(term_hits)} 处残留")
+
+    return {
+        "needs_action": bool(actions),
+        "action_items": actions,
+        "git": git_info,
+        "links_summary": {
+            "scanned": link_audit["scanned"],
+            "broken_links": link_audit["broken_links"],
+            "broken_anchors": link_audit["broken_anchors"],
+            "index_dead_links": {k: v for k, v in link_audit["index_dead_links"].items() if v},
+            "raw_index": raw_idx,
+            "near_duplicates": link_audit["near_duplicates"],
+        },
+        "junctions": junc,
+        "term_hits": term_hits,
+    }
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
-    for cmd in ("diff", "links", "impact"):
+    for cmd in ("diff", "links", "impact", "recall", "sync-check"):
         p = sub.add_parser(cmd)
         p.add_argument("--vault", default=os.getenv("OBSIDIAN_VAULT_PATH") or DEFAULT)
         p.add_argument("--json", action="store_true")
@@ -353,6 +668,14 @@ def main(argv=None):
             p.add_argument("--update-snapshot", action="store_true")
         if cmd == "impact":
             p.add_argument("--target", required=True)
+        if cmd == "recall":
+            p.add_argument("query", help="要检索的主题、问题或关键词")
+            p.add_argument("--top", type=int, default=5)
+            p.add_argument("--index-file", default=str(DEFAULT_RECALL_DB))
+            p.add_argument("--rebuild", action="store_true")
+        if cmd == "sync-check":
+            p.add_argument("--term", action="append", default=[])
+            p.add_argument("--binder-dir", default=None)
     args = parser.parse_args(argv)
     try:
         root = checked(args.vault)
@@ -364,6 +687,10 @@ def main(argv=None):
             raise ValueError("目标不存在")
         if args.command == "diff":
             result = diff(root, scopes, args)
+        elif args.command == "recall":
+            result = recall(root, scopes, args)
+        elif args.command == "sync-check":
+            result = sync_check(root, scopes, args)
         else:
             cat = Catalog(root, scopes, target)
             result = impact(cat, target) if target else links(cat, scopes)

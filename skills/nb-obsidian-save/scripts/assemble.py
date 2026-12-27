@@ -484,11 +484,9 @@ def sync_raw_index(vault, note_stem, cluster, one_liner):
         raise ValueError("!Index-Raw.md 缺少编号、文件、主题、提要表头或分隔行，已保留原件")
     today_d = f"{datetime.date.today():%y%m%d}"
     comments = [line.strip() for line in lines[:i] if "max-seq" in line]
-    if len(comments) > 1:
-        raise ValueError("Raw 编号高水位注释重复，已保留原件")
     highest = 0
-    if comments:
-        marker = re.fullmatch(r"<!--\s*max-seq:\s*(.*?)\s*-->", comments[0])
+    for comment in comments:
+        marker = re.fullmatch(r"<!--\s*max-seq:\s*(.*?)\s*-->", comment)
         tokens = marker.group(1).split() if marker else []
         if not tokens:
             raise ValueError("Raw 编号高水位注释异常，已保留原件")

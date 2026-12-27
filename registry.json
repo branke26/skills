@@ -1,6 +1,6 @@
 {
     "schema_version":  "1.1",
-    "generated_at":  "2026-12-27T23:31:15+08:00",
+    "generated_at":  "2026-12-28T04:44:19+08:00",
     "repo":  {
                  "owner":  "branke26",
                  "name":  "skills",
@@ -12,9 +12,9 @@
     "stats":  {
                   "self_count":  19,
                   "installed_count":  108,
-                  "featured_ext_count":  7,
+                  "featured_ext_count":  6,
                   "total_count":  127,
-                  "uncategorized_count":  0
+                  "uncategorized_count":  1
               },
     "categories":  [
                        {
@@ -54,8 +54,8 @@
                            "name":  "AI 工具与开发运维",
                            "description":  "Skill 评估制作与同步、编码审查、Agent 协作与效率自动化",
                            "self_count":  5,
-                           "installed_count":  16,
-                           "total_count":  21
+                           "installed_count":  15,
+                           "total_count":  20
                        },
                        {
                            "id":  "business-dbskill",
@@ -64,6 +64,14 @@
                            "self_count":  0,
                            "installed_count":  46,
                            "total_count":  46
+                       },
+                       {
+                           "id":  "uncategorized",
+                           "name":  "待分类",
+                           "description":  "新安装、尚未在 catalog.json 中归类的 Skill",
+                           "self_count":  0,
+                           "installed_count":  1,
+                           "total_count":  1
                        }
                    ],
     "skills":  [
@@ -239,7 +247,7 @@
                        "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-obsidian-capture/SKILL.md",
                        "install_cmd":  "npx skills add branke26/skills --skill nb-obsidian-capture",
                        "file_count":  1,
-                       "updated_at":  "2026-12-27"
+                       "updated_at":  "2026-12-28"
                    },
                    {
                        "name":  "nb-obsidian-save",
@@ -261,7 +269,7 @@
                        "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-obsidian-save/SKILL.md",
                        "install_cmd":  "npx skills add branke26/skills --skill nb-obsidian-save",
                        "file_count":  22,
-                       "updated_at":  "2026-12-24"
+                       "updated_at":  "2026-12-28"
                    },
                    {
                        "name":  "nb-obsidian-tender",
@@ -270,7 +278,7 @@
                        "category":  "knowledge-docs",
                        "category_name":  "知识库与素材采集",
                        "tagline":  "基于 Obsidian 库内材料查找、起草正式笔记、消化 Inbox、维护导读与归档，先只读预览再获批执行",
-                       "summary":  "在 Obsidian 查找和对照已有笔记、基于库内材料起草正式笔记、消化 Inbox、修改或撤回旧捕获、合并迁移、维护导读、归档及核验引用时使用。先只读，提出分项预览，当次获批后执行。判断笔记存哪、放哪、归位、移动、改名或改状态时也先用本 Skill 只读核对。",
+                       "summary":  "在 Obsidian 查找和对照已有笔记、基于库内材料起草正式笔记、起或优化笔记标题、生成或维护 MOC、消化 Inbox、修改或撤回旧捕获、合并迁移、维护领域导读、归档及核验引用时使用。先只读，提出分项预览，当次获批后执行。判断笔记存哪、放哪、归位、移动、改名或改状态时也先用本 Skill 只读核对。",
                        "tags":  [
                                     "Obsidian",
                                     "笔记整理",
@@ -282,8 +290,8 @@
                        "skill_md_url":  "https://github.com/branke26/skills/blob/main/skills/nb-obsidian-tender/SKILL.md",
                        "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-obsidian-tender/SKILL.md",
                        "install_cmd":  "npx skills add branke26/skills --skill nb-obsidian-tender",
-                       "file_count":  3,
-                       "updated_at":  "2026-12-27"
+                       "file_count":  9,
+                       "updated_at":  "2026-12-28"
                    },
                    {
                        "name":  "nb-outline-distiller",
@@ -326,7 +334,7 @@
                        "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-precise-naming/SKILL.md",
                        "install_cmd":  "npx skills add branke26/skills --skill nb-precise-naming",
                        "file_count":  3,
-                       "updated_at":  "2026-12-27"
+                       "updated_at":  "2026-12-28"
                    },
                    {
                        "name":  "nb-skill-fit",
@@ -621,26 +629,6 @@
                        "source_note":  "",
                        "github_url":  "https://github.com/anthropics/claude-plugins-official",
                        "install_cmd":  ""
-                   },
-                   {
-                       "name":  "darwin-skill",
-                       "dir":  "darwin-skill",
-                       "type":  "installed",
-                       "category":  "ai-dev-ops",
-                       "category_name":  "AI 工具与开发运维",
-                       "tagline":  "达尔文 Skill 自动优化器：按 8 维度量表评测 SKILL.md，并用版本迭代验证优化效果",
-                       "tags":  [
-                                    "Skill优化",
-                                    "评测"
-                                ],
-                       "suite":  "",
-                       "license":  "",
-                       "featured":  true,
-                       "source_url":  "https://github.com/alchaincyf/darwin-skill",
-                       "source_label":  "",
-                       "source_note":  "",
-                       "github_url":  "https://github.com/alchaincyf/darwin-skill",
-                       "install_cmd":  "npx skills add alchaincyf/darwin-skill"
                    },
                    {
                        "name":  "db-chatroom-austrian",
@@ -1883,6 +1871,25 @@
                        "source_url":  "",
                        "source_label":  "",
                        "source_note":  "MiniMax Design 官方 Skill（无公开仓库）",
+                       "github_url":  "",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "hairline-create",
+                       "dir":  "hairline-create",
+                       "type":  "installed",
+                       "category":  "uncategorized",
+                       "category_name":  "待分类",
+                       "tagline":  "Use when someone asks for a new Hairline figure, or runs /hairline-create …",
+                       "tags":  [
+
+                                ],
+                       "suite":  "",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "",
+                       "source_label":  "",
+                       "source_note":  "",
                        "github_url":  "",
                        "install_cmd":  ""
                    },

@@ -228,17 +228,6 @@
       ],
       "featured": true
     },
-    "darwin-skill": {
-      "category": "ai-dev-ops",
-      "tagline": "达尔文 Skill 自动优化器：按 8 维度量表评测 SKILL.md，并用版本迭代验证优化效果",
-      "source_url": "https://github.com/alchaincyf/darwin-skill",
-      "install_cmd": "npx skills add alchaincyf/darwin-skill",
-      "tags": [
-        "Skill优化",
-        "评测"
-      ],
-      "featured": true
-    },
     "nb-html-gallery": {
       "category": "frontend-design",
       "tagline": "多风格单页 HTML 风格库与生产工坊：按收藏风格组合积木生成单页 HTML，或把喜欢的 HTML 抽离收编进风格库",

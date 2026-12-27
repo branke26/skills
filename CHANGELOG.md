@@ -2,6 +2,9 @@
 
 记录自建 Skill 的更新。
 
+## 2026-12-28
+- 更新：nb-obsidian-capture、nb-obsidian-save、nb-obsidian-tender、nb-precise-naming
+
 ## 2026-12-27
 - 更新：nb-obsidian-capture、nb-obsidian-tender、nb-outline-distiller、nb-precise-naming
 

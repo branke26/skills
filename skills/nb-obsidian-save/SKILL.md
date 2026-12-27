@@ -50,7 +50,7 @@ python -B "$SKILL_DIR\scripts\ingest.py" --file "<音频或文稿路径>" --vaul
 $wd = '<当前条目 workdir>'
 python -B "$SKILL_DIR\scripts\assemble.py" --workdir "$wd" --plan "$wd\plan.json" --vault "$vault"
 ```
-只用本次取回的临时目录。按顺序逐条写，避免并发争用索引。脚本按文件链接查重，自动在表首登记编号、文件、主题、提要。R 编号与第二列文件链接一起回读核对。编号规则见库根《Obsidian 系统维护手册》「库内托管资产」。
+只用本次取回的临时目录。按顺序逐条写，避免并发争用索引。脚本按文件链接查重，自动在表首登记编号、文件、主题、提要。R 编号与第二列文件链接一起回读核对（编号与表头校验由 `assemble.py` 强制执行）。
 核对 out_path、bytes、raw_index 和原图，回报路径、来源、存疑词与失败项。若只写成原文，保留原件并单报缺登记。
 
 环境、术语和版式见 references/local-env.md、terms.md、template.md、polish_prompt.md。
