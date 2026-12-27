@@ -1,6 +1,6 @@
 # Branke Skills
 
-个人整理的 Agent Skills 仓库，收录 19 个自建 Skill（`nb-*`）和 104 个常用第三方 Skill 目录。
+个人整理的 Agent Skills 仓库，收录 19 个自建 Skill（`nb-*`）和 108 个常用第三方 Skill 目录。
 
 ## 安装
 
@@ -62,7 +62,7 @@ npx skills add branke26/skills --skill nb-tool-guide
 | [nb-tool-guide](./skills/nb-tool-guide/SKILL.md) | 用大白话介绍 AI 工具/Skill/CLI/GitHub 项目，给出有依据、可照抄的常规与非常规用法 |
 | [nb-workspace-rules](./skills/nb-workspace-rules/SKILL.md) | 为项目或文件夹设计、诊断和精简长期规则文件（AGENTS.md、CLAUDE.md、Cursor rules 等），先勘察再提案 |
 
-## 第三方 Skill（104）
+## 第三方 Skill（108）
 
 仅记录名称、用途与来源链接/说明，源码归原作者所有。
 
@@ -173,7 +173,7 @@ npx skills add branke26/skills --skill nb-tool-guide
 </details>
 
 <details>
-<summary>商业诊断与内容增长（dbskill）（46）</summary>
+<summary>商业诊断与内容增长（dbskill）（50）</summary>
 
 | Skill | 说明 | 来源 |
 |---|---|---|
@@ -182,12 +182,12 @@ npx skills add branke26/skills --skill nb-tool-guide
 | db-noai-check | AI 写作痕迹检测（旧前缀兼容版）：扫描并输出诊断报告 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
 | dbs | dontbesilent 商业工具箱总调度台，根据问题路由、组合或切换具体诊断技能 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
 | dbs-action | 用阿德勒心理学框架诊断执行阻滞、拖延与行动中断 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
-| dbs-agent-migration | 审计规则文件与桥接关系，整理多端一致的 Agent 工作台 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
 | dbs-ai-check | 扫描文案中的 AI 写作特征与机器感并出诊断报告，按需引导逐条去 AI 味 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
 | dbs-benchmark | 用五重过滤法筛选值得模仿的对标对象，排除主体差异噪音 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
 | dbs-bridge | 将 Skill 目录批量桥接到 Claude Code / Codex / Grok 等多端 Agent | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
 | dbs-chatroom | 根据话题召集多角色专家模拟辩论并总结核心分歧 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
 | dbs-chatroom-austrian | 哈耶克 × 米塞斯 × Claude 从奥派经济学视角展开多角色讨论 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
+| dbs-computer-use | 一个入口操控电脑：按工具清单选路线操作网页与桌面 App，敏感动作先确认 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
 | dbs-content | 围绕已确定选题诊断内容组织、论证结构与表达方案 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
 | dbs-content-risk-check | 发布前逐句排查平台违规风险并给最小修改动作，可生成三行视频语境贴片声明 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
 | dbs-content-system | 把零散文稿、选题、案例整理为可重组复用的长期内容资产工程 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
@@ -196,9 +196,8 @@ npx skills add branke26/skills --skill nb-tool-guide
 | dbs-deconstruct | 用维特根斯坦与奥派经济学方法拆解模糊商业概念与概念混用 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
 | dbs-diagnosis | 商业模式全面体检或具体商业困境拆解诊断 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
 | dbs-goal | 提取已有约束，把模糊愿望收束为可执行、可验收的交付目标 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
+| dbs-goal-hold | 执行中守住已定目标，拦住 Agent 偷换目标、遇难就停或把决定甩回用户 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
 | dbs-good-question | 把模糊提问改写成 Agent 可推理、可验证的问题说明书并评估自动化可解度 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
-| dbs-hook | 短视频开头诊断与黄金前几秒优化方案生成 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
-| dbs-human-dispatch | 结合团队资料选人派单、明确验收标准并跟进协作结果（支持飞书 CLI） | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
 | dbs-install-skill | 跨 Agent 批量安装、同步、查重与卸载 Skill | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
 | dbs-jtbd | 用 Jobs to Be Done 框架剖析用户真实购买动机、切换推力与替代方案 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
 | dbskill-upgrade | 将 dbskill 套件升级到最新版本（旧入口兼容） | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
@@ -213,15 +212,20 @@ npx skills add branke26/skills --skill nb-tool-guide
 | dbs-skill-cleaner | 扫描本地 Skill 中的广告导流、任务劫持与可疑外部调用，确认后隔离 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
 | dbs-skill-maker | 制作新 Skill 或按失败案例改进已有 Skill，并用真实任务对比效果 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
 | dbs-slowisfast | 慢就是快诊断：帮创业者找到用摩擦沉淀长期资产的方法 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
+| dbs-social-data | 查抖音等平台公开数据：找爆款、拆账号、读评论、看榜单、评估达人、提取文字稿 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
+| dbs-speak-human | 说人话：把要发给真人看的中文改成自然口语，去掉书面腔、客服腔和 AI 味 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
+| dbs-speed-up | 长任务展示进度并提速：先显示进度条，再把可并行的活派给多个子 Agent | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
 | dbs-spread | 复盘已有内容为何引发情绪、共鸣与转发，拆解传播机制与有效立场 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
 | dbs-standard-answer | 结合可信理论与历史同构成功/失败反例，为复杂问题提炼带条件的标准答案 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
+| dbs-sync-to-dondon | 把本机最近的工作近况脱敏写成 800 字内摘要，推给 dondon bot 做早报与提醒 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
+| dbs-team-drive | 搭建团队共享盘：收集成员信息与工作内容，合成多机同步的共享文件夹和团队待办 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
 | dbs-theory-grounding | 审查 PPT/文案中的经验判断，匹配核实可信理论并标明适用边界 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
 | dbs-title-cover-intro | 一屏生成适配小红书、B 站、抖音、视频号的标题、封面文案与冷开场 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
 | dbs-update | 更新官方 dbskill 套件并保留用户自定义 Skill 与存档 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
-| dbs-video-extract | 解析抖音/小红书/视频号链接的数据与语音文字稿并归档为 Markdown | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
+| dbs-video-info-overlay | 给口播短视频加信息动画叠加层（11 种风格），导出透明视频供剪映直接叠加 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
 | dbs-video-navigation | 为本地视频按章节生成可导入剪辑软件的顶部进度条/章节导航条 MP4 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
+| dbs-video-pause | 压缩口播视频的静音和拖沓气口，按同一组剪点导出音画同步的 MP4 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
 | dbs-wechat-html | 将 Markdown 转为可粘贴到微信公众号后台的排版 HTML（内置 15 种风格） | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
-| dbs-xhs-title | 从 75 个验证过的小红书爆款标题公式中选型并生成标题 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
 | db-thinking-assistant | 首席思维架构师：系统性拆解复杂问题、探究底层逻辑与构建认知框架 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
 
 </details>

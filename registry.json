@@ -1,6 +1,6 @@
 {
     "schema_version":  "1.1",
-    "generated_at":  "2026-12-28T05:04:34+08:00",
+    "generated_at":  "2026-12-28T05:27:45+08:00",
     "repo":  {
                  "owner":  "branke26",
                  "name":  "skills",
@@ -11,9 +11,9 @@
              },
     "stats":  {
                   "self_count":  19,
-                  "installed_count":  104,
+                  "installed_count":  108,
                   "featured_ext_count":  5,
-                  "total_count":  123,
+                  "total_count":  127,
                   "uncategorized_count":  0
               },
     "categories":  [
@@ -70,8 +70,8 @@
                            "name":  "商业诊断与内容增长（dbskill）",
                            "description":  "dontbesilent 商业工具箱：商业诊断、定位、内容表达与传播分析",
                            "self_count":  0,
-                           "installed_count":  46,
-                           "total_count":  46
+                           "installed_count":  50,
+                           "total_count":  50
                        }
                    ],
     "skills":  [
@@ -731,26 +731,6 @@
                        "install_cmd":  ""
                    },
                    {
-                       "name":  "dbs-agent-migration",
-                       "dir":  "dbs-agent-migration",
-                       "type":  "installed",
-                       "category":  "business-dbskill",
-                       "category_name":  "商业诊断与内容增长（dbskill）",
-                       "tagline":  "审计规则文件与桥接关系，整理多端一致的 Agent 工作台",
-                       "tags":  [
-                                    "dbskill",
-                                    "Agent基建"
-                                ],
-                       "suite":  "dontbesilent/dbskill",
-                       "license":  "",
-                       "featured":  false,
-                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
-                       "source_label":  "",
-                       "source_note":  "",
-                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
-                       "install_cmd":  ""
-                   },
-                   {
                        "name":  "dbs-ai-check",
                        "dir":  "dbs-ai-check",
                        "type":  "installed",
@@ -840,6 +820,26 @@
                        "tags":  [
                                     "dbskill",
                                     "奥派经济学"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "source_label":  "",
+                       "source_note":  "",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbs-computer-use",
+                       "dir":  "dbs-computer-use",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "一个入口操控电脑：按工具清单选路线操作网页与桌面 App，敏感动作先确认",
+                       "tags":  [
+                                    "dbskill",
+                                    "电脑操作"
                                 ],
                        "suite":  "dontbesilent/dbskill",
                        "license":  "",
@@ -1011,6 +1011,26 @@
                        "install_cmd":  ""
                    },
                    {
+                       "name":  "dbs-goal-hold",
+                       "dir":  "dbs-goal-hold",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "执行中守住已定目标，拦住 Agent 偷换目标、遇难就停或把决定甩回用户",
+                       "tags":  [
+                                    "dbskill",
+                                    "目标守护"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "source_label":  "",
+                       "source_note":  "",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
                        "name":  "dbs-good-question",
                        "dir":  "dbs-good-question",
                        "type":  "installed",
@@ -1020,46 +1040,6 @@
                        "tags":  [
                                     "dbskill",
                                     "提问优化"
-                                ],
-                       "suite":  "dontbesilent/dbskill",
-                       "license":  "",
-                       "featured":  false,
-                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
-                       "source_label":  "",
-                       "source_note":  "",
-                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
-                       "install_cmd":  ""
-                   },
-                   {
-                       "name":  "dbs-hook",
-                       "dir":  "dbs-hook",
-                       "type":  "installed",
-                       "category":  "business-dbskill",
-                       "category_name":  "商业诊断与内容增长（dbskill）",
-                       "tagline":  "短视频开头诊断与黄金前几秒优化方案生成",
-                       "tags":  [
-                                    "dbskill",
-                                    "短视频开头"
-                                ],
-                       "suite":  "dontbesilent/dbskill",
-                       "license":  "",
-                       "featured":  false,
-                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
-                       "source_label":  "",
-                       "source_note":  "",
-                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
-                       "install_cmd":  ""
-                   },
-                   {
-                       "name":  "dbs-human-dispatch",
-                       "dir":  "dbs-human-dispatch",
-                       "type":  "installed",
-                       "category":  "business-dbskill",
-                       "category_name":  "商业诊断与内容增长（dbskill）",
-                       "tagline":  "结合团队资料选人派单、明确验收标准并跟进协作结果（支持飞书 CLI）",
-                       "tags":  [
-                                    "dbskill",
-                                    "团队派单"
                                 ],
                        "suite":  "dontbesilent/dbskill",
                        "license":  "",
@@ -1351,6 +1331,66 @@
                        "install_cmd":  ""
                    },
                    {
+                       "name":  "dbs-social-data",
+                       "dir":  "dbs-social-data",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "查抖音等平台公开数据：找爆款、拆账号、读评论、看榜单、评估达人、提取文字稿",
+                       "tags":  [
+                                    "dbskill",
+                                    "社媒数据"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "source_label":  "",
+                       "source_note":  "",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbs-speak-human",
+                       "dir":  "dbs-speak-human",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "说人话：把要发给真人看的中文改成自然口语，去掉书面腔、客服腔和 AI 味",
+                       "tags":  [
+                                    "dbskill",
+                                    "口语表达"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "source_label":  "",
+                       "source_note":  "",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbs-speed-up",
+                       "dir":  "dbs-speed-up",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "长任务展示进度并提速：先显示进度条，再把可并行的活派给多个子 Agent",
+                       "tags":  [
+                                    "dbskill",
+                                    "进度与并行"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "source_label":  "",
+                       "source_note":  "",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
                        "name":  "dbs-spread",
                        "dir":  "dbs-spread",
                        "type":  "installed",
@@ -1380,6 +1420,46 @@
                        "tags":  [
                                     "dbskill",
                                     "历史比较"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "source_label":  "",
+                       "source_note":  "",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbs-sync-to-dondon",
+                       "dir":  "dbs-sync-to-dondon",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "把本机最近的工作近况脱敏写成 800 字内摘要，推给 dondon bot 做早报与提醒",
+                       "tags":  [
+                                    "dbskill",
+                                    "工作同步"
+                                ],
+                       "suite":  "dontbesilent/dbskill",
+                       "license":  "",
+                       "featured":  false,
+                       "source_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "source_label":  "",
+                       "source_note":  "",
+                       "github_url":  "https://github.com/dontbesilent2025/dbskill",
+                       "install_cmd":  ""
+                   },
+                   {
+                       "name":  "dbs-team-drive",
+                       "dir":  "dbs-team-drive",
+                       "type":  "installed",
+                       "category":  "business-dbskill",
+                       "category_name":  "商业诊断与内容增长（dbskill）",
+                       "tagline":  "搭建团队共享盘：收集成员信息与工作内容，合成多机同步的共享文件夹和团队待办",
+                       "tags":  [
+                                    "dbskill",
+                                    "团队协作"
                                 ],
                        "suite":  "dontbesilent/dbskill",
                        "license":  "",
@@ -1451,15 +1531,15 @@
                        "install_cmd":  ""
                    },
                    {
-                       "name":  "dbs-video-extract",
-                       "dir":  "dbs-video-extract",
+                       "name":  "dbs-video-info-overlay",
+                       "dir":  "dbs-video-info-overlay",
                        "type":  "installed",
                        "category":  "business-dbskill",
                        "category_name":  "商业诊断与内容增长（dbskill）",
-                       "tagline":  "解析抖音/小红书/视频号链接的数据与语音文字稿并归档为 Markdown",
+                       "tagline":  "给口播短视频加信息动画叠加层（11 种风格），导出透明视频供剪映直接叠加",
                        "tags":  [
                                     "dbskill",
-                                    "视频提取"
+                                    "视频叠加"
                                 ],
                        "suite":  "dontbesilent/dbskill",
                        "license":  "",
@@ -1491,15 +1571,15 @@
                        "install_cmd":  ""
                    },
                    {
-                       "name":  "dbs-wechat-html",
-                       "dir":  "dbs-wechat-html",
+                       "name":  "dbs-video-pause",
+                       "dir":  "dbs-video-pause",
                        "type":  "installed",
                        "category":  "business-dbskill",
                        "category_name":  "商业诊断与内容增长（dbskill）",
-                       "tagline":  "将 Markdown 转为可粘贴到微信公众号后台的排版 HTML（内置 15 种风格）",
+                       "tagline":  "压缩口播视频的静音和拖沓气口，按同一组剪点导出音画同步的 MP4",
                        "tags":  [
                                     "dbskill",
-                                    "公众号排版"
+                                    "视频剪辑"
                                 ],
                        "suite":  "dontbesilent/dbskill",
                        "license":  "",
@@ -1511,15 +1591,15 @@
                        "install_cmd":  ""
                    },
                    {
-                       "name":  "dbs-xhs-title",
-                       "dir":  "dbs-xhs-title",
+                       "name":  "dbs-wechat-html",
+                       "dir":  "dbs-wechat-html",
                        "type":  "installed",
                        "category":  "business-dbskill",
                        "category_name":  "商业诊断与内容增长（dbskill）",
-                       "tagline":  "从 75 个验证过的小红书爆款标题公式中选型并生成标题",
+                       "tagline":  "将 Markdown 转为可粘贴到微信公众号后台的排版 HTML（内置 15 种风格）",
                        "tags":  [
                                     "dbskill",
-                                    "小红书标题"
+                                    "公众号排版"
                                 ],
                        "suite":  "dontbesilent/dbskill",
                        "license":  "",

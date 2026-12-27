@@ -246,7 +246,11 @@
     "nb-html-gallery": {
       "category": "frontend-design",
       "tagline": "多风格单页 HTML 风格库与生产工坊：按收藏风格组合积木生成单页 HTML，或把喜欢的 HTML 抽离收编进风格库",
-      "tags": ["单页 HTML", "风格库", "前端"]
+      "tags": [
+        "单页 HTML",
+        "风格库",
+        "前端"
+      ]
     },
     "guizang-ppt-skill": {
       "category": "frontend-design",
@@ -729,7 +733,11 @@
       "category": "ai-dev-ops",
       "tagline": "按功能描述生成结构化 PRD：先问 3–5 个关键澄清问题，再输出需求文档并保存到 tasks/prd-*.md",
       "source_note": "本机安装的第三方 Skill（暂无公开来源链接）",
-      "tags": ["PRD", "产品需求", "文档生成"]
+      "tags": [
+        "PRD",
+        "产品需求",
+        "文档生成"
+      ]
     },
     "planning-with-files-zh": {
       "category": "ai-dev-ops",
@@ -988,16 +996,6 @@
         "传播分析"
       ]
     },
-    "dbs-hook": {
-      "category": "business-dbskill",
-      "suite": "dontbesilent/dbskill",
-      "source_url": "https://github.com/dontbesilent2025/dbskill",
-      "tagline": "短视频开头诊断与黄金前几秒优化方案生成",
-      "tags": [
-        "dbskill",
-        "短视频开头"
-      ]
-    },
     "dbs-script-flow": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
@@ -1016,16 +1014,6 @@
       "tags": [
         "dbskill",
         "标题封面"
-      ]
-    },
-    "dbs-xhs-title": {
-      "category": "business-dbskill",
-      "suite": "dontbesilent/dbskill",
-      "source_url": "https://github.com/dontbesilent2025/dbskill",
-      "tagline": "从 75 个验证过的小红书爆款标题公式中选型并生成标题",
-      "tags": [
-        "dbskill",
-        "小红书标题"
       ]
     },
     "dbs-plain-writing": {
@@ -1068,16 +1056,6 @@
         "公众号排版"
       ]
     },
-    "dbs-video-extract": {
-      "category": "business-dbskill",
-      "suite": "dontbesilent/dbskill",
-      "source_url": "https://github.com/dontbesilent2025/dbskill",
-      "tagline": "解析抖音/小红书/视频号链接的数据与语音文字稿并归档为 Markdown",
-      "tags": [
-        "dbskill",
-        "视频提取"
-      ]
-    },
     "dbs-video-navigation": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
@@ -1108,16 +1086,6 @@
         "知识库"
       ]
     },
-    "dbs-human-dispatch": {
-      "category": "business-dbskill",
-      "suite": "dontbesilent/dbskill",
-      "source_url": "https://github.com/dontbesilent2025/dbskill",
-      "tagline": "结合团队资料选人派单、明确验收标准并跟进协作结果（支持飞书 CLI）",
-      "tags": [
-        "dbskill",
-        "团队派单"
-      ]
-    },
     "dbs-save": {
       "category": "business-dbskill",
       "suite": "dontbesilent/dbskill",
@@ -1146,16 +1114,6 @@
       "tags": [
         "dbskill",
         "报告汇总"
-      ]
-    },
-    "dbs-agent-migration": {
-      "category": "business-dbskill",
-      "suite": "dontbesilent/dbskill",
-      "source_url": "https://github.com/dontbesilent2025/dbskill",
-      "tagline": "审计规则文件与桥接关系，整理多端一致的 Agent 工作台",
-      "tags": [
-        "dbskill",
-        "Agent基建"
       ]
     },
     "dbs-bridge": {
@@ -1216,6 +1174,96 @@
       "tags": [
         "dbskill",
         "升级"
+      ]
+    },
+    "dbs-computer-use": {
+      "category": "business-dbskill",
+      "suite": "dontbesilent/dbskill",
+      "source_url": "https://github.com/dontbesilent2025/dbskill",
+      "tagline": "一个入口操控电脑：按工具清单选路线操作网页与桌面 App，敏感动作先确认",
+      "tags": [
+        "dbskill",
+        "电脑操作"
+      ]
+    },
+    "dbs-goal-hold": {
+      "category": "business-dbskill",
+      "suite": "dontbesilent/dbskill",
+      "source_url": "https://github.com/dontbesilent2025/dbskill",
+      "tagline": "执行中守住已定目标，拦住 Agent 偷换目标、遇难就停或把决定甩回用户",
+      "tags": [
+        "dbskill",
+        "目标守护"
+      ]
+    },
+    "dbs-social-data": {
+      "category": "business-dbskill",
+      "suite": "dontbesilent/dbskill",
+      "source_url": "https://github.com/dontbesilent2025/dbskill",
+      "tagline": "查抖音等平台公开数据：找爆款、拆账号、读评论、看榜单、评估达人、提取文字稿",
+      "tags": [
+        "dbskill",
+        "社媒数据"
+      ]
+    },
+    "dbs-speak-human": {
+      "category": "business-dbskill",
+      "suite": "dontbesilent/dbskill",
+      "source_url": "https://github.com/dontbesilent2025/dbskill",
+      "tagline": "说人话：把要发给真人看的中文改成自然口语，去掉书面腔、客服腔和 AI 味",
+      "tags": [
+        "dbskill",
+        "口语表达"
+      ]
+    },
+    "dbs-speed-up": {
+      "category": "business-dbskill",
+      "suite": "dontbesilent/dbskill",
+      "source_url": "https://github.com/dontbesilent2025/dbskill",
+      "tagline": "长任务展示进度并提速：先显示进度条，再把可并行的活派给多个子 Agent",
+      "tags": [
+        "dbskill",
+        "进度与并行"
+      ]
+    },
+    "dbs-sync-to-dondon": {
+      "category": "business-dbskill",
+      "suite": "dontbesilent/dbskill",
+      "source_url": "https://github.com/dontbesilent2025/dbskill",
+      "tagline": "把本机最近的工作近况脱敏写成 800 字内摘要，推给 dondon bot 做早报与提醒",
+      "tags": [
+        "dbskill",
+        "工作同步"
+      ]
+    },
+    "dbs-team-drive": {
+      "category": "business-dbskill",
+      "suite": "dontbesilent/dbskill",
+      "source_url": "https://github.com/dontbesilent2025/dbskill",
+      "tagline": "搭建团队共享盘：收集成员信息与工作内容，合成多机同步的共享文件夹和团队待办",
+      "tags": [
+        "dbskill",
+        "团队协作"
+      ]
+    },
+    "dbs-video-info-overlay": {
+      "category": "business-dbskill",
+      "suite": "dontbesilent/dbskill",
+      "source_url": "https://github.com/dontbesilent2025/dbskill",
+      "tagline": "给口播短视频加信息动画叠加层（11 种风格），导出透明视频供剪映直接叠加",
+      "tags": [
+        "dbskill",
+        "视频叠加"
+      ]
+    },
+    "dbs-video-pause": {
+      "category": "business-dbskill",
+      "suite": "dontbesilent/dbskill",
+      "source_url": "https://github.com/dontbesilent2025/dbskill",
+      "tagline": "压缩口播视频的静音和拖沓气口，按同一组剪点导出音画同步的 MP4",
+      "tags": [
+        "dbskill",
+        "视频剪辑"
       ]
     }
   }
