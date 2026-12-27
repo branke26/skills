@@ -443,15 +443,6 @@
         "副镜头"
       ]
     },
-    "video-replica-prompt": {
-      "category": "aigc-media",
-      "tagline": "根据参考视频/白膜与角色参考图生成中英对照 AI 视频复刻与换角色提示词",
-      "source_note": "自建·未发布到独立仓库",
-      "tags": [
-        "视频复刻",
-        "提示词"
-      ]
-    },
     "video-subtitle-remover": {
       "category": "aigc-media",
       "tagline": "基于 AI 修复算法去除视频与图片中的硬字幕、花字与水印（支持本机 GPU/CPU）",

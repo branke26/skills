@@ -1,6 +1,6 @@
 # Branke Skills
 
-个人整理的 Agent Skills 仓库，收录 19 个自建 Skill（`nb-*`）和 107 个常用第三方 Skill 目录。
+个人整理的 Agent Skills 仓库，收录 19 个自建 Skill（`nb-*`）和 106 个常用第三方 Skill 目录。
 
 ## 安装
 
@@ -62,7 +62,7 @@ npx skills add branke26/skills --skill nb-tool-guide
 | [nb-tool-guide](./skills/nb-tool-guide/SKILL.md) | 用大白话介绍 AI 工具/Skill/CLI/GitHub 项目，给出有依据、可照抄的常规与非常规用法 |
 | [nb-workspace-rules](./skills/nb-workspace-rules/SKILL.md) | 为项目或文件夹设计、诊断和精简长期规则文件（AGENTS.md、CLAUDE.md、Cursor rules 等），先勘察再提案 |
 
-## 第三方 Skill（107）
+## 第三方 Skill（106）
 
 仅记录名称、用途与来源链接/说明，源码归原作者所有。
 
@@ -80,7 +80,7 @@ npx skills add branke26/skills --skill nb-tool-guide
 </details>
 
 <details>
-<summary>AIGC 视觉与视频创作（21）</summary>
+<summary>AIGC 视觉与视频创作（20）</summary>
 
 | Skill | 说明 | 来源 |
 |---|---|---|
@@ -102,7 +102,6 @@ npx skills add branke26/skills --skill nb-tool-guide
 | seedance-storyboard-generator | 将文章/小说/大纲转为 Seedance 2.0 完整剧本、资产提示词与分镜脚本 | [seedance2-storyboard-generator](https://github.com/liangdabiao/seedance2-storyboard-generator) |
 | shortfilm-prompt | 五段式电影感 AI 短片提示词生成器，适用于变形、战斗、亲情催泪等多镜头叙事 | [ai-shortfilm-prompts](https://github.com/jnmetacode/ai-shortfilm-prompts) |
 | transcript-broll-planner | 将口播逐字稿/数据讲稿按语义拆分为 B-roll 副镜头规划方案并确认后生成 | MiniMax Design 官方 Skill（无公开仓库） |
-| video-replica-prompt | 根据参考视频/白膜与角色参考图生成中英对照 AI 视频复刻与换角色提示词 | 自建·未发布到独立仓库 |
 | video-subtitle-remover | 基于 AI 修复算法去除视频与图片中的硬字幕、花字与水印（支持本机 GPU/CPU） | [video-subtitle-remover](https://github.com/YaoFANGUK/video-subtitle-remover) |
 | wedding-video-guided-wizard | 14 步定制婚礼视频向导：从故事采集卡、旁白脚本、生图/生视频提示词到配乐字幕剪辑 | [wedding-video-guided-wizard](https://github.com/aaronyi97/wedding-video-guided-wizard) |
 

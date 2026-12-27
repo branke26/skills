@@ -1,6 +1,6 @@
 {
     "schema_version":  "1.1",
-    "generated_at":  "2026-12-28T04:54:49+08:00",
+    "generated_at":  "2026-12-28T05:02:47+08:00",
     "repo":  {
                  "owner":  "branke26",
                  "name":  "skills",
@@ -11,9 +11,9 @@
              },
     "stats":  {
                   "self_count":  19,
-                  "installed_count":  107,
+                  "installed_count":  106,
                   "featured_ext_count":  6,
-                  "total_count":  126,
+                  "total_count":  125,
                   "uncategorized_count":  0
               },
     "categories":  [
@@ -30,8 +30,8 @@
                            "name":  "AIGC 视觉与视频创作",
                            "description":  "文生图/图生视频、提示词工程、分镜脚本、剪辑与 3D 建模",
                            "self_count":  4,
-                           "installed_count":  21,
-                           "total_count":  25
+                           "installed_count":  20,
+                           "total_count":  24
                        },
                        {
                            "id":  "knowledge-docs",
@@ -2578,26 +2578,6 @@
                        "tags":  [
                                     "界面文案",
                                     "UX写作"
-                                ],
-                       "suite":  "",
-                       "license":  "",
-                       "featured":  false,
-                       "source_url":  "",
-                       "source_label":  "",
-                       "source_note":  "自建·未发布到独立仓库",
-                       "github_url":  "",
-                       "install_cmd":  ""
-                   },
-                   {
-                       "name":  "video-replica-prompt",
-                       "dir":  "video-replica-prompt",
-                       "type":  "installed",
-                       "category":  "aigc-media",
-                       "category_name":  "AIGC 视觉与视频创作",
-                       "tagline":  "根据参考视频/白膜与角色参考图生成中英对照 AI 视频复刻与换角色提示词",
-                       "tags":  [
-                                    "视频复刻",
-                                    "提示词"
                                 ],
                        "suite":  "",
                        "license":  "",
