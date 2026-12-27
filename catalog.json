@@ -23,6 +23,11 @@
       "description": "UI/UX 界面设计、前端实现、海报排版、PS 与网页 PPT"
     },
     {
+      "id": "code-motion",
+      "name": "代码流动画",
+      "description": "用代码生成的图形、线条与交互动画"
+    },
+    {
       "id": "ai-dev-ops",
       "name": "AI 工具与开发运维",
       "description": "Skill 评估制作与同步、编码审查、Agent 协作与效率自动化"
@@ -34,6 +39,16 @@
     }
   ],
   "skills": {
+    "hairline-create": {
+      "category": "code-motion",
+      "tagline": "Hairline 风格等距线条图：按一个想法画出会响应指针的等距线稿，交付单文件 HTML",
+      "source_url": "https://github.com/lucasmarkes/hairline",
+      "tags": [
+        "代码流动画",
+        "等距线条",
+        "交互图形"
+      ]
+    },
     "nb-concept-decon": {
       "category": "thinking-content",
       "tagline": "用维特根斯坦语言哲学将模糊概念拆解到原子级，明确每个词的边界与含义",

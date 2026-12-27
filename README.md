@@ -145,6 +145,15 @@ npx skills add branke26/skills --skill nb-tool-guide
 </details>
 
 <details>
+<summary>代码流动画（1）</summary>
+
+| Skill | 说明 | 来源 |
+|---|---|---|
+| hairline-create | Hairline 风格等距线条图：按一个想法画出会响应指针的等距线稿，交付单文件 HTML | [hairline](https://github.com/lucasmarkes/hairline) |
+
+</details>
+
+<details>
 <summary>AI 工具与开发运维（15）</summary>
 
 | Skill | 说明 | 来源 |
@@ -218,15 +227,6 @@ npx skills add branke26/skills --skill nb-tool-guide
 | dbs-wechat-html | 将 Markdown 转为可粘贴到微信公众号后台的排版 HTML（内置 15 种风格） | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
 | dbs-xhs-title | 从 75 个验证过的小红书爆款标题公式中选型并生成标题 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
 | db-thinking-assistant | 首席思维架构师：系统性拆解复杂问题、探究底层逻辑与构建认知框架 | [dontbesilent/dbskill](https://github.com/dontbesilent2025/dbskill) |
-
-</details>
-
-<details>
-<summary>待分类（1）</summary>
-
-| Skill | 说明 | 来源 |
-|---|---|---|
-| hairline-create | Use when someone asks for a new Hairline figure, or runs /hairline-create … | — |
 
 </details>
 

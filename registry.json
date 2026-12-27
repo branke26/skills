@@ -1,6 +1,6 @@
 {
     "schema_version":  "1.1",
-    "generated_at":  "2026-12-28T04:44:19+08:00",
+    "generated_at":  "2026-12-28T04:51:49+08:00",
     "repo":  {
                  "owner":  "branke26",
                  "name":  "skills",
@@ -14,7 +14,7 @@
                   "installed_count":  108,
                   "featured_ext_count":  6,
                   "total_count":  127,
-                  "uncategorized_count":  1
+                  "uncategorized_count":  0
               },
     "categories":  [
                        {
@@ -50,6 +50,14 @@
                            "total_count":  15
                        },
                        {
+                           "id":  "code-motion",
+                           "name":  "代码流动画",
+                           "description":  "用代码生成的图形、线条与交互动画",
+                           "self_count":  0,
+                           "installed_count":  1,
+                           "total_count":  1
+                       },
+                       {
                            "id":  "ai-dev-ops",
                            "name":  "AI 工具与开发运维",
                            "description":  "Skill 评估制作与同步、编码审查、Agent 协作与效率自动化",
@@ -64,14 +72,6 @@
                            "self_count":  0,
                            "installed_count":  46,
                            "total_count":  46
-                       },
-                       {
-                           "id":  "uncategorized",
-                           "name":  "待分类",
-                           "description":  "新安装、尚未在 catalog.json 中归类的 Skill",
-                           "self_count":  0,
-                           "installed_count":  1,
-                           "total_count":  1
                        }
                    ],
     "skills":  [
@@ -377,7 +377,7 @@
                        "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-skills-sync/SKILL.md",
                        "install_cmd":  "npx skills add branke26/skills --skill nb-skills-sync",
                        "file_count":  4,
-                       "updated_at":  "2026-12-26"
+                       "updated_at":  "2026-12-28"
                    },
                    {
                        "name":  "nb-storyboard-3x3gc",
@@ -1878,19 +1878,21 @@
                        "name":  "hairline-create",
                        "dir":  "hairline-create",
                        "type":  "installed",
-                       "category":  "uncategorized",
-                       "category_name":  "待分类",
-                       "tagline":  "Use when someone asks for a new Hairline figure, or runs /hairline-create …",
+                       "category":  "code-motion",
+                       "category_name":  "代码流动画",
+                       "tagline":  "Hairline 风格等距线条图：按一个想法画出会响应指针的等距线稿，交付单文件 HTML",
                        "tags":  [
-
+                                    "代码流动画",
+                                    "等距线条",
+                                    "交互图形"
                                 ],
                        "suite":  "",
                        "license":  "",
                        "featured":  false,
-                       "source_url":  "",
+                       "source_url":  "https://github.com/lucasmarkes/hairline",
                        "source_label":  "",
                        "source_note":  "",
-                       "github_url":  "",
+                       "github_url":  "https://github.com/lucasmarkes/hairline",
                        "install_cmd":  ""
                    },
                    {

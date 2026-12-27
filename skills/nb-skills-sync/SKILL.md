@@ -126,10 +126,22 @@ Get-Item "$env:USERPROFILE\.claude\skills\<name>" -Force | Select-Object LinkTyp
 - 在挂载侧编辑内容等于直接改真源（允许），但在挂载侧**新建目录**会产生 D 型偏差，必须用 `-Action reconcile -Force` 修回；
 - 汇报口径说「真源已更新」，不要说「Claude Code 侧已更新」，否则容易被理解为在 `.claude` 下建了独立副本。
 
+## 卸载 Skill（本地 + GitHub 发布一起清）
+
+用户说「卸载 <name>」「删掉 <name> skill」时，**默认连 GitHub 发布目录一起清**，不用再问要不要同步；用户明确说「只本地卸载」才跳过第 3–5 步。
+
+1. 先删挂载侧 junction（若 `~/.claude/skills/<name>` 是 junction）：`[System.IO.Directory]::Delete($p)` 只删链接本身，**不要** `Remove-Item -Recurse`（会删进真源）。项目级同理：`<项目>/.claude/skills/<name>`。
+2. 删真源 `~/.agents/skills/<name>/`：整目录移入回收站——`Add-Type -AssemblyName Microsoft.VisualBasic; [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteDirectory($p, 'OnlyErrorDialogs', 'SendToRecycleBin')`。
+3. 若 `~/Desktop/Branke_Dev/skills/catalog.json` 的 `skills` 里有同名条目，删掉该块，用 `ConvertFrom-Json` 验一下合法。
+4. 跑 `publish.ps1 -Action sync`：确认摘要 `StaleInCatalog` 不含它、`Privacy Scan : PASS`。
+5. 跑 `publish.ps1 -Action push` 推送到 GitHub。回复时说明：GitHub 当前文件已无它，旧 commit 历史里仍有；要抹历史得重写并强推，单独确认。
+
+自建 `nb-*` 同样适用：sync 会自动删仓库 `skills/<name>/` 并在 CHANGELOG 记「移除」。
+
 ## 边界
 
 - Skill 布局只写真源，不碰 `.codex` / `.workbuddy` / `.grok`；命令文件同步见下节（只写命令目录，不碰各端 `skills/`）。
-- 不自动删除；C/D 必须显式 `-Force`。
+- 除用户明确要求卸载外不自动删除；C/D 必须显式 `-Force`。卸载见上一节。
 - 跳过单侧独有：`find-skills`、`prd`、`mobile-app-ui-design`、`senior-designer`、`chatcut-*`。
 - 可直接在挂载侧编辑（字节同步），但不要在那里新建目录。
 - 项目级只读写该项目自己的 `.agents/skills` 与 `.claude/skills`，不碰全局，也不跨项目扫描。
