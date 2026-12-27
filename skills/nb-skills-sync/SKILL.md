@@ -214,6 +214,8 @@ powershell -ExecutionPolicy Bypass -File .\scripts\publish.ps1 -Action sync
 powershell -ExecutionPolicy Bypass -File .\scripts\publish.ps1 -Action push
 ```
 
+**新 Skill 先告知分类再 push**：push 前若 sync 摘要里出现 `Uncategorized`（本机有、catalog.json 还没有条目的新 skill），**不要直接 push**，也不要自行归类后默默推。先读该 skill 的 `SKILL.md` description，参考现有 `categories` 给出建议（分到哪个分类、tagline ≤50 字、tags，一句理由），在最终消息里明确告诉主人「新 skill X → 建议分到 Y 类」，等主人确认后再写入 `catalog.json`、重新 sync 并 push。不要为它新建分类，除非主人指定。
+
 其他只读子命令：
 - `-Action scan`：只跑隐私与密钥安检（拦截 API Key / Token / 硬编码本机绝对路径），不改文件。
 - `-Action status`：查看发布仓当前 `git status`。
