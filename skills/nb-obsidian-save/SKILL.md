@@ -1,6 +1,6 @@
 ---
 name: nb-obsidian-save
-description: 收到抖音短链、分享口令、视频或图文、本地录音或文稿，或用户说“存到库里”“转成文案”“转写一下”“保存抖音文案”时使用。带 URL、文件或音视频的外部素材用本 Skill；聊出来的可复用片段用 nb-obsidian-capture。外部素材落到 00-Inbox/Raw/，并登记 00-Inbox/!Index-Raw.md。
+description: 收到抖音短链、分享口令、视频或图文、本地录音或文稿，或用户说“存到库里”“转成文案”“转写一下”“保存抖音文案”“从我的抖音收藏取”时使用。带 URL、文件或音视频的外部素材用本 Skill；抖音收藏里的内容用 ego-browser 定位，用户已指明条数就直接取、没说条数才列前几条给用户确认；聊出来的可复用片段用 nb-obsidian-capture。外部素材落到 00-Inbox/Raw/，并登记 00-Inbox/!Index-Raw.md。
 ---
 
 ## 先认清输入
@@ -30,6 +30,19 @@ python -B "$SKILL_DIR\scripts\ingest.py" --file "<音频或文稿路径>" --vaul
 图文核对 images_ok 和 images-manifest.tsv，按编号逐图 OCR，保留原图在 90 Attachments/douyin-<id>/。
 录音和文稿读 numbered_transcript_path 或 transcript_path，按内容切章，不凭标题补写。
 需保留视频时取回加 `--save-video`，组装加 `--keep-workdir`。
+链接来自抖音收藏时，先按下面「抖音收藏（无链接）」拿到真实链接或正文，再走对应形态。
+
+### 抖音收藏（无链接）
+
+用户说「抖音收藏」「收藏第一条」等但没给链接时：
+
+1. 用 ego-browser 复用已登录的浏览器会话，先按 `ego-browser skill` 的说明写完整 `.mjs` 脚本（放库外目录，中文写在文件里，经 `ego-browser nodejs -e "await import('file:///...')"` 运行）。
+2. 打开 `https://www.douyin.com/user/self?showTab=favorite_collection`，等列表渲染。
+3. 取哪几条：用户已指明具体条目（如「第一条」「前四条」「第 2、5 条」）时，直接按用户指明的条目取，**不再列清单确认**；只有用户没说第几条时，才取前 5 条（标题、类型、链接）列给用户，等确认后继续，未确认前不打开正文、不下载。
+4. 确定条目后按类型分流：
+   - **文章**（`/article/<id>`）：打开页面取标题、作者、发布时间、数据（赞 / 评 / 藏）、链接与 DOM 正文段落；写成 `00-Inbox/Raw/<标题>-抖音文章.md`，用 `> [!info] 文章信息` callout + `## 章节要点` + `## 原文`，段落逐字保留。不经 `assemble.py`，不转写、不下载视频，改用 `nb-obsidian-tender/scripts/vault_write.py raw-add --vault "$vault" --file "<Raw 文件名不含 .md>" --topic "<主题>" --summary "提要：..." --json` 登记；写后与页面段落逐字比对。
+   - **视频**（`/video/<id>`）与 **图文**（`/note/<id>`）：把真实链接交给 `ingest.py`，按上面的常规流程走。
+5. 页面未登录或收藏不可见就停下，请用户登录或改用分享链接；不读取、不保存 cookie 或凭证。结束后调 `task.finish({ keep: [] })` 关闭任务空间。
 
 ## 第二步　写轻量计划并组装
 

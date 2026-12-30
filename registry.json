@@ -1,6 +1,6 @@
 {
     "schema_version":  "1.1",
-    "generated_at":  "2026-12-28T05:27:45+08:00",
+    "generated_at":  "2026-12-30T23:31:16+08:00",
     "repo":  {
                  "owner":  "branke26",
                  "name":  "skills",
@@ -256,7 +256,7 @@
                        "category":  "knowledge-docs",
                        "category_name":  "知识库与素材采集",
                        "tagline":  "抓取抖音视频/图文、转写本地录音或文稿，整理成文案落入 Obsidian 00-Inbox/Raw 并登记索引",
-                       "summary":  "收到抖音短链、分享口令、视频或图文、本地录音或文稿，或用户说“存到库里”“转成文案”“转写一下”“保存抖音文案”时使用。带 URL、文件或音视频的外部素材用本 Skill；聊出来的可复用片段用 nb-obsidian-capture。外部素材落到 00-Inbox/Raw/，并登记 00-Inbox/!Index-Raw.md。",
+                       "summary":  "收到抖音短链、分享口令、视频或图文、本地录音或文稿，或用户说“存到库里”“转成文案”“转写一下”“保存抖音文案”“从我的抖音收藏取”时使用。带 URL、文件或音视频的外部素材用本 Skill；抖音收藏里的内容用 ego-browser 定位，用户已指明条数就直接取、没说条数才列前几条给用户确认；聊出来的可复用片段用 nb-obsidian-capture。外部素材落到 00-Inbox/Raw/，并登记 00-Inbox/!Index-Raw.md。",
                        "tags":  [
                                     "Obsidian",
                                     "抖音采集",
@@ -269,7 +269,7 @@
                        "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-obsidian-save/SKILL.md",
                        "install_cmd":  "npx skills add branke26/skills --skill nb-obsidian-save",
                        "file_count":  22,
-                       "updated_at":  "2026-12-28"
+                       "updated_at":  "2026-12-30"
                    },
                    {
                        "name":  "nb-obsidian-tender",
