@@ -2,6 +2,9 @@
 
 记录自建 Skill 的更新。
 
+## 2026-12-31
+- 更新：nb-html-gallery
+
 ## 2026-12-30
 - 更新：nb-obsidian-save
 

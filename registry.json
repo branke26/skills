@@ -1,6 +1,6 @@
 {
     "schema_version":  "1.1",
-    "generated_at":  "2026-12-30T23:31:16+08:00",
+    "generated_at":  "2026-12-31T23:31:28+08:00",
     "repo":  {
                  "owner":  "branke26",
                  "name":  "skills",
@@ -181,8 +181,8 @@
                        "skill_md_url":  "https://github.com/branke26/skills/blob/main/skills/nb-html-gallery/SKILL.md",
                        "raw_url":  "https://raw.githubusercontent.com/branke26/skills/main/skills/nb-html-gallery/SKILL.md",
                        "install_cmd":  "npx skills add branke26/skills --skill nb-html-gallery",
-                       "file_count":  13,
-                       "updated_at":  "2026-12-26"
+                       "file_count":  17,
+                       "updated_at":  "2026-12-31"
                    },
                    {
                        "name":  "nb-image-gen",

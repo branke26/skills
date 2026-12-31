@@ -155,6 +155,7 @@
     grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
     gap: 16px;
   }
+  .card-grid.single { grid-template-columns: minmax(0, 620px); }
   .sample-card {
     background: var(--panel);
     border: 1px solid var(--line);
@@ -199,10 +200,11 @@
   <header class="hero">
     <div class="eyebrow">NB-HTML-GALLERY</div>
     <h1>单页 HTML 风格展厅</h1>
-    <p class="lede">本地收藏的单页 HTML 风格。每套风格下面是它的样板版式，点开「打开样板」就能看原版效果。</p>
+    <p class="lede">本地收藏的单页 HTML 风格。每套风格下面是它的样板版式，点开「打开样板」就能看原版效果；另收了一套字体搭配，任何风格都能用。</p>
     <div class="pills">
       <span class="pill c1">1 套风格</span>
       <span class="pill c2">2 份样板</span>
+      <span class="pill c1">1 套字体</span>
       <span class="pill ok">✓ 零外部依赖 · 双击即看</span>
     </div>
   </header>
@@ -271,8 +273,48 @@
     </div>
   </section>
 
+  <!-- ==================== FONT GROUP: sys-sans-mono ==================== -->
+  <section class="style-group" id="font-sys-sans-mono">
+    <div class="style-head">
+      <div>
+        <h2 class="style-title">系统无衬线 + 等宽小标 <span class="style-id">sys-sans-mono</span></h2>
+        <p class="style-desc">中文靠系统雅黑 / 苹方，英文数字走 Segoe UI / SF Pro，编号小标用 JetBrains Mono；零字体文件、离线不跑样。附常规网页版与大字长图版两套字号阶梯。</p>
+      </div>
+    </div>
+
+    <div class="meta-bar">
+      <div class="swatches" aria-label="字体分工">
+        <span class="sw">中文 · 微软雅黑 / 苹方</span>
+        <span class="sw">拉丁 · Segoe UI / SF Pro</span>
+        <span class="sw">等宽 · JetBrains Mono / SF Mono</span>
+      </div>
+      <div class="pills">
+        <span class="pill">0 KB 字体文件</span>
+        <span class="pill ok">离线 · 截图不跑样</span>
+      </div>
+    </div>
+
+    <div class="card-grid single">
+      <article class="sample-card">
+        <img class="sample-shot" src="fonts/sys-sans-mono/preview.png" alt="sys-sans-mono 字体样张预览">
+        <div class="sample-body">
+          <div class="sample-head">
+            <h3 class="sample-name">字体样张 · 两套字号阶梯</h3>
+            <span class="pill c1">font specimen</span>
+          </div>
+          <p class="sample-desc">三套字体各管一段，中英数字混排，常规网页版与大字长图版字号阶梯同在一页。</p>
+          <p class="sample-fit"><span class="fit-tag">适合</span><span>替换任意风格的默认字体栈；要出「网页截图、手机上看也清楚」的大字长图时直接用大字版标尺</span></p>
+          <div class="sample-foot">
+            <span class="sample-file">sample.html</span>
+            <a class="btn-link primary" href="fonts/sys-sans-mono/sample.html" target="_blank">打开字体样张 →</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <footer class="doc-foot">
-    <b>nb-html-gallery</b> · 本地单页 HTML 风格库 · 更新于 2026-12-24
+    <b>nb-html-gallery</b> · 本地单页 HTML 风格库 · 更新于 2026-12-31
   </footer>
 
 </div>

@@ -1,0 +1,46 @@
+/* ==========================================================================
+   fonts/sys-sans-mono · 系统无衬线 + 等宽小标
+   零字体文件｜Windows 命中：微软雅黑 + Segoe UI + JetBrains Mono
+               macOS 预期：苹方 + SF Pro + SF Mono
+   用法：按需把变量 / 工具类内联进页面 <style>；若页面不能覆写 :root，
+         把变量挂到局部容器（如 .clean-doc）上即可。
+   详见同目录 FONT.md
+   ========================================================================== */
+
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+/* 小工具类 */
+.num { font-variant-numeric: tabular-nums; }          /* 价格 / 编号 / 日期对齐 */
+.nw { white-space: nowrap; }                          /* 短词断行保护 */
+.mono-label {                                         /* 英文眉标、编号、slug */
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+/* ---- 字号阶梯 A · 常规网页版（linear-clean 默认） ---- */
+:root {
+  --fs-h1: 22px;
+  --fs-h2: 16px;
+  --fs-h3: 13px;
+  --fs-body: 13.5px;
+  --fs-small: 12px;
+  --fs-meta: 11px;
+}
+
+/* ---- 字号阶梯 B · 大字长图版（1440 宽网页截图，手机按屏宽看仍清楚） ---- */
+:root {
+  --fs-poster-hero: clamp(72px, 9.2vw, 132px);
+  --fs-poster-brand: 34px;
+  --fs-poster-lede: 44px;
+  --fs-poster-h2: 40px;
+  --fs-poster-price: 104px;
+  --fs-poster-item: 42px;
+  --fs-poster-body: 36px;
+  --fs-poster-meta: 26px;
+  --fs-poster-closing: 46px;
+}

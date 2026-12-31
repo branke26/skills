@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sys-sans-mono · 字体样张 · nb-html-gallery</title>
+<style>
+  :root{
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, "SF Mono", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    --ink:#171717; --sub:#6b7280; --line:#e5e7eb; --panel:#ffffff; --soft:#f6f7f9;
+    --c1:#2563eb; --c2:#7c3aed; --ok:#16a34a; --r:12px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:#fafafa; color:var(--ink);
+    font-family:var(--font-sans); font-size:14px; line-height:1.65;
+    -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+  }
+  .num{font-variant-numeric:tabular-nums;}
+  .mono{font-family:var(--font-mono);}
+  .page{width:100%; padding:36px 36px 56px;}
+
+  /* Hero */
+  .eyebrow{
+    font-family:var(--font-mono); font-size:11px; font-weight:600;
+    letter-spacing:.16em; text-transform:uppercase; color:var(--c1);
+  }
+  h1{
+    margin:8px 0 8px; font-size:30px; font-weight:650; line-height:1.2; letter-spacing:-.015em;
+    display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 10px;
+  }
+  h1 .plus{color:var(--sub); font-weight:400;}
+  .stack-id{
+    font-family:var(--font-mono); font-size:13px; font-weight:600; letter-spacing:0; color:var(--c1);
+    border:1px solid color-mix(in srgb, var(--c1) 35%, var(--line));
+    background:color-mix(in srgb, var(--c1) 9%, var(--panel));
+    border-radius:6px; padding:2px 8px; transform:translateY(-3px);
+  }
+  .lede{ margin:0 0 14px; max-width:62em; color:var(--sub); font-size:14.5px; }
+  .pills{display:flex; flex-wrap:wrap; gap:7px 8px;}
+  .pill{
+    display:inline-flex; align-items:center; gap:4px;
+    border:1px solid var(--line); border-radius:999px; padding:3px 11px;
+    font-size:12px; line-height:1.5; color:var(--sub); background:var(--soft); white-space:nowrap;
+  }
+  .pill.c1{color:var(--c1); border-color:color-mix(in srgb, var(--c1) 35%, var(--line)); background:color-mix(in srgb, var(--c1) 9%, var(--panel));}
+  .pill.c2{color:var(--c2); border-color:color-mix(in srgb, var(--c2) 35%, var(--line)); background:color-mix(in srgb, var(--c2) 9%, var(--panel));}
+  .pill.ok{color:var(--ok); border-color:color-mix(in srgb, var(--ok) 35%, var(--line)); background:color-mix(in srgb, var(--ok) 9%, var(--panel));}
+
+  /* Section */
+  .sec{margin-top:30px;}
+  .sec-head{display:flex; align-items:baseline; gap:10px; margin-bottom:12px;}
+  .sec-no{font-family:var(--font-mono); font-size:12px; font-weight:600; color:var(--c1); letter-spacing:.04em;}
+  .sec-head h2{margin:0; font-size:18px; font-weight:650; letter-spacing:-.01em;}
+  .sec-note{margin-left:auto; font-size:12px; color:var(--sub);}
+
+  /* 01 roles */
+  .role-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:14px;}
+  .role{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--r);
+    padding:18px 20px 16px; display:flex; flex-direction:column; gap:8px; min-width:0;
+  }
+  .role-tag{display:flex; align-items:center; gap:7px; font-size:12px; font-weight:600; color:var(--sub);}
+  .dot{width:8px; height:8px; border-radius:50%; flex:none;}
+  .dot.c1{background:var(--c1);} .dot.c2{background:var(--c2);} .dot.ok{background:var(--ok);}
+  .role-sample{margin:12px 0 0; color:var(--ink); line-height:1.3;}
+  .role-sample.zh{font-size:27px; font-weight:600; letter-spacing:-.01em;}
+  .role-sample.num{font-size:30px; font-weight:600; letter-spacing:-.01em; font-variant-numeric:tabular-nums;}
+  .role-sample.mono{font-family:var(--font-mono); font-size:26px; font-weight:500; letter-spacing:.04em;}
+  .role-mono-line{font-family:var(--font-mono); font-size:12.5px; letter-spacing:.12em; color:var(--sub); margin:0;}
+  .role-note{margin:auto 0 0; padding-top:10px; font-size:12px; color:var(--sub); border-top:1px solid var(--line);}
+
+  /* 02 mixed */
+  .mix-card{background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:20px 24px;}
+  .mix-title{margin:0 0 10px; font-size:22px; font-weight:650; letter-spacing:-.01em;}
+  .mix-title .mix-sub{font-size:14px; font-weight:400; color:var(--sub);}
+  .mix-body{margin:0 0 8px; font-size:15.5px; color:#374151;}
+  .mix-body b{color:var(--ink); font-weight:600;}
+  .mix-body.sub{color:var(--sub); font-size:14px;}
+  .mix-punct{margin:12px 0 0; padding-top:10px; border-top:1px dashed var(--line); font-size:13px; color:var(--sub);}
+
+  /* 03 type ladder */
+  .ladder{background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:6px 20px;}
+  .spec-row{display:grid; grid-template-columns:190px minmax(0,1fr); gap:16px; align-items:baseline; padding:12px 0; border-top:1px dashed var(--line);}
+  .spec-row:first-child{border-top:0;}
+  .spec-meta{font-family:var(--font-mono); font-size:11px; letter-spacing:.02em; color:var(--sub); line-height:1.6;}
+  .spec-meta b{color:var(--ink); font-weight:600;}
+  .sp-eyebrow{font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--c1);}
+  .sp-h1{font-size:22px; font-weight:650; line-height:1.25; letter-spacing:-.01em;}
+  .sp-h2{font-size:16px; font-weight:650; letter-spacing:-.005em;}
+  .sp-body{font-size:13.5px; color:var(--sub); line-height:1.6;}
+  .sp-kv{font-size:12px; color:var(--sub);} .sp-kv b{font-weight:600; color:var(--ink); font-size:12.5px; margin-right:8px;}
+  .sp-meta{font-family:var(--font-mono); font-size:11px; letter-spacing:.08em; color:var(--sub);}
+
+  /* Poster demo */
+  .poster-cap{margin:16px 0 8px; font-size:12.5px; color:var(--sub);}
+  .poster-cap b{color:var(--ink); font-weight:600;}
+  .poster{
+    background:#08090a; color:#b9bec8; border-radius:18px; padding:34px 32px 30px;
+    background-image:radial-gradient(ellipse 640px 420px at 16% 0%, rgba(94,106,210,.20), rgba(94,106,210,0) 100%);
+    border:1px solid #1c1d22; overflow:hidden;
+  }
+  .p-eyebrow{
+    display:inline-flex; align-items:center; gap:8px; padding:5px 14px 5px 10px;
+    border:1px solid rgba(255,255,255,.13); border-radius:999px; background:rgba(15,16,17,.6);
+    font-size:15px; font-weight:500; letter-spacing:.06em; color:#b9bec8;
+  }
+  .p-mark{display:inline-flex; width:22px; height:22px; align-items:center; justify-content:center; border-radius:7px;
+    background:rgba(94,106,210,.14); border:1px solid rgba(113,124,255,.36); color:#8f9aff;}
+  .p-brand{margin-top:16px; font-size:20px; font-weight:600; letter-spacing:.14em; color:#8a8f98;}
+  .p-brand .sep{color:#8f9aff; margin-left:3px;}
+  .p-title{margin:4px 0 0; font-size:84px; font-weight:600; letter-spacing:-.02em; line-height:1.08; color:#f7f8f8;}
+  .p-lede{margin-top:10px; max-width:26em; font-size:28px; line-height:1.5; color:#b9bec8; text-wrap:balance;}
+  .p-prices{display:flex; flex-wrap:wrap; gap:14px 26px; margin-top:20px;}
+  .p-price-card{
+    flex:1 1 240px; background:#0e0f13; border:1px solid rgba(113,124,255,.28); border-radius:16px;
+    padding:14px 18px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px;
+  }
+  .p-tag{display:inline-flex; align-items:center; gap:7px; padding:4px 13px; border-radius:999px; font-size:17px; font-weight:600; letter-spacing:.05em;
+    color:#b9bec8; border:1px solid rgba(255,255,255,.13); background:#141516;}
+  .p-tag.accent{color:#8f9aff; border-color:rgba(113,124,255,.36); background:rgba(94,106,210,.14);}
+  .p-price{font-size:66px; font-weight:600; letter-spacing:-.03em; line-height:1; color:#f7f8f8; font-variant-numeric:tabular-nums; white-space:nowrap;}
+  .p-price .cur{font-size:29px; font-weight:500; color:#8f9aff; margin-right:2px;}
+  .p-item{display:grid; grid-template-columns:32px minmax(0,1fr); column-gap:12px; padding:12px 0; border-top:1px solid rgba(255,255,255,.08);}
+  .p-item .no{font-family:var(--font-mono); font-size:15px; color:#7b8089; line-height:34px;}
+  .p-item .k{font-size:27px; font-weight:600; line-height:1.3; color:#f7f8f8;}
+  .p-item .v{grid-column:2; margin-top:2px; font-size:23px; line-height:1.5; color:#8a8f98;}
+  .p-item:first-of-type{border-top:0; margin-top:14px;}
+  .p-step{display:flex; align-items:center; gap:14px; margin-top:6px;}
+  .p-stepno{display:inline-flex; align-items:center; justify-content:center; width:46px; height:46px; border-radius:12px;
+    border:1px solid rgba(255,255,255,.13); background:#141516; color:#b9bec8; font-family:var(--font-mono); font-size:17px;}
+  .p-steptxt{font-size:24px; font-weight:500; color:#f7f8f8;}
+  .p-steptxt .hl{color:#8f9aff; font-weight:600;}
+  .p-closing{margin-top:18px; padding-top:14px; border-top:1px solid rgba(255,255,255,.08); font-size:30px; font-weight:500; line-height:1.5; color:#f7f8f8; letter-spacing:-.005em;}
+
+  /* 04 rules */
+  .rules{display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:10px 14px;}
+  .rule{display:flex; gap:10px; align-items:baseline; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:11px 14px; font-size:13px; color:#374151;}
+  .rule-k{flex:none; font-size:11.5px; font-weight:700; color:var(--c1); letter-spacing:.06em;}
+
+  .doc-foot{margin-top:26px; padding-top:12px; border-top:1px solid var(--line); color:var(--sub); font-size:11.5px; line-height:1.7;}
+
+  @media (max-width: 720px){
+    .page{padding:24px 18px 40px;}
+    .spec-row{grid-template-columns:1fr; gap:2px;}
+    .poster{padding:22px 18px 20px;}
+    .p-title{font-size:56px;}
+    .p-lede{font-size:20px;}
+    .p-price{font-size:44px;}
+    .p-item .k{font-size:20px;}
+    .p-item .v{font-size:17px;}
+    .p-steptxt{font-size:18px;}
+    .p-closing{font-size:22px;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="eyebrow">nb-html-gallery · font specimen</div>
+    <h1>系统无衬线 <span class="plus">+</span> 等宽小标 <span class="stack-id">sys-sans-mono</span></h1>
+    <p class="lede">中文靠系统雅黑 / 苹方，英文数字走 Segoe UI / SF Pro，编号与小标用 JetBrains Mono——零字体文件、离线不跑样；下面两套字号阶梯：常规网页版与大字长图版。</p>
+    <div class="pills">
+      <span class="pill c1">中文 · 微软雅黑 / 苹方</span>
+      <span class="pill c2">拉丁 · Segoe UI / SF Pro</span>
+      <span class="pill ok">等宽 · JetBrains Mono / SF Mono</span>
+      <span class="pill">0 KB 字体文件</span>
+    </div>
+  </header>
+
+  <!-- 01 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-no">01</span><h2>三套字体，各管一段</h2></div>
+    <div class="role-grid">
+      <article class="role">
+        <div class="role-tag"><span class="dot c1"></span>中文 · 标题与正文</div>
+        <p class="role-sample zh">被客户看见、被商家讲清</p>
+        <p class="role-note">微软雅黑（Windows）/ 苹方（macOS）· 字重 400 / 600 · 行高 1.5–1.65</p>
+      </article>
+      <article class="role">
+        <div class="role-tag"><span class="dot c2"></span>拉丁与数字 · 价格与英文</div>
+        <p class="role-sample num">¥298 · ¥998 · 24h</p>
+        <p class="role-note">Segoe UI Semibold（Windows）/ SF Pro（macOS）· tabular-nums 等宽数字</p>
+      </article>
+      <article class="role">
+        <div class="role-tag"><span class="dot ok"></span>等宽 · 编号与小标</div>
+        <p class="role-sample mono">01 02 03 04</p>
+        <p class="role-mono-line">交付项 · DELIVERABLES · Meetlight2026</p>
+        <p class="role-note">JetBrains Mono（Windows）/ SF Mono（macOS）· 大写 + 字距 .12–.24em</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-no">02</span><h2>中英数字混排</h2><span class="sec-note">中文全角标点 · 数字半角 · 中英文之间留空格</span></div>
+    <div class="mix-card">
+      <p class="mix-title">预见光 MEETLIGHT · 价目表 <span class="mix-sub">（商家速览版）</span></p>
+      <p class="mix-body">标准档 <b class="num">¥298</b>：适合 1-3 个核心空间需要呈现的订单；确认需求后 <b class="num">24h</b> 内出第一版图，第一版图两轮免费修改，图确认后 <b class="num">24h</b> 内封装完毕。</p>
+      <p class="mix-body sub">高定档 <b class="num">¥998</b>：全屋动态视频约 2-3 分钟，电影级分镜视频约 2-3 分钟；增加空间 <b class="num">¥199 / 空间</b>。</p>
+      <p class="mix-punct">「品牌故事 + 核心承诺」——标点用全角，数字与单位用半角，中英文之间留一个空格。</p>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-no">03</span><h2>两套字号阶梯</h2><span class="sec-note">A · 常规网页版（linear-clean 默认） / B · 大字长图版</span></div>
+
+    <div class="ladder">
+      <div class="spec-row">
+        <div class="spec-meta"><b>眉标</b> 11px / 700 · 字距 .12em</div>
+        <div class="sp-eyebrow">Eyebrow · Pricing</div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-meta"><b>主标题 h1</b> 22px / 650 · 行高 1.25</div>
+        <div class="sp-h1">预见光 · 价目表</div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-meta"><b>区块标题 h2</b> 16px / 650</div>
+        <div class="sp-h2">交付流程</div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-meta"><b>正文</b> 13.5px / 400 · 行高 1.6</div>
+        <div class="sp-body">适合 1-3 个核心空间需要呈现的订单（客餐厅算一个空间），如客餐厅、主卧、书房。</div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-meta"><b>键值</b> 12–12.5px / 400</div>
+        <div class="sp-kv"><b>核心空间场景图册</b>1-3 个空间 · 8-10 张图</div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-meta"><b>脚标</b> 11px / 400 · 等宽</div>
+        <div class="sp-meta">NB-HTML-GALLERY · 2026-12-31</div>
+      </div>
+    </div>
+
+    <p class="poster-cap"><b>B · 大字长图版</b>（1440 宽网页截图，手机按屏宽看仍清楚）—— 主标题 132px · 导语 44px · 价格 104px · 名称 42px / 说明 36px · 步骤 37px · 收尾 46px</p>
+
+    <div class="poster">
+      <div class="p-eyebrow">
+        <span class="p-mark" aria-hidden="true">
+          <svg width="12" height="12" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 0.8L8.25 5.75L13.2 7L8.25 8.25L7 13.2L5.75 8.25L0.8 7L5.75 5.75L7 0.8Z" fill="currentColor"/></svg>
+        </span>
+        智能家居销售赋能设计书
+      </div>
+      <div class="p-brand">预见光 MEETLIGHT <span class="sep">·</span></div>
+      <div class="p-title">价目表</div>
+      <div class="p-lede">让复杂的智能方案，被客户看见、被商家讲清、被成交自然接受。</div>
+
+      <div class="p-prices">
+        <div class="p-price-card">
+          <span class="p-tag">标准档</span>
+          <span class="p-price"><span class="cur">¥</span>298</span>
+        </div>
+        <div class="p-price-card">
+          <span class="p-tag accent">高定档</span>
+          <span class="p-price"><span class="cur">¥</span>998</span>
+        </div>
+      </div>
+
+      <div class="p-item">
+        <span class="no">01</span>
+        <span class="k">核心空间场景图册</span>
+        <span class="v">1-3 个空间 · 8-10 张图</span>
+      </div>
+      <div class="p-item">
+        <span class="no">02</span>
+        <span class="k">动态场景视频</span>
+        <span class="v">约 1 分钟 · 静态图变成智能场景的切换感</span>
+      </div>
+
+      <div class="p-step">
+        <span class="p-stepno">02</span>
+        <span class="p-steptxt">确认需求后 <span class="hl">24h</span> 内出第一版图</span>
+      </div>
+
+      <div class="p-closing">让复杂的智能方案，被客户看见、被商家讲清、被成交自然接受。</div>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-no">04</span><h2>用法要点</h2></div>
+    <div class="rules">
+      <div class="rule"><span class="rule-k">字重</span><span>中文只用 400 / 600，标题 600 就够；不用 700+。</span></div>
+      <div class="rule"><span class="rule-k">数字</span><span>一律 tabular-nums；价格 ¥ 用主色小号（0.36–0.72em）。</span></div>
+      <div class="rule"><span class="rule-k">字距</span><span>大标题 -.01 ~ -.02em；大写小标 .12–.24em。</span></div>
+      <div class="rule"><span class="rule-k">层次</span><span>名称 600 深色，说明 400 用 60–75% 灰，不靠字号压信息。</span></div>
+      <div class="rule"><span class="rule-k">等宽</span><span>只给编号、小标、微信号、slug；等宽里的中文会回退新宋体（NSimSun）。</span></div>
+      <div class="rule"><span class="rule-k">许可</span><span>微软雅黑 / Segoe UI / 苹方只靠系统命中、不打包；JetBrains Mono 是 OFL 开源，可按需打包。</span></div>
+    </div>
+  </section>
+
+  <footer class="doc-foot">
+    <b>nb-html-gallery</b> · fonts/sys-sans-mono · 2026-12-31 · 零外链样张（全部系统字体，离线可开）
+  </footer>
+
+</div>
+</body>
+</html>
